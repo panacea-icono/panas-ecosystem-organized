@@ -1,0 +1,34 @@
+version: "3.9"
+services:
+  discord-bot:
+    build: ./discord-example-app
+    env_file:
+      - ./discord-example-app/.env
+    environment:
+      - PORT=3000
+    ports:
+      - "3000:3000"
+
+  telegram-bot:
+    build: ./services/telegram-bot
+    env_file:
+      - ./services/telegram-bot/.env
+
+  backend:
+    build: ./services/backend-fastapi
+    environment:
+      - PORT=8000
+    ports:
+      - "8000:8000"
+
+  # Optional local LLM via Ollama
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  ollama_models:

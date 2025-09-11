@@ -1,0 +1,74 @@
+## Contexto
+Fecha: 2025-09-11T23:16:50.140Z
+Host: MacBook-Pro-de-KuchiMac.local (darwin/arm64)
+Node: v20.19.4
+
+## Módulos/Servicios
+- Discord Bot: ok (/Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/discord-example-app)
+  - pkg: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/discord-example-app/package.json
+  - env: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/discord-example-app/.env.example
+- Telegram Bot: ok (/Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/services/telegram-bot)
+  - pkg: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/services/telegram-bot/package.json
+  - env: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/services/telegram-bot/.env.example
+- FastAPI Backend: ok (/Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/services/backend-fastapi)
+  - req: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/services/backend-fastapi/requirements.txt
+- Vercel Serverless (Discord): ok (/Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/vercel-discord-api)
+  - pkg: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/vercel-discord-api/package.json
+- AI Shared Module: ok (/Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/shared/ai)
+  - file: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/shared/ai/index.js
+- Content Registry: ok (/Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/content)
+
+## Dependencias
+- Discord (discord-getting-started)
+  - deps: discord-interactions@^4.0.0, dotenv@^16.0.3, express@^4.18.2
+  - dev: nodemon@^3.0.0
+- Telegram (telegram-bot)
+  - deps: dotenv@^16.4.5, telegraf@^4.16.3
+  - dev: nodemon@^3.1.0
+- Vercel (vercel-discord-api)
+  - deps: discord-interactions@^4.0.0
+- FastAPI requirements: fastapi==0.114.2, uvicorn[standard]==0.30.6, python-dotenv==1.0.1
+
+## Docker Compose
+Archivo: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/docker-compose.yml
+Servicios definidos: discord-bot, telegram-bot, backend, ollama, ollama_models
+
+## CI/CD Workflows
+Directorio: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/.github/workflows 
+Workflows: build-and-push-docker.yml, deploy-backend-heroku.yml, deploy-heroku.yml, deploy-telegram-heroku.yml, deploy-vercel.yml, discord-register-commands.yml
+  
+
+## Variables (.env.example)
+- /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/discord-example-app/.env.example: DISCORD_TOKEN, PUBLIC_KEY, APP_ID, PORT, GUILD_ID, AI_PROVIDER, AI_MODEL, OPENAI_API_KEY, HF_API_TOKEN, OLLAMA_BASE_URL
+- /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/services/telegram-bot/.env.example: TELEGRAM_BOT_TOKEN, AI_PROVIDER, AI_MODEL, OPENAI_API_KEY, HF_API_TOKEN, OLLAMA_BASE_URL
+
+## IA Integrada
+Módulo: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/shared/ai/index.js ok
+Proveedores: openai, hf, ollama
+
+## Content Registry
+Esquemas: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/content/schemas (ok)
+Seeds: characters.json, arcs.json, assets/index.json
+CLI: /Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED/repos/kuchiuyas_nft/workspace/scripts/content_registry.js
+
+## Estado
+OK:
+- Bots Discord/Telegram con IA de texto
+- Backend FastAPI base
+- Vercel serverless /interactions
+- Dockerfiles y docker-compose con Ollama opcional
+- Workflows GitHub (Heroku deploys, Vercel deploy, GHCR build, registro de comandos)
+- Content Registry con esquemas y CLI
+
+Issues:
+- Faltan variables reales en .env (tokens, keys)
+- No verificación automática de Interactions Endpoint en Discord (requiere URL pública)
+- Sin pipelines multimedia (voz/audio/video) conectados aún
+- Sin minter on-chain (Algorand/Solana/TON) implementado
+
+Siguientes:
+- Configurar variables en Heroku/Vercel y ejecutar deploys
+- Conectar pipeline multimedia (TTS/STT, imagen/video) a Content Registry
+- Implementar minter Devnet (seleccionar cadena inicial)
+- Agregar moderación de contenido (texto/imagen) y gating NSFW
+- Front-end público (Hostinger/Vercel) consumiendo el backend
