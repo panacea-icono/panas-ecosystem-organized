@@ -1,0 +1,22 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.pyc
+
+# Env
+.env
+.env.*
+!.env.sample
+
+# Docker
+docker-data/
+
+# macOS
+.DS_Store
+
+# Archives
+wp-content.zip
+

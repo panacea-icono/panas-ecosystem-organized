@@ -1,0 +1,13 @@
+setup:
+  addons:
+    - plan: jawsdb-maria:kitefin
+      as: DB
+build:
+  docker:
+    web: Dockerfile
+release:
+  command:
+    - php -v
+run:
+  web: apache2-foreground
+

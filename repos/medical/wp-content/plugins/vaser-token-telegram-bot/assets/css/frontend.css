@@ -1,0 +1,511 @@
+/**
+ * Vaser Token Telegram Bot - Frontend Styles
+ * 
+ * @package VaserTokenTelegramBot
+ * @since 1.0.0
+ */
+
+/* Vaser Token Bot Widget */
+.vaser-bot-widget {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    max-width: 400px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e1e5e9;
+    overflow: hidden;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.vaser-bot-widget.minimized {
+    width: 60px;
+    height: 60px;
+}
+
+.vaser-bot-widget.maximized {
+    width: 400px;
+    height: 600px;
+}
+
+/* Bot Toggle Button */
+.vaser-bot-toggle {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
+    transition: all 0.3s ease;
+    z-index: 10000;
+}
+
+.vaser-bot-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+.vaser-bot-toggle svg {
+    width: 24px;
+    height: 24px;
+    fill: #fff;
+}
+
+.vaser-bot-toggle.minimized svg {
+    transform: rotate(0deg);
+}
+
+.vaser-bot-toggle.maximized svg {
+    transform: rotate(45deg);
+}
+
+/* Bot Header */
+.vaser-bot-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.vaser-bot-header h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.vaser-bot-status {
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    opacity: 0.9;
+}
+
+.vaser-bot-status::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background: #4ade80;
+    border-radius: 50%;
+    margin-right: 6px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.vaser-bot-close {
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+}
+
+.vaser-bot-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* Bot Content */
+.vaser-bot-content {
+    height: 500px;
+    display: flex;
+    flex-direction: column;
+}
+
+.vaser-bot-messages {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    background: #f8fafc;
+}
+
+.vaser-bot-message {
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+}
+
+.vaser-bot-message.user {
+    justify-content: flex-end;
+}
+
+.vaser-bot-message.bot {
+    justify-content: flex-start;
+}
+
+.vaser-bot-message-content {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px;
+    line-height: 1.4;
+    word-wrap: break-word;
+}
+
+.vaser-bot-message.user .vaser-bot-message-content {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    border-bottom-right-radius: 4px;
+}
+
+.vaser-bot-message.bot .vaser-bot-message-content {
+    background: #fff;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    border-bottom-left-radius: 4px;
+}
+
+.vaser-bot-message-time {
+    font-size: 11px;
+    color: #9ca3af;
+    margin-top: 4px;
+    text-align: right;
+}
+
+.vaser-bot-message.bot .vaser-bot-message-time {
+    text-align: left;
+}
+
+/* Bot Input */
+.vaser-bot-input {
+    padding: 16px 20px;
+    background: #fff;
+    border-top: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.vaser-bot-input input {
+    flex: 1;
+    border: 1px solid #d1d5db;
+    border-radius: 20px;
+    padding: 10px 16px;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.vaser-bot-input input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.vaser-bot-send {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+
+.vaser-bot-send:hover {
+    transform: scale(1.1);
+}
+
+.vaser-bot-send:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.vaser-bot-send svg {
+    width: 18px;
+    height: 18px;
+    fill: #fff;
+}
+
+/* Bot Welcome Screen */
+.vaser-bot-welcome {
+    padding: 40px 20px;
+    text-align: center;
+    background: #f8fafc;
+}
+
+.vaser-bot-welcome-icon {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+}
+
+.vaser-bot-welcome-icon svg {
+    width: 32px;
+    height: 32px;
+    fill: #fff;
+}
+
+.vaser-bot-welcome h3 {
+    margin: 0 0 8px;
+    color: #374151;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.vaser-bot-welcome p {
+    margin: 0 0 24px;
+    color: #6b7280;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.vaser-bot-welcome-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.vaser-bot-welcome-button {
+    background: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14px;
+    color: #374151;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.vaser-bot-welcome-button:hover {
+    background: #f9fafb;
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.vaser-bot-welcome-button.primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-color: transparent;
+    color: #fff;
+}
+
+.vaser-bot-welcome-button.primary:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    color: #fff;
+}
+
+/* Bot Loading */
+.vaser-bot-loading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 16px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    border-bottom-left-radius: 4px;
+    max-width: 80px;
+}
+
+.vaser-bot-loading-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.vaser-bot-loading-dot {
+    width: 6px;
+    height: 6px;
+    background: #9ca3af;
+    border-radius: 50%;
+    animation: loading-dot 1.4s infinite ease-in-out both;
+}
+
+.vaser-bot-loading-dot:nth-child(1) { animation-delay: -0.32s; }
+.vaser-bot-loading-dot:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes loading-dot {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+    40% {
+        transform: scale(1);
+    }
+}
+
+/* Bot Error */
+.vaser-bot-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 16px 20px;
+}
+
+/* Bot Success */
+.vaser-bot-success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #16a34a;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin: 16px 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    .vaser-bot-widget {
+        bottom: 0;
+        right: 0;
+        left: 0;
+        max-width: none;
+        border-radius: 0;
+        border-left: none;
+        border-right: none;
+        border-bottom: none;
+    }
+    
+    .vaser-bot-widget.maximized {
+        height: 100vh;
+    }
+    
+    .vaser-bot-toggle {
+        bottom: 20px;
+        right: 20px;
+    }
+    
+    .vaser-bot-content {
+        height: calc(100vh - 80px);
+    }
+    
+    .vaser-bot-messages {
+        padding: 16px;
+    }
+    
+    .vaser-bot-input {
+        padding: 12px 16px;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .vaser-bot-widget {
+        background: #1f2937;
+        border-color: #374151;
+    }
+    
+    .vaser-bot-messages {
+        background: #111827;
+    }
+    
+    .vaser-bot-message.bot .vaser-bot-message-content {
+        background: #374151;
+        color: #f9fafb;
+        border-color: #4b5563;
+    }
+    
+    .vaser-bot-input {
+        background: #1f2937;
+        border-color: #374151;
+    }
+    
+    .vaser-bot-input input {
+        background: #374151;
+        border-color: #4b5563;
+        color: #f9fafb;
+    }
+    
+    .vaser-bot-input input:focus {
+        border-color: #667eea;
+    }
+    
+    .vaser-bot-welcome {
+        background: #111827;
+    }
+    
+    .vaser-bot-welcome h3 {
+        color: #f9fafb;
+    }
+    
+    .vaser-bot-welcome p {
+        color: #d1d5db;
+    }
+    
+    .vaser-bot-welcome-button {
+        background: #374151;
+        border-color: #4b5563;
+        color: #f9fafb;
+    }
+    
+    .vaser-bot-welcome-button:hover {
+        background: #4b5563;
+        border-color: #667eea;
+        color: #667eea;
+    }
+    
+    .vaser-bot-loading {
+        background: #374151;
+        border-color: #4b5563;
+    }
+    
+    .vaser-bot-loading-dot {
+        background: #9ca3af;
+    }
+}
+
+/* Animation Classes */
+.vaser-bot-widget.fade-in {
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+.vaser-bot-widget.fade-out {
+    animation: fadeOut 0.3s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(20px); }
+}
+
+.vaser-bot-message.slide-in {
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.vaser-bot-message.user.slide-in {
+    animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateX(20px); }
+    to { opacity: 1; transform: translateX(0); }
+}

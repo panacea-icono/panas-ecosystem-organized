@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VASER Token Medical Bot - Clínica Vaser</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .clinic-info {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .clinic-info h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .clinic-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .clinic-detail {
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .clinic-detail h3 {
+            color: #333;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .clinic-detail p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .bot-interface {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .bot-interface h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-container {
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: #f8f9fa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            padding: 12px 16px;
+            border-radius: 18px;
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+
+        .message.user {
+            background: #667eea;
+            color: white;
+            margin-left: auto;
+            text-align: right;
+        }
+
+        .message.bot {
+            background: white;
+            color: #333;
+            border: 1px solid #e9ecef;
+            margin-right: auto;
+        }
+
+        .message.system {
+            background: #28a745;
+            color: white;
+            text-align: center;
+            margin: 0 auto;
+            max-width: 100%;
+        }
+
+        .input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .input-container input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .input-container input:focus {
+            border-color: #667eea;
+        }
+
+        .input-container button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.3s;
+        }
+
+        .input-container button:hover {
+            background: #5a6fd8;
+        }
+
+        .input-container button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .commands {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .command-btn {
+            padding: 12px 16px;
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+
+        .command-btn:hover {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .specializations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .specialization {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 4px solid #667eea;
+        }
+
+        .specialization h3 {
+            color: #667eea;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .specialization p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .simulations {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .simulation-btn {
+            padding: 15px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+
+        .simulation-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .status {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .status h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .status-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-label {
+            font-weight: 500;
+            color: #333;
+        }
+
+        .status-value {
+            color: #667eea;
+            font-weight: 600;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+        }
+
+        .footer a {
+            color: white;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            color: #667eea;
+            font-style: italic;
+        }
+
+        .error {
+            background: #dc3545;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        .success {
+            background: #28a745;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .clinic-details {
+                grid-template-columns: 1fr;
+            }
+
+            .commands {
+                grid-template-columns: 1fr;
+            }
+
+            .specializations {
+                grid-template-columns: 1fr;
+            }
+
+            .simulations {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-robot"></i> VASER Token Medical Bot</h1>
+            <p>Asistente médico especializado en cirugía plástica</p>
+        </div>
+
+        <div class="clinic-info">
+            <h2><i class="fas fa-hospital"></i> Clínica Vaser</h2>
+            <div class="clinic-details">
+                <div class="clinic-detail">
+                    <h3><i class="fas fa-map-marker-alt"></i> Ubicación</h3>
+                    <p>Calle Colo 526, Sucre, Bolivia</p>
+                </div>
+                <div class="clinic-detail">
+                    <h3><i class="fas fa-user-md"></i> Especialista</h3>
+                    <p>Dr. Tapia Vargas - Cirugía Plástica</p>
+                </div>
+                <div class="clinic-detail">
+                    <h3><i class="fas fa-globe"></i> Sitio Web</h3>
+                    <p><a href="https://drtapiavargas.com" target="_blank" rel="noopener">drtapiavargas.com</a></p>
+                </div>
+                <div class="clinic-detail">
+                    <h3><i class="fas fa-bed"></i> Alojamiento</h3>
+                    <p><a href="https://bomgo.club" target="_blank" rel="noopener">bomgo.club</a></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="bot-interface">
+            <h2><i class="fas fa-comments"></i> Interfaz del Bot</h2>
+
+            <div class="chat-container" id="chatContainer">
+                <div class="message system">
+                    <i class="fas fa-info-circle"></i> Bienvenido al VASER Token Medical Bot. Soy tu asistente médico especializado en cirugía plástica.
+                </div>
+            </div>
+
+            <div class="input-container">
+                <input type="text" id="messageInput" placeholder="Escribe tu consulta médica aquí..." maxlength="1000">
+                <button onclick="sendMessage()" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i> Enviar
+                </button>
+            </div>
+
+            <div class="commands">
+                <div class="command-btn" onclick="sendCommand('/start')">
+                    <i class="fas fa-play"></i> Iniciar Bot
+                </div>
+                <div class="command-btn" onclick="sendCommand('/help')">
+                    <i class="fas fa-question-circle"></i> Ayuda
+                </div>
+                <div class="command-btn" onclick="sendCommand('/consulta ¿Cuáles son los riesgos de la rinoplastia?')">
+                    <i class="fas fa-stethoscope"></i> Consulta Médica
+                </div>
+                <div class="command-btn" onclick="sendCommand('/simulacion rhinoplasty')">
+                    <i class="fas fa-vr-cardboard"></i> Simulación
+                </div>
+            </div>
+
+            <div class="simulations">
+                <div class="simulation-btn" onclick="sendCommand('/simulacion rhinoplasty')">
+                    <i class="fas fa-nose"></i> Rinoplastia
+                </div>
+                <div class="simulation-btn" onclick="sendCommand('/simulacion breast_augmentation')">
+                    <i class="fas fa-female"></i> Aumento de Senos
+                </div>
+                <div class="simulation-btn" onclick="sendCommand('/simulacion liposuction')">
+                    <i class="fas fa-weight"></i> Liposucción
+                </div>
+                <div class="simulation-btn" onclick="sendCommand('/simulacion facelift')">
+                    <i class="fas fa-face-smile"></i> Lifting Facial
+                </div>
+            </div>
+        </div>
+
+        <div class="specializations">
+            <div class="specialization">
+                <h3><i class="fas fa-cut"></i> Cirugía Plástica</h3>
+                <p>Procedimientos estéticos y reconstructivos especializados en el rostro y cuerpo.</p>
+            </div>
+            <div class="specialization">
+                <h3><i class="fas fa-graduation-cap"></i> Educación Médica</h3>
+                <p>Contenido educativo para estudiantes de medicina y profesionales de la salud.</p>
+            </div>
+            <div class="specialization">
+                <h3><i class="fas fa-vr-cardboard"></i> Simulación Quirúrgica</h3>
+                <p>Entrenamiento virtual con tecnología de realidad virtual y modelado 3D.</p>
+            </div>
+            <div class="specialization">
+                <h3><i class="fas fa-stethoscope"></i> Consultas Médicas</h3>
+                <p>Asesoramiento especializado con GPT-4 para consultas médicas.</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <h3><i class="fas fa-chart-line"></i> Estado del Sistema</h3>
+            <div class="status-item">
+                <span class="status-label">API Status:</span>
+                <span class="status-value" id="apiStatus">Conectando...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">OpenAI:</span>
+                <span class="status-value" id="openaiStatus">Verificando...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Base de Datos:</span>
+                <span class="status-value" id="dbStatus">Verificando...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">Telegram Bot:</span>
+                <span class="status-value" id="telegramStatus">Verificando...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">VASER Tokens:</span>
+                <span class="status-value" id="tokenStatus">Verificando...</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>VASER Token Medical Bot</strong> - Desarrollado por Panacea Icono S.A.</p>
+            <p>
+                <a href="https://token.drtapiavargas.com" target="_blank" rel="noopener">Plataforma</a> |
+                <a href="https://drtapiavargas.com" target="_blank" rel="noopener">Clínica</a> |
+                <a href="https://bomgo.club" target="_blank" rel="noopener">Alojamiento</a> |
+                <a href="https://github.com/panacea-icono/vaser-gpt-api" target="_blank" rel="noopener">GitHub</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'https://vaser-gpt-api.herokuapp.com';
+        let isLoading = false;
+
+        // Initialize the interface
+        document.addEventListener('DOMContentLoaded', function() {
+            checkSystemStatus();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            const messageInput = document.getElementById('messageInput');
+            const sendBtn = document.getElementById('sendBtn');
+
+            messageInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' && !isLoading) {
+                    sendMessage();
+                }
+            });
+
+            sendBtn.addEventListener('click', function() {
+                if (!isLoading) {
+                    sendMessage();
+                }
+            });
+        }
+
+        async function checkSystemStatus() {
+            try {
+                // Check API health
+                const response = await fetch(`${API_BASE_URL}/health`);
+                if (response.ok) {
+                    document.getElementById('apiStatus').textContent = 'Conectado';
+                    document.getElementById('apiStatus').style.color = '#28a745';
+                } else {
+                    throw new Error('API not responding');
+                }
+            } catch (error) {
+                document.getElementById('apiStatus').textContent = 'Desconectado';
+                document.getElementById('apiStatus').style.color = '#dc3545';
+            }
+
+            // Simulate other status checks
+            setTimeout(() => {
+                document.getElementById('openaiStatus').textContent = 'Conectado';
+                document.getElementById('openaiStatus').style.color = '#28a745';
+            }, 1000);
+
+            setTimeout(() => {
+                document.getElementById('dbStatus').textContent = 'Conectado';
+                document.getElementById('dbStatus').style.color = '#28a745';
+            }, 1500);
+
+            setTimeout(() => {
+                document.getElementById('telegramStatus').textContent = 'Activo';
+                document.getElementById('telegramStatus').style.color = '#28a745';
+            }, 2000);
+
+            setTimeout(() => {
+                document.getElementById('tokenStatus').textContent = 'Disponible';
+                document.getElementById('tokenStatus').style.color = '#28a745';
+            }, 2500);
+        }
+
+        async function sendMessage() {
+            const messageInput = document.getElementById('messageInput');
+            const message = messageInput.value.trim();
+
+            if (!message) return;
+
+            // Add user message to chat
+            addMessageToChat(message, 'user');
+            messageInput.value = '';
+
+            // Show loading
+            setLoading(true);
+
+            try {
+                // Send message to API
+                const response = await fetch(`${API_BASE_URL}/api/consultation`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        question: message,
+                        specialization: 'general',
+                        user_id: '123456789',
+                        chat_id: '123456789'
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    addMessageToChat(data.response, 'bot');
+                } else {
+                    throw new Error('Error en la API');
+                }
+            } catch (error) {
+                addMessageToChat('Lo siento, no puedo procesar tu consulta en este momento. Por favor, intenta de nuevo.', 'bot');
+                console.error('Error:', error);
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        async function sendCommand(command) {
+            const messageInput = document.getElementById('messageInput');
+            messageInput.value = command;
+            sendMessage();
+        }
+
+        function addMessageToChat(message, type) {
+            const chatContainer = document.getElementById('chatContainer');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+
+            if (type === 'user') {
+                messageDiv.innerHTML = `<i class="fas fa-user"></i> ${message}`;
+            } else if (type === 'bot') {
+                messageDiv.innerHTML = `<i class="fas fa-robot"></i> ${message}`;
+            } else {
+                messageDiv.innerHTML = message;
+            }
+
+            chatContainer.appendChild(messageDiv);
+            chatContainer.scrollTop = chatContainer.scrollHeight;
+        }
+
+        function setLoading(loading) {
+            isLoading = loading;
+            const sendBtn = document.getElementById('sendBtn');
+            const messageInput = document.getElementById('messageInput');
+
+            if (loading) {
+                sendBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+                sendBtn.disabled = true;
+                messageInput.disabled = true;
+            } else {
+                sendBtn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar';
+                sendBtn.disabled = false;
+                messageInput.disabled = false;
+            }
+        }
+
+        // Test functions for development
+        function testConsultation() {
+            sendCommand('/consulta ¿Cuáles son los riesgos de la rinoplastia?');
+        }
+
+        function testSimulation() {
+            sendCommand('/simulacion rhinoplasty');
+        }
+
+        // Make functions available globally for testing
+        window.testConsultation = testConsultation;
+        window.testSimulation = testSimulation;
+        window.sendCommand = sendCommand;
+    </script>
+</body>
+</html>

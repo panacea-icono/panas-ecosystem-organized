@@ -1,0 +1,11 @@
+.git
+.gitignore
+node_modules
+vendor
+**/.DS_Store
+.env
+docker-data
+**/__pycache__
+**/*.log
+**/.codesight
+

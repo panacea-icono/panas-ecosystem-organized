@@ -1,0 +1,394 @@
+/**
+ * Vaser Token Telegram Bot - Admin Styles
+ * 
+ * @package VaserTokenTelegramBot
+ * @since 1.0.0
+ */
+
+/* Admin Dashboard Styles */
+.vaser-admin-dashboard {
+    margin-top: 20px;
+}
+
+.vaser-status-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.vaser-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.vaser-card h3 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #23282d;
+    font-size: 16px;
+}
+
+.status-success {
+    color: #46b450;
+    font-weight: bold;
+}
+
+.status-error {
+    color: #dc3232;
+    font-weight: bold;
+}
+
+.vaser-actions {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.vaser-actions h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+}
+
+/* Settings Page Styles */
+.vaser-settings-tabs {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.vaser-settings-tabs .nav-tab-wrapper {
+    margin: 0;
+    border-bottom: 1px solid #ccd0d4;
+}
+
+.vaser-settings-tabs .nav-tab {
+    background: #f1f1f1;
+    border: none;
+    border-right: 1px solid #ccd0d4;
+    margin: 0;
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #555;
+}
+
+.vaser-settings-tabs .nav-tab:hover {
+    background: #f9f9f9;
+    color: #23282d;
+}
+
+.vaser-settings-tabs .nav-tab-active {
+    background: #fff;
+    border-bottom: 1px solid #fff;
+    color: #23282d;
+    font-weight: 600;
+}
+
+.tab-content {
+    display: none;
+    padding: 20px;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.tab-content h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #23282d;
+}
+
+/* Statistics Grid */
+.vaser-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.vaser-stat-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.vaser-stat-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #23282d;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: #0073aa;
+    margin: 0;
+}
+
+/* Form Styles */
+.vaser-settings-tabs .form-table th {
+    width: 200px;
+    padding: 20px 10px 20px 0;
+    vertical-align: top;
+}
+
+.vaser-settings-tabs .form-table td {
+    padding: 15px 10px;
+}
+
+.vaser-settings-tabs .form-table input[type="text"],
+.vaser-settings-tabs .form-table input[type="password"],
+.vaser-settings-tabs .form-table input[type="url"],
+.vaser-settings-tabs .form-table input[type="number"],
+.vaser-settings-tabs .form-table select {
+    width: 100%;
+    max-width: 400px;
+}
+
+.vaser-settings-tabs .form-table .description {
+    font-style: italic;
+    color: #666;
+    margin-top: 5px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .vaser-status-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .vaser-stats-grid {
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    }
+    
+    .vaser-settings-tabs .nav-tab {
+        padding: 10px 15px;
+        font-size: 14px;
+    }
+    
+    .tab-content {
+        padding: 15px;
+    }
+}
+
+/* Loading States */
+.vaser-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.vaser-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid #f3f3f3;
+    border-top: 2px solid #0073aa;
+    border-radius: 50%;
+    animation: vaser-spin 1s linear infinite;
+}
+
+@keyframes vaser-spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Success/Error Messages */
+.vaser-message {
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 4px;
+    border-left: 4px solid;
+}
+
+.vaser-message.success {
+    background: #d4edda;
+    border-color: #46b450;
+    color: #155724;
+}
+
+.vaser-message.error {
+    background: #f8d7da;
+    border-color: #dc3232;
+    color: #721c24;
+}
+
+.vaser-message.warning {
+    background: #fff3cd;
+    border-color: #ffb900;
+    color: #856404;
+}
+
+.vaser-message.info {
+    background: #d1ecf1;
+    border-color: #0073aa;
+    color: #0c5460;
+}
+
+/* Tables */
+.vaser-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+
+.vaser-table th,
+.vaser-table td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.vaser-table th {
+    background: #f9f9f9;
+    font-weight: 600;
+    color: #23282d;
+}
+
+.vaser-table tr:hover {
+    background: #f9f9f9;
+}
+
+/* Buttons */
+.vaser-button {
+    display: inline-block;
+    padding: 8px 16px;
+    margin: 4px 2px;
+    background: #0073aa;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.vaser-button:hover {
+    background: #005a87;
+    color: #fff;
+}
+
+.vaser-button.secondary {
+    background: #f1f1f1;
+    color: #555;
+    border: 1px solid #ccd0d4;
+}
+
+.vaser-button.secondary:hover {
+    background: #f9f9f9;
+    color: #23282d;
+}
+
+.vaser-button.danger {
+    background: #dc3232;
+    color: #fff;
+}
+
+.vaser-button.danger:hover {
+    background: #a00;
+    color: #fff;
+}
+
+/* Modal Styles */
+.vaser-modal {
+    display: none;
+    position: fixed;
+    z-index: 100000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+}
+
+.vaser-modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.vaser-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eee;
+}
+
+.vaser-modal-close {
+    color: #aaa;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.vaser-modal-close:hover {
+    color: #000;
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .vaser-card,
+    .vaser-actions,
+    .vaser-settings-tabs,
+    .vaser-stat-card {
+        background: #1e1e1e;
+        border-color: #3c434a;
+        color: #f0f0f1;
+    }
+    
+    .vaser-card h3,
+    .vaser-actions h2,
+    .tab-content h2,
+    .vaser-stat-card h3 {
+        color: #f0f0f1;
+    }
+    
+    .vaser-settings-tabs .nav-tab {
+        background: #2c2c2c;
+        color: #f0f0f1;
+        border-color: #3c434a;
+    }
+    
+    .vaser-settings-tabs .nav-tab:hover {
+        background: #3c434a;
+    }
+    
+    .vaser-settings-tabs .nav-tab-active {
+        background: #1e1e1e;
+        color: #f0f0f1;
+    }
+    
+    .vaser-table th {
+        background: #2c2c2c;
+        color: #f0f0f1;
+    }
+    
+    .vaser-table tr:hover {
+        background: #2c2c2c;
+    }
+}

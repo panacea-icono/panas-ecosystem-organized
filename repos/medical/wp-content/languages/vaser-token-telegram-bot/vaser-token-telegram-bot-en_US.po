@@ -1,0 +1,385 @@
+# Vaser Token Telegram Bot - English (US)
+# Copyright (C) 2025 Panacea Icono S.A.
+# This file is distributed under the same license as the Vaser Token Telegram Bot package.
+msgid ""
+msgstr ""
+"Project-Id-Version: Vaser Token Telegram Bot 1.0.0\n"
+"Report-Msgid-Bugs-To: https://token.drtapiavargas.com\n"
+"POT-Creation-Date: 2025-01-11 12:00+0000\n"
+"PO-Revision-Date: 2025-01-11 12:00+0000\n"
+"Last-Translator: Panacea Icono S.A.\n"
+"Language-Team: English (US)\n"
+"Language: en_US\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# Plugin Information
+msgid "Vaser Token Telegram Bot"
+msgstr "Vaser Token Telegram Bot"
+
+msgid "Telegram bot integration for Vaser Token medical NFT platform. Provides medical consultations, token management, and AI-powered health assistance in English and Spanish."
+msgstr "Telegram bot integration for Vaser Token medical NFT platform. Provides medical consultations, token management, and AI-powered health assistance in English and Spanish."
+
+# Welcome Messages
+msgid "Welcome to Vaser Token Medical Bot!"
+msgstr "Welcome to Vaser Token Medical Bot!"
+
+msgid "I'm your AI-powered medical assistant. I can help you with:"
+msgstr "I'm your AI-powered medical assistant. I can help you with:"
+
+msgid "Medical consultations"
+msgstr "Medical consultations"
+
+msgid "Health information"
+msgstr "Health information"
+
+msgid "Token management"
+msgstr "Token management"
+
+msgid "Profile settings"
+msgstr "Profile settings"
+
+msgid "Use /help to see all available commands."
+msgstr "Use /help to see all available commands."
+
+# Commands
+msgid "Available Commands:"
+msgstr "Available Commands:"
+
+msgid "Start the bot"
+msgstr "Start the bot"
+
+msgid "Show this help"
+msgstr "Show this help"
+
+msgid "Start medical consultation"
+msgstr "Start medical consultation"
+
+msgid "Check token balance"
+msgstr "Check token balance"
+
+msgid "View profile"
+msgstr "View profile"
+
+msgid "Bot settings"
+msgstr "Bot settings"
+
+msgid "Change language"
+msgstr "Change language"
+
+msgid "You can also just type your questions and I'll help you!"
+msgstr "You can also just type your questions and I'll help you!"
+
+# Medical Terms
+msgid "Medical consultation"
+msgstr "Medical consultation"
+
+msgid "Plastic surgery simulation"
+msgstr "Plastic surgery simulation"
+
+msgid "Surgical procedures"
+msgstr "Surgical procedures"
+
+msgid "Medical education"
+msgstr "Medical education"
+
+msgid "Clinical cases"
+msgstr "Clinical cases"
+
+msgid "Anatomy study"
+msgstr "Anatomy study"
+
+msgid "Surgical techniques"
+msgstr "Surgical techniques"
+
+msgid "Medical imaging"
+msgstr "Medical imaging"
+
+msgid "Patient assessment"
+msgstr "Patient assessment"
+
+msgid "Treatment planning"
+msgstr "Treatment planning"
+
+# Token Terms
+msgid "VASER Token"
+msgstr "VASER Token"
+
+msgid "Token balance"
+msgstr "Token balance"
+
+msgid "Token transaction"
+msgstr "Token transaction"
+
+msgid "Blockchain medical platform"
+msgstr "Blockchain medical platform"
+
+msgid "Medical NFT"
+msgstr "Medical NFT"
+
+msgid "Digital health token"
+msgstr "Digital health token"
+
+msgid "Tokenized medical services"
+msgstr "Tokenized medical services"
+
+msgid "Crypto medical payments"
+msgstr "Crypto medical payments"
+
+msgid "Decentralized healthcare"
+msgstr "Decentralized healthcare"
+
+# Consultation Messages
+msgid "Medical consultation started! You have %d minutes to ask questions. Type 'end' to finish early."
+msgstr "Medical consultation started! You have %d minutes to ask questions. Type 'end' to finish early."
+
+msgid "Consultation ended. Thank you for using Vaser Token Medical Bot!"
+msgstr "Consultation ended. Thank you for using Vaser Token Medical Bot!"
+
+msgid "Insufficient tokens for consultation. You need at least %d VASER tokens. Your current balance: %d tokens."
+msgstr "Insufficient tokens for consultation. You need at least %d VASER tokens. Your current balance: %d tokens."
+
+msgid "Your consultation has expired. Please start a new one if needed."
+msgstr "Your consultation has expired. Please start a new one if needed."
+
+# Token Messages
+msgid "Your VASER Token Balance: %d tokens"
+msgstr "Your VASER Token Balance: %d tokens"
+
+msgid "USD Value: $%.2f"
+msgstr "USD Value: $%.2f"
+
+msgid "Use tokens for medical consultations and premium features."
+msgstr "Use tokens for medical consultations and premium features."
+
+msgid "%d VASER tokens deducted for consultation."
+msgstr "%d VASER tokens deducted for consultation."
+
+msgid "%d VASER tokens added to your account!"
+msgstr "%d VASER tokens added to your account!"
+
+# Profile Messages
+msgid "Your Profile:"
+msgstr "Your Profile:"
+
+msgid "Name: %s"
+msgstr "Name: %s"
+
+msgid "Username: @%s"
+msgstr "Username: @%s"
+
+msgid "Language: %s"
+msgstr "Language: %s"
+
+msgid "Member since: %s"
+msgstr "Member since: %s"
+
+msgid "Token balance: %d VASER"
+msgstr "Token balance: %d VASER"
+
+# Language Messages
+msgid "Language changed to %s"
+msgstr "Language changed to %s"
+
+msgid "Select your preferred language:"
+msgstr "Select your preferred language:"
+
+# Button Texts
+msgid "Consultation"
+msgstr "Consultation"
+
+msgid "Balance"
+msgstr "Balance"
+
+msgid "Profile"
+msgstr "Profile"
+
+msgid "Help"
+msgstr "Help"
+
+msgid "Language"
+msgstr "Language"
+
+msgid "Settings"
+msgstr "Settings"
+
+msgid "Back"
+msgstr "Back"
+
+msgid "Cancel"
+msgstr "Cancel"
+
+msgid "Confirm"
+msgstr "Confirm"
+
+msgid "Start Consultation"
+msgstr "Start Consultation"
+
+msgid "End Consultation"
+msgstr "End Consultation"
+
+msgid "View History"
+msgstr "View History"
+
+msgid "Medical Simulation"
+msgstr "Medical Simulation"
+
+msgid "Plastic Surgery Guide"
+msgstr "Plastic Surgery Guide"
+
+msgid "Anatomy Atlas"
+msgstr "Anatomy Atlas"
+
+msgid "Case Studies"
+msgstr "Case Studies"
+
+# Error Messages
+msgid "An error occurred. Please try again later."
+msgstr "An error occurred. Please try again later."
+
+msgid "Network error. Please check your connection."
+msgstr "Network error. Please check your connection."
+
+msgid "Unauthorized access. Please contact support."
+msgstr "Unauthorized access. Please contact support."
+
+msgid "System maintenance in progress. Please try again later."
+msgstr "System maintenance in progress. Please try again later."
+
+msgid "Unknown command. Use /help to see available commands."
+msgstr "Unknown command. Use /help to see available commands."
+
+# Success Messages
+msgid "Success!"
+msgstr "Success!"
+
+msgid "Settings saved successfully!"
+msgstr "Settings saved successfully!"
+
+msgid "Information updated successfully!"
+msgstr "Information updated successfully!"
+
+# Medical Disclaimer
+msgid "Medical Disclaimer:"
+msgstr "Medical Disclaimer:"
+
+msgid "This bot provides general health information and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare provider for medical concerns."
+msgstr "This bot provides general health information and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult with a qualified healthcare provider for medical concerns."
+
+# Company Info
+msgid "Vaser Token - Panacea Icono S.A."
+msgstr "Vaser Token - Panacea Icono S.A."
+
+msgid "token.drtapiavargas.com"
+msgstr "token.drtapiavargas.com"
+
+msgid "Blockchain Medical Platform"
+msgstr "Blockchain Medical Platform"
+
+# Plastic Surgery Specific Terms
+msgid "Rhinoplasty"
+msgstr "Rhinoplasty"
+
+msgid "Breast augmentation"
+msgstr "Breast augmentation"
+
+msgid "Liposuction"
+msgstr "Liposuction"
+
+msgid "Facelift"
+msgstr "Facelift"
+
+msgid "Botox treatment"
+msgstr "Botox treatment"
+
+msgid "Dermal fillers"
+msgstr "Dermal fillers"
+
+msgid "Tummy tuck"
+msgstr "Tummy tuck"
+
+msgid "Blepharoplasty"
+msgstr "Blepharoplasty"
+
+msgid "Body contouring"
+msgstr "Body contouring"
+
+msgid "Skin rejuvenation"
+msgstr "Skin rejuvenation"
+
+# Medical Simulation Terms
+msgid "Virtual surgery"
+msgstr "Virtual surgery"
+
+msgid "3D anatomy model"
+msgstr "3D anatomy model"
+
+msgid "Surgical simulation"
+msgstr "Surgical simulation"
+
+msgid "Medical training"
+msgstr "Medical training"
+
+msgid "Procedure practice"
+msgstr "Procedure practice"
+
+msgid "Interactive learning"
+msgstr "Interactive learning"
+
+msgid "Virtual patient"
+msgstr "Virtual patient"
+
+msgid "Surgical planning"
+msgstr "Surgical planning"
+
+# Token Economics
+msgid "Token price"
+msgstr "Token price"
+
+msgid "Market value"
+msgstr "Market value"
+
+msgid "Token supply"
+msgstr "Token supply"
+
+msgid "Circulating supply"
+msgstr "Circulating supply"
+
+msgid "Token utility"
+msgstr "Token utility"
+
+msgid "Staking rewards"
+msgstr "Staking rewards"
+
+msgid "Governance voting"
+msgstr "Governance voting"
+
+msgid "Token burn"
+msgstr "Token burn"
+
+# Educational Content
+msgid "Medical courses"
+msgstr "Medical courses"
+
+msgid "Surgical videos"
+msgstr "Surgical videos"
+
+msgid "Anatomy lessons"
+msgstr "Anatomy lessons"
+
+msgid "Medical quizzes"
+msgstr "Medical quizzes"
+
+msgid "Case presentations"
+msgstr "Case presentations"
+
+msgid "Research papers"
+msgstr "Research papers"
+
+msgid "Medical conferences"
+msgstr "Medical conferences"
+
+msgid "Continuing education"
+msgstr "Continuing education"
