@@ -1,0 +1,34 @@
+# Credenciales sensibles
+*.env
+*.key
+*.pem
+*.p12
+*.pfx
+
+# Dependencias
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+
+# Logs
+*.log
+logs/
+
+# Archivos temporales
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build
+dist/
+build/
+*.tgz
+*.tar.gz
