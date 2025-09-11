@@ -180,7 +180,7 @@ class VaserI18n {
                 'consultation_expired' => "⏰ Your consultation has expired. Please start a new one if needed.",
                 
                 // Token messages
-                'balance_info' => "💰 Your VASER Token Balance: {balance} tokens\n💵 USD Value: ${usd_value}\n\nUse tokens for medical consultations and premium features.",
+                'balance_info' => "💰 Your VASER Token Balance: {balance} tokens\n💵 USD Value: {usd_value}\n\nUse tokens for medical consultations and premium features.",
                 'tokens_deducted' => "💸 {amount} VASER tokens deducted for consultation.",
                 'tokens_added' => "🎉 {amount} VASER tokens added to your account!",
                 
@@ -233,7 +233,7 @@ class VaserI18n {
                 'consultation_expired' => "⏰ Tu consulta ha expirado. Por favor inicia una nueva si es necesario.",
                 
                 // Token messages
-                'balance_info' => "💰 Tu Saldo de Tokens VASER: {balance} tokens\n💵 Valor en USD: ${usd_value}\n\nUsa tokens para consultas médicas y funciones premium.",
+                'balance_info' => "💰 Tu Saldo de Tokens VASER: {balance} tokens\n💵 Valor en USD: {usd_value}\n\nUsa tokens para consultas médicas y funciones premium.",
                 'tokens_deducted' => "💸 {amount} tokens VASER deducidos por consulta.",
                 'tokens_added' => "🎉 ¡{amount} tokens VASER agregados a tu cuenta!",
                 
