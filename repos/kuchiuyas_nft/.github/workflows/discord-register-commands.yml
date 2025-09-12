@@ -1,0 +1,47 @@
+name: Discord Register Commands
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: 'Scope to register (guild/global)'
+        required: true
+        default: 'guild'
+        type: choice
+        options:
+          - guild
+          - global
+
+jobs:
+  register:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install deps
+        working-directory: workspace/discord-example-app
+        run: npm ci
+
+      - name: Register Guild Commands
+        if: ${{ github.event.inputs.scope == 'guild' }}
+        working-directory: workspace/discord-example-app
+        env:
+          APP_ID: ${{ secrets.DISCORD_APP_ID }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+          GUILD_ID: ${{ secrets.DISCORD_GUILD_ID }}
+        run: node commands-guild.js
+
+      - name: Register Global Commands
+        if: ${{ github.event.inputs.scope == 'global' }}
+        working-directory: workspace/discord-example-app
+        env:
+          APP_ID: ${{ secrets.DISCORD_APP_ID }}
+          DISCORD_TOKEN: ${{ secrets.DISCORD_BOT_TOKEN }}
+        run: node commands.js
+

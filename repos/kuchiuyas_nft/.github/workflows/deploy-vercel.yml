@@ -1,0 +1,24 @@
+name: Deploy Vercel Serverless (Discord API)
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'workspace/vercel-discord-api/**'
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy to Vercel
+        uses: amondnet/vercel-action@v25.1.2
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          working-directory: workspace/vercel-discord-api
+          vercel-args: '--prod'
+

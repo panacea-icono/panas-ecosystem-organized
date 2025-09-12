@@ -1,0 +1,11 @@
+Procfile
+Dockerfile
+docker-compose.yml
+.github/
+**/*.yml
+**/*.yaml
+node_modules/
+frontend/
+backend/
+workspace/
+external/

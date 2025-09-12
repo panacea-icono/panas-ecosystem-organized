@@ -1,0 +1,7 @@
+web: python3 main.py
+worker: celery -A kuchiuyas.celery worker --loglevel=info
+beat: celery -A kuchiuyas.celery beat --loglevel=info
+frontend: cd frontend && npm start
+blockchain: python3 blockchain/main.py
+ai: python3 ai/main.py
+monitoring: python3 monitoring/main.py

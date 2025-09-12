@@ -11,6 +11,7 @@
 **Kuchiuyas** es un ecosistema revolucionario que combina **inteligencia artificial avanzada** con **blockchain multi-red** para crear la primera plataforma descentralizada de NFTs generados por IA.
 
 ### 🌟 **Características Principales**
+
 - 🧠 **IA Generativa**: Creación automática de NFTs únicos
 - ⚡ **Multi-Blockchain**: Algorand, Solana, Ethereum
 - 🎨 **Multimedia**: Texto, imagen, audio y video generados por IA
@@ -20,6 +21,7 @@
 ## 🚀 **INSTALACIÓN RÁPIDA**
 
 ### **Prerrequisitos**
+
 ```bash
 # Python 3.11+
 python --version
@@ -35,6 +37,7 @@ docker --version
 ```
 
 ### **Instalación Automática**
+
 ```bash
 # Clonar repositorio
 git clone https://github.com/panacea-icono/kuchiuyas-nft.git
@@ -45,6 +48,7 @@ cd kuchiuyas-nft
 ```
 
 ### **Instalación Manual**
+
 ```bash
 # 1. Configurar Python
 python3.11 -m venv venv
@@ -67,6 +71,7 @@ cp env.example .env
 ## 🔧 **CONFIGURACIÓN**
 
 ### **Variables de Entorno**
+
 ```bash
 # Copiar archivo de ejemplo
 cp env.example .env
@@ -82,6 +87,7 @@ HUGGINGFACE_API_TOKEN=your_huggingface_token_here
 ## 🎨 **GENERACIÓN DE NFTs**
 
 ### **Crear NFT Básico**
+
 ```python
 from kuchiuyas.ai import NFTGenerator
 from kuchiuyas.blockchain import AlgorandClient
@@ -104,6 +110,7 @@ asset_id = await client.mint_nft(nft)
 ## 🧪 **TESTING**
 
 ### **Ejecutar Tests**
+
 ```bash
 # Tests de Python
 python -m pytest tests/ -v
@@ -118,6 +125,7 @@ docker-compose -f docker-compose.test.yml up --abort-on-container-exit
 ## 🚀 **DESPLIEGUE**
 
 ### **Desarrollo Local**
+
 ```bash
 # Iniciar todos los servicios
 docker-compose up -d
@@ -130,6 +138,7 @@ docker-compose down
 ```
 
 ### **Producción**
+
 ```bash
 # Heroku
 git push heroku main
@@ -154,12 +163,14 @@ docker run -p 8000:8000 kuchiuyas:latest
 ## 🔗 **INTEGRACIONES**
 
 ### **Blockchain**
+
 - ⚡ **Algorand**: Blockchain principal
 - 🔗 **Solana**: Alta velocidad
 - 🌐 **Ethereum**: Ecosistema maduro
 - 📊 **IPFS**: Almacenamiento descentralizado
 
 ### **IA y Multimedia**
+
 - 🧠 **OpenAI GPT-4**: Generación de texto
 - 🎨 **Stable Diffusion**: Generación de imágenes
 - 🔊 **ElevenLabs**: Síntesis de voz
@@ -168,6 +179,7 @@ docker run -p 8000:8000 kuchiuyas:latest
 ## 🤝 **CONTRIBUCIÓN**
 
 ### **Cómo Contribuir**
+
 1. **Fork** del repositorio
 2. **Crear rama** feature: `git checkout -b feature/nueva-funcionalidad`
 3. **Commit** cambios: `git commit -m 'Agregar nueva funcionalidad'`
@@ -180,7 +192,7 @@ Este proyecto está bajo la licencia **MIT**. Ver [LICENSE](LICENSE) para más d
 
 ---
 
-**🎯 Kuchiuyas: NFTs inteligentes, libertad descentralizada, futuro asegurado! 🚀**
+### 🎯 Kuchiuyas: NFTs inteligentes, libertad descentralizada, futuro asegurado! 🚀
 
 *Última actualización: 30 de Agosto, 2025*  
 *Versión: 1.0.0*  

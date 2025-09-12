@@ -17,7 +17,8 @@ Setup
 
 2) Telegram Bot
 - Copy `services/telegram-bot/.env.example` to `.env` and set:
-  - `TELEGRAM_BOT_TOKEN`
+  - Single: `TELEGRAM_BOT_TOKEN`
+  - Multiple: `TELEGRAM_BOT_TOKENS` (coma) o `TELEGRAM_BOTS_JSON` (e.g. `[{"token":"...","name":"ALINA"}]`)
 - Local run: `cd workspace/services/telegram-bot && npm install && npm run dev`
 
 3) FastAPI Backend

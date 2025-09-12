@@ -1,0 +1,202 @@
+# ===========================================
+# KUCHIUYAS NFT ECOSYSTEM - .gitmodules
+# ===========================================
+# Configuración de submódulos Git para el ecosistema Panacea Icono S.A.
+
+[submodule "external/aiadult-platform"]
+	path = external/aiadult-platform
+	url = https://github.com/panacea-icono/aiadult-platform.git
+	branch = main
+
+[submodule "external/biblioteca-kuchiuya"]
+	path = external/biblioteca-kuchiuya
+	url = https://github.com/panacea-icono/biblioteca-kuchiuya.git
+	branch = main
+
+[submodule "external/discord-example-app"]
+	path = external/discord-example-app
+	url = https://github.com/panacea-icono/discord-example-app.git
+	branch = main
+
+[submodule "external/kuchiuyas"]
+	path = external/kuchiuyas
+	url = https://github.com/panacea-icono/kuchiuyas.git
+	branch = main
+
+[submodule "external/kuchiuyasM"]
+	path = external/kuchiuyasM
+	url = https://github.com/panacea-icono/kuchiuyasM.git
+	branch = main
+
+[submodule "workspace/aiadult-platform"]
+	path = workspace/aiadult-platform
+	url = https://github.com/panacea-icono/aiadult-platform.git
+	branch = main
+
+[submodule "workspace/biblioteca-kuchiuya"]
+	path = workspace/biblioteca-kuchiuya
+	url = https://github.com/panacea-icono/biblioteca-kuchiuya.git
+	branch = main
+
+[submodule "workspace/discord-example-app"]
+	path = workspace/discord-example-app
+	url = https://github.com/panacea-icono/discord-example-app.git
+	branch = main
+
+[submodule "workspace/kuchiuyas"]
+	path = workspace/kuchiuyas
+	url = https://github.com/panacea-icono/kuchiuyas.git
+	branch = main
+
+[submodule "workspace/kuchiuyasM"]
+	path = workspace/kuchiuyasM
+	url = https://github.com/panacea-icono/kuchiuyasM.git
+	branch = main
+
+# ===========================================
+# BLOCKCHAIN SUBMODULES
+# ===========================================
+[submodule "blockchain/algorand-contracts"]
+	path = blockchain/algorand-contracts
+	url = https://github.com/panacea-icono/algorand-contracts.git
+	branch = main
+
+[submodule "blockchain/solana-programs"]
+	path = blockchain/solana-programs
+	url = https://github.com/panacea-icono/solana-programs.git
+	branch = main
+
+[submodule "blockchain/ethereum-contracts"]
+	path = blockchain/ethereum-contracts
+	url = https://github.com/panacea-icono/ethereum-contracts.git
+	branch = main
+
+# ===========================================
+# AI & ML SUBMODULES
+# ===========================================
+[submodule "ai/huggingface-models"]
+	path = ai/huggingface-models
+	url = https://github.com/panacea-icono/huggingface-models.git
+	branch = main
+
+[submodule "ai/ml-pipelines"]
+	path = ai/ml-pipelines
+	url = https://github.com/panacea-icono/ml-pipelines.git
+	branch = main
+
+[submodule "ai/nft-generators"]
+	path = ai/nft-generators
+	url = https://github.com/panacea-icono/nft-generators.git
+	branch = main
+
+# ===========================================
+# FRONTEND SUBMODULES
+# ===========================================
+[submodule "frontend/react-app"]
+	path = frontend/react-app
+	url = https://github.com/panacea-icono/react-app.git
+	branch = main
+
+[submodule "frontend/nextjs-app"]
+	path = frontend/nextjs-app
+	url = https://github.com/panacea-icono/nextjs-app.git
+	branch = main
+
+[submodule "frontend/vue-app"]
+	path = frontend/vue-app
+	url = https://github.com/panacea-icono/vue-app.git
+	branch = main
+
+# ===========================================
+# BACKEND SUBMODULES
+# ===========================================
+[submodule "backend/fastapi-service"]
+	path = backend/fastapi-service
+	url = https://github.com/panacea-icono/fastapi-service.git
+	branch = main
+
+[submodule "backend/django-service"]
+	path = backend/django-service
+	url = https://github.com/panacea-icono/django-service.git
+	branch = main
+
+[submodule "backend/nodejs-service"]
+	path = backend/nodejs-service
+	url = https://github.com/panacea-icono/nodejs-service.git
+	branch = main
+
+# ===========================================
+# MOBILE SUBMODULES
+# ===========================================
+[submodule "mobile/react-native-app"]
+	path = mobile/react-native-app
+	url = https://github.com/panacea-icono/react-native-app.git
+	branch = main
+
+[submodule "mobile/flutter-app"]
+	path = mobile/flutter-app
+	url = https://github.com/panacea-icono/flutter-app.git
+	branch = main
+
+[submodule "mobile/ionic-app"]
+	path = mobile/ionic-app
+	url = https://github.com/panacea-icono/ionic-app.git
+	branch = main
+
+# ===========================================
+# DEVOPS SUBMODULES
+# ===========================================
+[submodule "devops/kubernetes"]
+	path = devops/kubernetes
+	url = https://github.com/panacea-icono/kubernetes.git
+	branch = main
+
+[submodule "devops/terraform"]
+	path = devops/terraform
+	url = https://github.com/panacea-icono/terraform.git
+	branch = main
+
+[submodule "devops/ansible"]
+	path = devops/ansible
+	url = https://github.com/panacea-icono/ansible.git
+	branch = main
+
+# ===========================================
+# DOCUMENTATION SUBMODULES
+# ===========================================
+[submodule "docs/whitepaper"]
+	path = docs/whitepaper
+	url = https://github.com/panacea-icono/whitepaper.git
+	branch = main
+
+[submodule "docs/api-docs"]
+	path = docs/api-docs
+	url = https://github.com/panacea-icono/api-docs.git
+	branch = main
+
+[submodule "docs/user-guide"]
+	path = docs/user-guide
+	url = https://github.com/panacea-icono/user-guide.git
+	branch = main
+
+# ===========================================
+# TESTING SUBMODULES
+# ===========================================
+[submodule "testing/e2e-tests"]
+	path = testing/e2e-tests
+	url = https://github.com/panacea-icono/e2e-tests.git
+	branch = main
+
+[submodule "testing/unit-tests"]
+	path = testing/unit-tests
+	url = https://github.com/panacea-icono/unit-tests.git
+	branch = main
+
+[submodule "testing/integration-tests"]
+	path = testing/integration-tests
+	url = https://github.com/panacea-icono/integration-tests.git
+	branch = main
+
+# ===========================================
+# END OF .gitmodules
+# ===========================================

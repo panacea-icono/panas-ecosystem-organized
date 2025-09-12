@@ -1,0 +1,296 @@
+# ===========================================
+# KUCHIUYAS NFT ECOSYSTEM - .gitattributes
+# ===========================================
+# Configuración de atributos Git para el ecosistema Panacea Icono S.A.
+
+# ===========================================
+# TEXT FILES
+# ===========================================
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# Force LF line endings for text files
+*.txt text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.xml text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.js text eol=lf
+*.ts text eol=lf
+*.tsx text eol=lf
+*.jsx text eol=lf
+*.vue text eol=lf
+*.svelte text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.bash text eol=lf
+*.zsh text eol=lf
+*.fish text eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# ===========================================
+# BINARY FILES
+# ===========================================
+# Images
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg binary
+*.webp binary
+*.bmp binary
+*.tiff binary
+*.tif binary
+
+# Videos
+*.mp4 binary
+*.avi binary
+*.mov binary
+*.wmv binary
+*.flv binary
+*.webm binary
+*.mkv binary
+*.m4v binary
+
+# Audio
+*.mp3 binary
+*.wav binary
+*.flac binary
+*.aac binary
+*.ogg binary
+*.wma binary
+*.m4a binary
+
+# Archives
+*.zip binary
+*.tar binary
+*.gz binary
+*.bz2 binary
+*.xz binary
+*.7z binary
+*.rar binary
+*.tar.gz binary
+*.tar.bz2 binary
+*.tar.xz binary
+
+# Documents
+*.pdf binary
+*.doc binary
+*.docx binary
+*.xls binary
+*.xlsx binary
+*.ppt binary
+*.pptx binary
+*.odt binary
+*.ods binary
+*.odp binary
+
+# ===========================================
+# CODE FILES
+# ===========================================
+# Python
+*.py text diff=python
+*.pyi text diff=python
+*.pyx text diff=python
+*.pyc binary
+*.pyo binary
+*.pyd binary
+
+# JavaScript/TypeScript
+*.js text diff=javascript
+*.jsx text diff=javascript
+*.ts text diff=typescript
+*.tsx text diff=typescript
+*.mjs text diff=javascript
+*.cjs text diff=javascript
+
+# JSON
+*.json text diff=json
+
+# YAML
+*.yaml text diff=yaml
+*.yml text diff=yaml
+
+# XML
+*.xml text diff=xml
+*.xsd text diff=xml
+*.xslt text diff=xml
+
+# HTML
+*.html text diff=html
+*.htm text diff=html
+*.xhtml text diff=html
+
+# CSS
+*.css text diff=css
+*.scss text diff=scss
+*.sass text diff=sass
+*.less text diff=less
+
+# Shell scripts
+*.sh text diff=shell
+*.bash text diff=shell
+*.zsh text diff=shell
+*.fish text diff=shell
+
+# PowerShell
+*.ps1 text diff=powershell eol=crlf
+*.psm1 text diff=powershell eol=crlf
+*.psd1 text diff=powershell eol=crlf
+
+# Batch files
+*.bat text diff=bat eol=crlf
+*.cmd text diff=bat eol=crlf
+
+# ===========================================
+# CONFIG FILES
+# ===========================================
+# Git
+.gitignore text
+.gitattributes text
+.gitmodules text
+.gitconfig text
+
+# Docker
+Dockerfile text
+docker-compose.yml text
+docker-compose.yaml text
+.dockerignore text
+
+# Package managers
+package.json text
+package-lock.json text
+yarn.lock text
+pnpm-lock.yaml text
+requirements.txt text
+Pipfile text
+Pipfile.lock text
+poetry.lock text
+pyproject.toml text
+Cargo.toml text
+Cargo.lock text
+composer.json text
+composer.lock text
+Gemfile text
+Gemfile.lock text
+
+# Environment
+.env text
+.env.local text
+.env.development text
+.env.test text
+.env.production text
+.env.staging text
+
+# ===========================================
+# BLOCKCHAIN FILES
+# ===========================================
+# Solidity
+*.sol text diff=solidity
+
+# Rust (for Solana)
+*.rs text diff=rust
+Cargo.toml text
+Cargo.lock text
+
+# Python (for Algorand)
+*.py text diff=python
+
+# ===========================================
+# LARGE FILES
+# ===========================================
+# Use Git LFS for large files
+*.zip filter=lfs diff=lfs merge=lfs -text
+*.tar.gz filter=lfs diff=lfs merge=lfs -text
+*.tar.bz2 filter=lfs diff=lfs merge=lfs -text
+*.tar.xz filter=lfs diff=lfs merge=lfs -text
+*.7z filter=lfs diff=lfs merge=lfs -text
+*.rar filter=lfs diff=lfs merge=lfs -text
+
+# Large images
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.gif filter=lfs diff=lfs merge=lfs -text
+*.ico filter=lfs diff=lfs merge=lfs -text
+*.svg filter=lfs diff=lfs merge=lfs -text
+*.webp filter=lfs diff=lfs merge=lfs -text
+*.bmp filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.tif filter=lfs diff=lfs merge=lfs -text
+
+# Large videos
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.avi filter=lfs diff=lfs merge=lfs -text
+*.mov filter=lfs diff=lfs merge=lfs -text
+*.wmv filter=lfs diff=lfs merge=lfs -text
+*.flv filter=lfs diff=lfs merge=lfs -text
+*.webm filter=lfs diff=lfs merge=lfs -text
+*.mkv filter=lfs diff=lfs merge=lfs -text
+*.m4v filter=lfs diff=lfs merge=lfs -text
+
+# Large audio
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.flac filter=lfs diff=lfs merge=lfs -text
+*.aac filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.wma filter=lfs diff=lfs merge=lfs -text
+*.m4a filter=lfs diff=lfs merge=lfs -text
+
+# Large documents
+*.pdf filter=lfs diff=lfs merge=lfs -text
+*.doc filter=lfs diff=lfs merge=lfs -text
+*.docx filter=lfs diff=lfs merge=lfs -text
+*.xls filter=lfs diff=lfs merge=lfs -text
+*.xlsx filter=lfs diff=lfs merge=lfs -text
+*.ppt filter=lfs diff=lfs merge=lfs -text
+*.pptx filter=lfs diff=lfs merge=lfs -text
+*.odt filter=lfs diff=lfs merge=lfs -text
+*.ods filter=lfs diff=lfs merge=lfs -text
+*.odp filter=lfs diff=lfs merge=lfs -text
+
+# ===========================================
+# LINGUIST OVERRIDES
+# ===========================================
+# Mark files as generated to exclude from language stats
+*.min.js linguist-generated=true
+*.min.css linguist-generated=true
+*.bundle.js linguist-generated=true
+*.chunk.js linguist-generated=true
+node_modules/ linguist-vendored=true
+vendor/ linguist-vendored=true
+bower_components/ linguist-vendored=true
+
+# ===========================================
+# DIFF SETTINGS
+# ===========================================
+# Custom diff for specific file types
+*.sql diff=sql
+*.log diff=log
+*.patch diff=patch
+*.diff diff=patch
+
+# ===========================================
+# MERGE STRATEGIES
+# ===========================================
+# Use union merge for specific files
+*.lock merge=union
+package-lock.json merge=union
+yarn.lock merge=union
+pnpm-lock.yaml merge=union
+Pipfile.lock merge=union
+poetry.lock merge=union
+Cargo.lock merge=union
+composer.lock merge=union
+Gemfile.lock merge=union
+
+# ===========================================
+# END OF .gitattributes
+# ===========================================
