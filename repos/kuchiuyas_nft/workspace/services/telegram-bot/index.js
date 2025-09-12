@@ -1,6 +1,7 @@
 import 'dotenv/config';
 import { Telegraf } from 'telegraf';
 import { getAIResponse } from '../../shared/ai/index.js';
+import TicketingSystem from './ticketing_system.js';
 
 const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 const greetings = ['¡Hola!', '¡Buenas!', '¿Qué tal?'];
@@ -29,16 +30,74 @@ function parseBotsFromEnv() {
 
 function attachHandlers(bot, label = '') {
   const prefix = label ? `[${label}] ` : '';
+  const ticketing = new TicketingSystem();
+  
   bot.start(async (ctx) => {
     await ctx.replyWithChatAction('typing');
     await delay(300 + Math.random() * 400);
-    return ctx.reply('Kuchiuyas bot listo ✅\nUsa /ai <mensaje> para consultar IA.');
+    return ctx.reply('🏥 Clínica Panacea - Bot listo ✅\n\nUsa /precios para ver servicios\nUsa /sorteo para el Mundial Bolivia\nUsa /ai <mensaje> para consultar IA.');
   });
   bot.command('test', async (ctx) => {
     await ctx.replyWithChatAction('typing');
     await delay(250 + Math.random() * 300);
     return ctx.reply('hello world 🤖');
   });
+  // Comando de precios
+  bot.command('precios', async (ctx) => {
+    await ctx.replyWithChatAction('typing');
+    await delay(300 + Math.random() * 400);
+    
+    const texto = `🏥 **CLÍNICA PANACEA - PRECIOS** 🏥
+
+📋 **SERVICIOS DISPONIBLES**:
+• Consulta IA médica: 1 boleto (500 BS)
+• Consulta GPT: 1 boleto (500 BS)
+• Consulta NFT: 1 boleto (500 BS)
+• Cirugía plástica: 100 boletos (50,000 BS)
+
+💎 **HOLDERS - PRECIOS ESPECIALES**:
+• Descuentos exclusivos
+• Acceso prioritario
+• Servicios exclusivos
+
+🎫 **SISTEMA DE BOLETOS**:
+• 1 boleto = 500 BS
+• Consultas: 1 boleto
+• Cirugías: 100 boletos
+
+📞 **RESERVA TU CITA**:
+• WhatsApp: +591 69674560
+• Telegram: @Dr_Lalo_bot
+• Email: repositorios.panacea@gmail.com`;
+
+    return ctx.reply(texto, {
+      parse_mode: 'Markdown',
+      reply_markup: {
+        inline_keyboard: [
+          [
+            { text: "🤖 Consulta IA", callback_data: "precio_consulta_ia" },
+            { text: "💬 Consulta GPT", callback_data: "precio_consulta_gpt" }
+          ],
+          [
+            { text: "🎨 Consulta NFT", callback_data: "precio_consulta_nft" },
+            { text: "🏥 Cirugía", callback_data: "precio_cirugia" }
+          ],
+          [
+            { text: "🇧🇴 Sorteo Mundial", callback_data: "sorteo_mundial" },
+            { text: "💎 Ser Holder", callback_data: "ser_holder" }
+          ]
+        ]
+      }
+    });
+  });
+
+  // Comando de sorteo
+  bot.command('sorteo', async (ctx) => {
+    await ctx.replyWithChatAction('typing');
+    await delay(300 + Math.random() * 400);
+    return ticketing.procesarComandoSorteo(ctx);
+  });
+
   bot.command('ai', async (ctx) => {
     const text = ctx.message.text?.replace(/^\/ai\s*/, '') || '';
     if (!text) return ctx.reply('Escribe: /ai <tu pregunta>');
@@ -86,11 +145,72 @@ function attachHandlers(bot, label = '') {
     const choice = ctx.callbackQuery?.data;
     await ctx.replyWithChatAction('typing');
     await delay(250 + Math.random() * 300);
+    
+    // Manejo de callbacks existentes
     if (choice === 'resumen') {
       return ctx.editMessageText('Resumen: 1) Esto 2) Aquello 3) Listo.');
     }
     if (choice === 'pasos') {
       return ctx.editMessageText('Paso a paso:\n1) Abre X\n2) Pulsa Y\n3) Confirma Z');
+    }
+    
+    // Manejo de callbacks de precios
+    if (choice === 'precio_consulta_ia') {
+      return ticketing.procesarComandoPrecios(ctx, 'consulta_ia');
+    }
+    if (choice === 'precio_consulta_gpt') {
+      return ticketing.procesarComandoPrecios(ctx, 'consulta_gpt');
+    }
+    if (choice === 'precio_consulta_nft') {
+      return ticketing.procesarComandoPrecios(ctx, 'consulta_nft');
+    }
+    if (choice === 'precio_cirugia') {
+      return ticketing.procesarComandoPrecios(ctx, 'cirugia_plastica');
+    }
+    
+    // Manejo de callbacks de sorteo
+    if (choice === 'sorteo_mundial') {
+      return ticketing.procesarComandoSorteo(ctx);
+    }
+    if (choice === 'ser_holder') {
+      const texto = `💎 **CÓMO SER HOLDER** 💎
+
+🎯 **PASOS PARA SER HOLDER**:
+1. Compra nuestros tokens
+2. Mantén en tu wallet
+3. Accede a beneficios exclusivos
+4. Participa en sorteos especiales
+
+📱 **COMPRA TOKENS**:
+• Telegram: @Panas_token_bot
+• Wallet: [Dirección del contrato]
+• Precio: [Precio actual]
+
+🏆 **BENEFICIOS DE SER HOLDER**:
+• Precios preferenciales
+• Acceso prioritario
+• Servicios exclusivos
+• Descuentos especiales
+• Doble participación en sorteos
+
+📞 **MÁS INFORMACIÓN**:
+• WhatsApp: +591 69674560
+• Telegram: @Dr_Lalo_bot
+• Email: repositorios.panacea@gmail.com
+
+¡Únete a la familia Panacea! 🌟`;
+      
+      return ctx.editMessageText(texto, {
+        parse_mode: 'Markdown',
+        reply_markup: {
+          inline_keyboard: [
+            [
+              { text: "🎫 Ver Precios", callback_data: "precios" },
+              { text: "🇧🇴 Sorteo Mundial", callback_data: "sorteo_mundial" }
+            ]
+          ]
+        }
+      });
     }
   });
 }

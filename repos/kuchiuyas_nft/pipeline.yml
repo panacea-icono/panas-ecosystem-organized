@@ -1,0 +1,225 @@
+# 🚀 Pipeline CI/CD - Kuchiuyas Bots Ecosystem
+# Automatización completa del despliegue de bots multicanal
+
+name: Kuchiuyas Bots Pipeline
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: 'Environment to deploy'
+        required: true
+        default: 'staging'
+        type: choice
+        options:
+        - staging
+        - production
+
+env:
+  NODE_VERSION: '18'
+  PYTHON_VERSION: '3.9'
+  HEROKU_API_KEY: ${{ secrets.HEROKU_API_KEY }}
+  HUGGINGFACE_TOKEN: ${{ secrets.HUGGINGFACE_TOKEN }}
+
+jobs:
+  # 🔍 Análisis y Validación
+  analyze:
+    name: 🔍 Análisis del Código
+    runs-on: ubuntu-latest
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+      
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      
+      - name: 📦 Install Python Dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install flake8 black isort
+      
+      - name: 🔍 Lint Python Code
+        run: |
+          flake8 datasets/ --max-line-length=100
+          black --check datasets/
+          isort --check-only datasets/
+      
+      - name: 🧪 Test Dataset Pipeline
+        run: |
+          python datasets/fusion_pipeline.py --test
+          python datasets/train_bots.py --test
+          python datasets/integrate_trained_model.py --test
+
+  # 🤖 Setup de Modelos Kuchiuyas
+  setup-models:
+    name: 🤖 Configurar Modelos Kuchiuyas
+    runs-on: ubuntu-latest
+    needs: analyze
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+      
+      - name: 🐍 Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      
+      - name: 📦 Install Dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install huggingface_hub transformers torch
+      
+      - name: 🔐 Setup Hugging Face
+        run: |
+          huggingface-cli login --token ${{ env.HUGGINGFACE_TOKEN }}
+      
+      - name: 📁 Sync iCloud Models
+        run: |
+          chmod +x datasets/setup_kuchiuyas_models.sh
+          ./datasets/setup_kuchiuyas_models.sh
+      
+      - name: 🧪 Test Model Integration
+        run: |
+          python datasets/kuchiuyas_bot_integration.py
+
+  # 🏗️ Build y Test de Bots
+  build-bots:
+    name: 🏗️ Build Bots
+    runs-on: ubuntu-latest
+    needs: setup-models
+    strategy:
+      matrix:
+        bot: [telegram, discord, whatsapp, messenger, gateway]
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+      
+      - name: 🟢 Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: 'npm'
+          cache-dependency-path: |
+            workspace/services/${{ matrix.bot }}/package.json
+            workspace/gateway/package.json
+      
+      - name: 📦 Install Dependencies
+        run: |
+          if [ "${{ matrix.bot }}" = "gateway" ]; then
+            cd workspace/gateway && npm install
+          else
+            cd workspace/services/${{ matrix.bot }}-bot && npm install
+          fi
+      
+      - name: 🧪 Test Bot
+        run: |
+          if [ "${{ matrix.bot }}" = "gateway" ]; then
+            cd workspace/gateway && npm test
+          else
+            cd workspace/services/${{ matrix.bot }}-bot && npm test
+          fi
+      
+      - name: 🐳 Build Docker Image
+        run: |
+          if [ "${{ matrix.bot }}" = "gateway" ]; then
+            docker build -t kuchiuyas-gateway ./workspace/gateway
+          else
+            docker build -t kuchiuyas-${{ matrix.bot }}-bot ./workspace/services/${{ matrix.bot }}-bot
+          fi
+
+  # 🚀 Despliegue en Heroku
+  deploy-heroku:
+    name: 🚀 Deploy a Heroku
+    runs-on: ubuntu-latest
+    needs: build-bots
+    if: github.ref == 'refs/heads/main'
+    environment: production
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+      
+      - name: 🔐 Heroku Login
+        uses: akhileshns/heroku-deploy@v3.12.14
+        with:
+          heroku_api_key: ${{ env.HEROKU_API_KEY }}
+          heroku_app_name: "kuchiuyas-bots-multicanal"
+          heroku_email: "repositorios.panacea@gmail.com"
+      
+      - name: ⚙️ Set Environment Variables
+        run: |
+          heroku config:set TELEGRAM_BOT_TOKEN=${{ secrets.TELEGRAM_BOT_TOKEN }} -a kuchiuyas-bots-multicanal
+          heroku config:set OPENAI_API_KEY=${{ secrets.OPENAI_API_KEY }} -a kuchiuyas-bots-multicanal
+          heroku config:set DISCORD_APP_ID=${{ secrets.DISCORD_APP_ID }} -a kuchiuyas-bots-multicanal
+          heroku config:set DISCORD_PUBLIC_KEY=${{ secrets.DISCORD_PUBLIC_KEY }} -a kuchiuyas-bots-multicanal
+          heroku config:set DISCORD_TOKEN=${{ secrets.DISCORD_TOKEN }} -a kuchiuyas-bots-multicanal
+          heroku config:set WHATSAPP_TOKEN=${{ secrets.WHATSAPP_TOKEN }} -a kuchiuyas-bots-multicanal
+          heroku config:set WHATSAPP_PHONE_NUMBER_ID=${{ secrets.WHATSAPP_PHONE_NUMBER_ID }} -a kuchiuyas-bots-multicanal
+          heroku config:set MESSENGER_PAGE_TOKEN=${{ secrets.MESSENGER_PAGE_TOKEN }} -a kuchiuyas-bots-multicanal
+          heroku config:set META_VERIFY_TOKEN=${{ secrets.META_VERIFY_TOKEN }} -a kuchiuyas-bots-multicanal
+      
+      - name: 🚀 Deploy to Heroku
+        uses: akhileshns/heroku-deploy@v3.12.14
+        with:
+          heroku_api_key: ${{ env.HEROKU_API_KEY }}
+          heroku_app_name: "kuchiuyas-bots-multicanal"
+          heroku_email: "repositorios.panacea@gmail.com"
+          usedocker: true
+          dockerfile: "Dockerfile"
+      
+      - name: 🔄 Scale Dynos
+        run: |
+          heroku ps:scale web=1 worker=1 -a kuchiuyas-bots-multicanal
+      
+      - name: 📊 Health Check
+        run: |
+          sleep 30
+          curl -f https://kuchiuyas-bots-multicanal-60d04ca23a60.herokuapp.com/health || exit 1
+
+  # 🧪 Testing Post-Deploy
+  test-deployment:
+    name: 🧪 Test Deployment
+    runs-on: ubuntu-latest
+    needs: deploy-heroku
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+      
+      - name: 🧪 Test Telegram Bot
+        run: |
+          curl -X POST "https://api.telegram.org/bot${{ secrets.TELEGRAM_BOT_TOKEN }}/getMe"
+      
+      - name: 🧪 Test Discord Bot
+        run: |
+          curl -f https://kuchiuyas-bots-multicanal-60d04ca23a60.herokuapp.com/discord/webhook
+      
+      - name: 🧪 Test WhatsApp Bot
+        run: |
+          curl -f https://kuchiuyas-bots-multicanal-60d04ca23a60.herokuapp.com/whatsapp/webhook
+      
+      - name: 🧪 Test Messenger Bot
+        run: |
+          curl -f https://kuchiuyas-bots-multicanal-60d04ca23a60.herokuapp.com/messenger/webhook
+
+  # 📊 Notificaciones
+  notify:
+    name: 📊 Notificaciones
+    runs-on: ubuntu-latest
+    needs: [deploy-heroku, test-deployment]
+    if: always()
+    steps:
+      - name: 📧 Success Notification
+        if: needs.deploy-heroku.result == 'success' && needs.test-deployment.result == 'success'
+        run: |
+          echo "✅ Pipeline completado exitosamente!"
+          echo "🚀 Bots desplegados en: https://kuchiuyas-bots-multicanal-60d04ca23a60.herokuapp.com"
+      
+      - name: ❌ Failure Notification
+        if: needs.deploy-heroku.result == 'failure' || needs.test-deployment.result == 'failure'
+        run: |
+          echo "❌ Pipeline falló. Revisar logs."
