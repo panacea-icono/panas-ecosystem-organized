@@ -2,6 +2,10 @@ import 'dotenv/config';
 import { Telegraf } from 'telegraf';
 import { getAIResponse } from '../../shared/ai/index.js';
 
+const delay = (ms) => new Promise((r) => setTimeout(r, ms));
+const greetings = ['¡Hola!', '¡Buenas!', '¿Qué tal?'];
+const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+
 function parseBotsFromEnv() {
   const json = process.env.TELEGRAM_BOTS_JSON;
   if (json) {
@@ -25,13 +29,22 @@ function parseBotsFromEnv() {
 
 function attachHandlers(bot, label = '') {
   const prefix = label ? `[${label}] ` : '';
-  bot.start((ctx) => ctx.reply('Kuchiuyas bot listo ✅\nUsa /ai <mensaje> para consultar IA.'));
-  bot.command('test', (ctx) => ctx.reply('hello world 🤖'));
+  bot.start(async (ctx) => {
+    await ctx.replyWithChatAction('typing');
+    await delay(300 + Math.random() * 400);
+    return ctx.reply('Kuchiuyas bot listo ✅\nUsa /ai <mensaje> para consultar IA.');
+  });
+  bot.command('test', async (ctx) => {
+    await ctx.replyWithChatAction('typing');
+    await delay(250 + Math.random() * 300);
+    return ctx.reply('hello world 🤖');
+  });
   bot.command('ai', async (ctx) => {
     const text = ctx.message.text?.replace(/^\/ai\s*/, '') || '';
     if (!text) return ctx.reply('Escribe: /ai <tu pregunta>');
     try {
       await ctx.replyWithChatAction('typing');
+      await delay(350 + Math.random() * 400);
       const reply = await getAIResponse({ prompt: text });
       return ctx.reply(reply.slice(0, 3500));
     } catch (err) {
@@ -42,7 +55,43 @@ function attachHandlers(bot, label = '') {
   bot.on('text', async (ctx) => {
     const txt = ctx.message.text || '';
     if (txt.startsWith('/')) return;
-    return ctx.reply(`Recibido: ${txt}`);
+
+    const low = txt.toLowerCase();
+    await ctx.replyWithChatAction('typing');
+    await delay(300 + Math.random() * 400);
+
+    if (/(^|\s)(hola|buenas|hey)(\!|\?|\s|$)/.test(low)) {
+      return ctx.reply(`${pick(greetings)} ¿En qué te ayudo?`, {
+        reply_markup: {
+          inline_keyboard: [[
+            { text: 'Resumen', callback_data: 'resumen' },
+            { text: 'Paso a paso', callback_data: 'pasos' }
+          ]],
+        },
+      });
+    }
+
+    return ctx.reply('Entendido. ¿Prefieres un resumen o paso a paso?', {
+      reply_markup: {
+        inline_keyboard: [[
+          { text: 'Resumen', callback_data: 'resumen' },
+          { text: 'Paso a paso', callback_data: 'pasos' }
+        ]],
+      },
+    });
+  });
+
+  bot.on('callback_query', async (ctx) => {
+    try { await ctx.answerCbQuery(); } catch {}
+    const choice = ctx.callbackQuery?.data;
+    await ctx.replyWithChatAction('typing');
+    await delay(250 + Math.random() * 300);
+    if (choice === 'resumen') {
+      return ctx.editMessageText('Resumen: 1) Esto 2) Aquello 3) Listo.');
+    }
+    if (choice === 'pasos') {
+      return ctx.editMessageText('Paso a paso:\n1) Abre X\n2) Pulsa Y\n3) Confirma Z');
+    }
   });
 }
 

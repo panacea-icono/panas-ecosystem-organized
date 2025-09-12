@@ -1,3 +1,4 @@
+# cspell:ignore KUCHIUYAS etapa Incluye ETAPA addgroup adduser kuchiuyas pyproject fuente directorios instaladas aplicación estáticos Establecer Cambiar puertos ipython nodemon vuelta herramientas monitoreo asyncio libsndfile torchvision torchaudio safetensors soundfile
 # ===========================================
 # KUCHIUYAS NFT ECOSYSTEM - Dockerfile
 # ===========================================
@@ -5,35 +6,28 @@
 # Incluye: Python, Node.js, Blockchain, IA, y más
 
 # ===========================================
-# ETAPA 1: BASE IMAGE
+# ETAPA 1: BUILDER BASE (con toolchain)
 # ===========================================
-FROM node:20-alpine AS base
+FROM node:20-alpine AS builder-base
 
-# Instalar dependencias del sistema
+# Instalar dependencias del sistema (builder)
 RUN apk add --no-cache \
-    python3 \
-    python3-dev \
-    py3-pip \
-    build-base \
-    linux-headers \
-    libffi-dev \
-    openssl-dev \
-    git \
-    curl \
-    wget \
-    bash \
-    jq \
+    python3 python3-dev py3-pip \
+    build-base linux-headers \
+    libffi-dev openssl-dev \
+    git curl wget bash jq \
+    ca-certificates \
+    && update-ca-certificates \
     && apk upgrade --no-cache \
     && rm -rf /var/cache/apk/*
 
-# Crear usuario no-root
-RUN addgroup -g 1001 -S nodejs && \
-    adduser -S kuchiuyas -u 1001
+# Crear usuario no-root para etapas de build
+RUN addgroup -g 1001 -S nodejs && adduser -S kuchiuyas -u 1001
 
 # ===========================================
 # ETAPA 2: DEPENDENCIAS NODE.JS
 # ===========================================
-FROM base AS node-deps
+FROM builder-base AS node-deps
 
 WORKDIR /app
 
@@ -101,7 +95,7 @@ RUN if [ -f "setup.py" ]; then pip3 install -e .; fi
 # ===========================================
 # ETAPA 6: IMAGEN FINAL
 # ===========================================
-FROM base AS production
+FROM node:20-alpine AS production
 
 # Variables de entorno
 ENV NODE_ENV=production \
@@ -110,12 +104,23 @@ ENV NODE_ENV=production \
     PYTHONUNBUFFERED=1 \
     PORT=8000
 
+# Paquetes runtime mínimos
+RUN apk add --no-cache \
+    python3 py3-pip \
+    libffi openssl \
+    ca-certificates \
+    curl bash jq \
+    && update-ca-certificates \
+    && apk upgrade --no-cache \
+    && rm -rf /var/cache/apk/*
+
 # Crear directorios
 RUN mkdir -p /app /app/logs /app/data /app/models /app/uploads /app/backups
 
-# Copiar dependencias instaladas
-COPY --from=python-deps /usr/local/lib/python3.11/site-packages /usr/local/lib/python3.11/site-packages
-COPY --from=python-deps /usr/local/bin /usr/local/bin
+# Copiar entorno virtual de Python (aislado)
+COPY --from=python-deps /app/.venv /app/.venv
+ENV PATH="/app/.venv/bin:${PATH}"
+# Copiar dependencias Node instaladas
 COPY --from=node-deps /app/node_modules /app/node_modules
 
 # Copiar aplicación

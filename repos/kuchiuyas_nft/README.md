@@ -47,6 +47,20 @@ cd kuchiuyas-nft
 ./scripts/install.sh
 ```
 
+### **Bots Multicanal (Nuevo)**
+
+```bash
+# Desarrollo Local (Docker)
+cp env.local.example .env
+# Editar .env con tus tokens
+./run-local.sh
+
+# Despliegue en Render
+# 1. Conectar repo a Render
+# 2. Crear servicios desde render.yaml  
+# 3. Configurar tokens en RENDER_TOKENS.md
+```
+
 ### **Instalación Manual**
 
 ```bash

@@ -1,427 +1,88 @@
-# ===========================================
-# KUCHIUYAS NFT ECOSYSTEM - docker-compose.yml
-# ===========================================
-# Configuración completa de servicios para el ecosistema Panacea Icono S.A.
-# Incluye: Backend, Frontend, Blockchain, IA, Bases de datos, y más
-
 version: '3.8'
 
 services:
-  # ===========================================
-  # SERVICIO PRINCIPAL
-  # ===========================================
-  kuchiuyas-main:
+  # Discord Bot
+  discord-bot:
     build:
-      context: .
+      context: ./workspace/discord-example-app
       dockerfile: Dockerfile
-      target: production
-    container_name: kuchiuyas-main
     ports:
-      - "8000:8000"  # API FastAPI
-      - "3000:3000"  # Frontend Next.js
-      - "9090:9090"  # Prometheus
+      - "3000:3000"
     environment:
-      - NODE_ENV=production
-      - PYTHON_ENV=production
-      - PROJECT_ENV=production
-      - DATABASE_URL=postgresql://kuchiuyas:${POSTGRES_PASSWORD}@postgres:5432/kuchiuyas
-      - REDIS_URL=redis://redis:6379/0
-      - MONGODB_URL=mongodb://mongodb:27017/kuchiuyas
-    volumes:
-      - ./data:/app/data
-      - ./models:/app/models
-      - ./uploads:/app/uploads
-      - ./logs:/app/logs
-      - ./backups:/app/backups
-      - ./config:/app/config
-    depends_on:
-      - postgres
-      - redis
-      - mongodb
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-
-  # ===========================================
-  # FRONTEND
-  # ===========================================
-  kuchiuyas-frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: kuchiuyas-frontend
-    ports:
-      - "3001:3000"
-    environment:
-      - NODE_ENV=production
-      - NEXT_PUBLIC_API_URL=http://localhost:8000
-      - NEXT_PUBLIC_ALGORAND_NETWORK=testnet
-      - NEXT_PUBLIC_SOLANA_NETWORK=devnet
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
-    depends_on:
-      - kuchiuyas-main
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-
-  # ===========================================
-  # BACKEND API
-  # ===========================================
-  kuchiuyas-api:
-    build:
-      context: ./backend
-      dockerfile: Dockerfile
-    container_name: kuchiuyas-api
-    ports:
-      - "8001:8000"
-    environment:
-      - PYTHON_ENV=production
-      - DATABASE_URL=postgresql://kuchiuyas:${POSTGRES_PASSWORD}@postgres:5432/kuchiuyas
-      - REDIS_URL=redis://redis:6379/0
-    volumes:
-      - ./backend:/app
-      - /app/__pycache__
-    depends_on:
-      - postgres
-      - redis
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-
-  # ===========================================
-  # BLOCKCHAIN SERVICES
-  # ===========================================
-  algorand-node:
-    build:
-      context: ./blockchain/algorand
-      dockerfile: Dockerfile
-    container_name: kuchiuyas-algorand
-    ports:
-      - "4001:4001"  # algod
-      - "8980:8980"  # indexer
-    environment:
-      - ALGORAND_NETWORK=testnet
-      - ALGORAND_ALGOD_TOKEN=${ALGORAND_ALGOD_TOKEN}
-    volumes:
-      - algorand_data:/opt/algorand/node/data
-      - algorand_indexer_data:/opt/algorand/indexer/data
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-
-  solana-validator:
-    build:
-      context: ./blockchain/solana
-      dockerfile: Dockerfile
-    container_name: kuchiuyas-solana
-    ports:
-      - "8899:8899"  # RPC
-      - "8900:8900"  # WebSocket
-    environment:
-      - SOLANA_NETWORK=devnet
-      - SOLANA_RPC_URL=http://localhost:8899
-    volumes:
-      - solana_data:/opt/solana/ledger
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-
-  ethereum-node:
-    build:
-      context: ./blockchain/ethereum
-      dockerfile: Dockerfile
-    container_name: kuchiuyas-ethereum
-    ports:
-      - "8545:8545"  # HTTP RPC
-      - "8546:8546"  # WebSocket RPC
-    environment:
-      - ETHEREUM_NETWORK=goerli
-      - ETHEREUM_RPC_URL=http://localhost:8545
-    volumes:
-      - ethereum_data:/opt/ethereum/data
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-
-  # ===========================================
-  # AI/ML SERVICES
-  # ===========================================
-  ai-service:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: ai-ml
-    container_name: kuchiuyas-ai
-    ports:
-      - "8002:8000"
-    environment:
-      - PYTHON_ENV=production
+      - NODE_ENV=development
+      - PORT=3000
+      - APP_ID=${DISCORD_APP_ID}
+      - PUBLIC_KEY=${DISCORD_PUBLIC_KEY}
+      - DISCORD_TOKEN=${DISCORD_TOKEN}
       - OPENAI_API_KEY=${OPENAI_API_KEY}
-      - HUGGINGFACE_API_TOKEN=${HUGGINGFACE_API_TOKEN}
-      - ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}
     volumes:
-      - ./ai:/app/ai
-      - ./models:/app/models
-      - ai_cache:/app/.cache
+      - ./workspace/discord-example-app:/app
+      - /app/node_modules
     restart: unless-stopped
-    networks:
-      - kuchiuyas-network
 
-  # ===========================================
-  # BASES DE DATOS
-  # ===========================================
-  postgres:
-    image: postgres:15-alpine
-    container_name: kuchiuyas-postgres
+  # WhatsApp Bot
+  whatsapp-bot:
+    build:
+      context: ./workspace/services/whatsapp-bot
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
     environment:
-      - POSTGRES_DB=kuchiuyas
-      - POSTGRES_USER=kuchiuyas
-      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
-      - POSTGRES_INITDB_ARGS=--encoding=UTF-8 --lc-collate=C --lc-ctype=C
+      - NODE_ENV=development
+      - PORT=3001
+      - WHATSAPP_TOKEN=${WHATSAPP_TOKEN}
+      - WHATSAPP_PHONE_NUMBER_ID=${WHATSAPP_PHONE_NUMBER_ID}
+      - META_VERIFY_TOKEN=${META_VERIFY_TOKEN}
     volumes:
-      - postgres_data:/var/lib/postgresql/data
-      - ./scripts/init-db.sql:/docker-entrypoint-initdb.d/init-db.sql
-    ports:
-      - "5432:5432"
+      - ./workspace/services/whatsapp-bot:/app
+      - /app/node_modules
     restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U kuchiuyas -d kuchiuyas"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
-  mongodb:
-    image: mongo:7.0
-    container_name: kuchiuyas-mongodb
+  # Messenger Bot
+  messenger-bot:
+    build:
+      context: ./workspace/services/messenger-bot
+      dockerfile: Dockerfile
+    ports:
+      - "3002:3002"
     environment:
-      - MONGO_INITDB_ROOT_USERNAME=kuchiuyas
-      - MONGO_INITDB_ROOT_PASSWORD=${MONGODB_PASSWORD}
-      - MONGO_INITDB_DATABASE=kuchiuyas
+      - NODE_ENV=development
+      - PORT=3002
+      - MESSENGER_PAGE_TOKEN=${MESSENGER_PAGE_TOKEN}
+      - META_VERIFY_TOKEN=${META_VERIFY_TOKEN}
     volumes:
-      - mongodb_data:/data/db
-      - ./scripts/init-mongo.js:/docker-entrypoint-initdb.d/init-mongo.js
-    ports:
-      - "27017:27017"
+      - ./workspace/services/messenger-bot:/app
+      - /app/node_modules
     restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-    healthcheck:
-      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
 
-  redis:
-    image: redis:7-alpine
-    container_name: kuchiuyas-redis
-    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD}
-    volumes:
-      - redis_data:/data
-    ports:
-      - "6379:6379"
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-    healthcheck:
-      test: ["CMD", "redis-cli", "ping"]
-      interval: 10s
-      timeout: 5s
-      retries: 5
-
-  # ===========================================
-  # CACHE Y SEARCH
-  # ===========================================
-  elasticsearch:
-    image: elasticsearch:8.11.0
-    container_name: kuchiuyas-elasticsearch
+  # Telegram Bot
+  telegram-bot:
+    build:
+      context: ./workspace/services/telegram-bot
+      dockerfile: Dockerfile
     environment:
-      - discovery.type=single-node
-      - xpack.security.enabled=false
-      - "ES_JAVA_OPTS=-Xms512m -Xmx512m"
+      - NODE_ENV=development
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
     volumes:
-      - elasticsearch_data:/usr/share/elasticsearch/data
-    ports:
-      - "9200:9200"
-      - "9300:9300"
+      - ./workspace/services/telegram-bot:/app
+      - /app/node_modules
     restart: unless-stopped
-    networks:
-      - kuchiuyas-network
 
-  # ===========================================
-  # MESSAGE QUEUES
-  # ===========================================
-  rabbitmq:
-    image: rabbitmq:3.12-management
-    container_name: kuchiuyas-rabbitmq
-    environment:
-      - RABBITMQ_DEFAULT_USER=kuchiuyas
-      - RABBITMQ_DEFAULT_PASS=${RABBITMQ_PASSWORD}
-    volumes:
-      - rabbitmq_data:/var/lib/rabbitmq
-    ports:
-      - "5672:5672"   # AMQP
-      - "15672:15672" # Management UI
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-
-  # ===========================================
-  # MONITORING
-  # ===========================================
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: kuchiuyas-prometheus
-    ports:
-      - "9091:9090"
-    volumes:
-      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
-      - prometheus_data:/prometheus
-    command:
-      - '--config.file=/etc/prometheus/prometheus.yml'
-      - '--storage.tsdb.path=/prometheus'
-      - '--web.console.libraries=/etc/prometheus/console_libraries'
-      - '--web.console.templates=/etc/prometheus/consoles'
-      - '--storage.tsdb.retention.time=200h'
-      - '--web.enable-lifecycle'
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-
-  grafana:
-    image: grafana/grafana:latest
-    container_name: kuchiuyas-grafana
-    ports:
-      - "3001:3000"
-    environment:
-      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD}
-    volumes:
-      - grafana_data:/var/lib/grafana
-      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
-    depends_on:
-      - prometheus
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-
-  # ===========================================
-  # REVERSE PROXY
-  # ===========================================
+  # Nginx Reverse Proxy (opcional)
   nginx:
     image: nginx:alpine
-    container_name: kuchiuyas-nginx
     ports:
       - "80:80"
       - "443:443"
     volumes:
-      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
-      - ./nginx/conf.d:/etc/nginx/conf.d
-      - ./ssl:/etc/nginx/ssl
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
     depends_on:
-      - kuchiuyas-main
-      - kuchiuyas-frontend
+      - discord-bot
+      - whatsapp-bot
+      - messenger-bot
     restart: unless-stopped
-    networks:
-      - kuchiuyas-network
 
-  # ===========================================
-  # DEVELOPMENT TOOLS
-  # ===========================================
-  kuchiuyas-dev:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: development
-    container_name: kuchiuyas-dev
-    ports:
-      - "8003:8000"
-      - "8888:8888"  # Jupyter
-    environment:
-      - NODE_ENV=development
-      - PYTHON_ENV=development
-      - PROJECT_ENV=development
-    volumes:
-      - .:/app
-      - /app/node_modules
-      - /app/__pycache__
-    depends_on:
-      - postgres
-      - redis
-    restart: unless-stopped
-    networks:
-      - kuchiuyas-network
-
-  # ===========================================
-  # TESTING
-  # ===========================================
-  kuchiuyas-test:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      target: testing
-    container_name: kuchiuyas-test
-    environment:
-      - NODE_ENV=test
-      - PYTHON_ENV=test
-      - PROJECT_ENV=test
-      - DATABASE_URL=postgresql://kuchiuyas:${POSTGRES_PASSWORD}@postgres:5432/kuchiuyas_test
-    volumes:
-      - .:/app
-    depends_on:
-      - postgres
-      - redis
-    networks:
-      - kuchiuyas-network
-    command: ["python3", "-m", "pytest", "tests/", "-v", "--cov=src", "--cov-report=html"]
-
-# ===========================================
-# VOLUMES
-# ===========================================
-volumes:
-  postgres_data:
-    driver: local
-  mongodb_data:
-    driver: local
-  redis_data:
-    driver: local
-  elasticsearch_data:
-    driver: local
-  rabbitmq_data:
-    driver: local
-  prometheus_data:
-    driver: local
-  grafana_data:
-    driver: local
-  algorand_data:
-    driver: local
-  algorand_indexer_data:
-    driver: local
-  solana_data:
-    driver: local
-  ethereum_data:
-    driver: local
-  ai_cache:
-    driver: local
-
-# ===========================================
-# NETWORKS
-# ===========================================
 networks:
-  kuchiuyas-network:
-    driver: bridge
-    ipam:
-      config:
-        - subnet: 172.20.0.0/16
-          gateway: 172.20.0.1
-
-# ===========================================
-# END OF docker-compose.yml
-# ===========================================
+  default:
+    name: kuchiuyas-bots

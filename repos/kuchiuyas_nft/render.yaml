@@ -1,0 +1,108 @@
+services:
+  # Discord Bot - Web Service
+  - type: web
+    name: kuchiuyas-discord-bot
+    env: node
+    plan: starter
+    buildCommand: cd workspace/discord-example-app && npm install
+    startCommand: cd workspace/discord-example-app && npm run dev
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: APP_ID
+        fromDatabase:
+          name: discord-config
+          property: app_id
+      - key: PUBLIC_KEY
+        fromDatabase:
+          name: discord-config
+          property: public_key
+      - key: DISCORD_TOKEN
+        fromDatabase:
+          name: discord-config
+          property: discord_token
+      - key: OPENAI_API_KEY
+        fromDatabase:
+          name: openai-config
+          property: api_key
+
+  # WhatsApp Bot - Web Service
+  - type: web
+    name: kuchiuyas-whatsapp-bot
+    env: node
+    plan: starter
+    buildCommand: cd workspace/services/whatsapp-bot && npm install
+    startCommand: cd workspace/services/whatsapp-bot && node index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+      - key: WHATSAPP_TOKEN
+        fromDatabase:
+          name: whatsapp-config
+          property: token
+      - key: WHATSAPP_PHONE_NUMBER_ID
+        fromDatabase:
+          name: whatsapp-config
+          property: phone_number_id
+      - key: META_VERIFY_TOKEN
+        fromDatabase:
+          name: meta-config
+          property: verify_token
+
+  # Messenger Bot - Web Service
+  - type: web
+    name: kuchiuyas-messenger-bot
+    env: node
+    plan: starter
+    buildCommand: cd workspace/services/messenger-bot && npm install
+    startCommand: cd workspace/services/messenger-bot && node index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3002
+      - key: MESSENGER_PAGE_TOKEN
+        fromDatabase:
+          name: messenger-config
+          property: page_token
+      - key: META_VERIFY_TOKEN
+        fromDatabase:
+          name: meta-config
+          property: verify_token
+
+  # Telegram Bot - Background Worker
+  - type: worker
+    name: kuchiuyas-telegram-bot
+    env: node
+    plan: starter
+    buildCommand: cd workspace/services/telegram-bot && npm install
+    startCommand: cd workspace/services/telegram-bot && node index.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TELEGRAM_BOT_TOKEN
+        fromDatabase:
+          name: telegram-config
+          property: bot_token
+      - key: OPENAI_API_KEY
+        fromDatabase:
+          name: openai-config
+          property: api_key
+
+databases:
+  - name: discord-config
+    plan: starter
+  - name: whatsapp-config
+    plan: starter
+  - name: messenger-config
+    plan: starter
+  - name: telegram-config
+    plan: starter
+  - name: meta-config
+    plan: starter
+  - name: openai-config
+    plan: starter

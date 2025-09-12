@@ -455,3 +455,4 @@ class MedicalPromotionSystem:
         }
         
         return benefits.get(surgery_type, [])
+
