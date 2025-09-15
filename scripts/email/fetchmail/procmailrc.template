@@ -1,0 +1,12 @@
+LOGFILE=$HOME/procmail.log
+
+# Copia a Gmail
+:0 c
+* .*
+! usuario@gmail.com
+
+# Reenvío a iCloud usando msmtp (ajusta ruta y cuenta)
+:0
+* .*
+| (formail -A "X-Forwarded-By: Ignacio/Hostinger VPS" ; cat) | /usr/bin/msmtp -a hostinger usuario@icloud.com
+

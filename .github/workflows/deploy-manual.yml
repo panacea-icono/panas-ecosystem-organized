@@ -1,0 +1,29 @@
+name: Manual Deploy (placeholder)
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to deploy to
+        required: true
+        default: staging
+        type: choice
+        options:
+          - staging
+          - production
+      force_deploy:
+        description: Force deployment
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  noop:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Print inputs
+        run: |
+          echo "Environment: ${{ inputs.environment }}"
+          echo "Force deploy: ${{ inputs.force_deploy }}"
+

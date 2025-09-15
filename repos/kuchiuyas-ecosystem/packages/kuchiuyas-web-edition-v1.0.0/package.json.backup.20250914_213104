@@ -1,0 +1,117 @@
+{
+  "name": "kuchiuyas-web-edition",
+  "version": "1.0.0",
+  "description": "Paquete completo para la edición de la página web de Kuchiuyas con integración de IA y e-commerce",
+  "main": "README.md",
+  "scripts": {
+    "install": "./activate_theme_plugin.sh",
+    "sync": "./sync_simple.sh",
+    "sync-complete": "./sync_to_hostinger.sh",
+    "setup": "./start_web_editing.sh"
+  },
+  "keywords": [
+    "wordpress",
+    "theme",
+    "plugin",
+    "ai",
+    "openai",
+    "huggingface",
+    "ecommerce",
+    "woocommerce",
+    "cryptocurrency",
+    "kuchiuyas",
+    "panacea"
+  ],
+  "author": {
+    "name": "Panacea Icono S.A.",
+    "email": "repositorios.panacea@gmail.com"
+  },
+  "license": "Proprietary",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/panacea-icono/panas-ecosystem-organized.git",
+    "directory": "packages/kuchiuyas-web-edition-v1.0.0"
+  },
+  "bugs": {
+    "url": "https://github.com/panacea-icono/panas-ecosystem-organized/issues",
+    "email": "repositorios.panacea@gmail.com"
+  },
+  "homepage": "https://kuchiuyas.com",
+  "engines": {
+    "wordpress": ">=5.0.0",
+    "php": ">=7.4.0"
+  },
+  "dependencies": {
+    "wordpress": ">=5.0.0",
+    "woocommerce": ">=5.0.0"
+  },
+  "devDependencies": {
+    "wp-cli": ">=2.0.0"
+  },
+  "config": {
+    "openai_api_key": "required",
+    "huggingface_api_token": "required",
+    "hostinger_ssh_host": "145.223.89.50",
+    "hostinger_ssh_port": "65002",
+    "hostinger_ssh_user": "u485132360"
+  },
+  "files": [
+    "theme-development/",
+    "plugins-custom/",
+    "*.sh",
+    "*.md",
+    "package.json"
+  ],
+  "directories": {
+    "theme": "theme-development/kuchiuyas-child-theme/",
+    "plugin": "plugins-custom/kuchiuyas-ai-integration/"
+  },
+  "features": [
+    "AI Text Generation",
+    "AI Image Generation", 
+    "E-commerce Integration",
+    "Cryptocurrency Payments",
+    "Responsive Design",
+    "WordPress Integration",
+    "Custom Post Types",
+    "Shortcodes",
+    "Security Features",
+    "Automation Scripts"
+  ],
+  "requirements": {
+    "php": ">=7.4.0",
+    "mysql": ">=5.6.0",
+    "apache": ">=2.4.0",
+    "nginx": ">=1.18.0"
+  },
+  "installation": {
+    "steps": [
+      "1. Copy theme to wp-content/themes/",
+      "2. Copy plugin to wp-content/plugins/",
+      "3. Activate theme and plugin",
+      "4. Configure API keys",
+      "5. Run setup scripts"
+    ]
+  },
+  "support": {
+    "email": "repositorios.panacea@gmail.com",
+    "documentation": "README.md",
+    "issues": "https://github.com/panacea-icono/panas-ecosystem-organized/issues"
+  },
+  "changelog": {
+    "1.0.0": {
+      "date": "2025-09-15",
+      "changes": [
+        "Initial release",
+        "Kuchiuyas Child Theme",
+        "Kuchiuyas AI Integration Plugin",
+        "OpenAI and Hugging Face integration",
+        "WooCommerce e-commerce setup",
+        "Cryptocurrency payment integration",
+        "Custom pages and post types",
+        "Automation scripts",
+        "Complete documentation"
+      ]
+    }
+  }
+}

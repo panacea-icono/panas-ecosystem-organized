@@ -1,0 +1,15 @@
+defaults
+logfile ~/.msmtp.log
+tls on
+tls_trust_file /etc/ssl/certs/ca-certificates.crt
+
+account hostinger
+host smtp.hostinger.com
+port 465
+auth on
+user usuario@tu-dominio.com
+passwordeval "printenv HOSTINGER_SMTP_PASS"
+tls_starttls off
+
+account default : hostinger
+

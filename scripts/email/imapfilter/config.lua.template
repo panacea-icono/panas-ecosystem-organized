@@ -1,0 +1,33 @@
+-- IMAPFilter config (template)
+-- Usage: export IMAP_USER, IMAP_PASS, then: imapfilter -c scripts/email/imapfilter/config.lua.template
+
+options.timeout = 60
+options.subscribe = true
+
+account = IMAP{
+  server = os.getenv("IMAP_HOST") or "imap.hostinger.com",
+  username = os.getenv("IMAP_USER"),
+  password = os.getenv("IMAP_PASS"),
+  ssl = "ssl",
+  port = 993
+}
+
+inbox = account["INBOX"]
+
+-- GitHub → GitHub
+gh = inbox:contain_from("github.com")
+gh:move_messages(account["INBOX/GitHub"])
+
+-- Facturas
+billing = inbox:match_subject("Factura") + inbox:match_subject("Invoice")
+billing:move_messages(account["INBOX/Billing"])
+
+-- Ventas
+ventas = inbox:contain_to("ventas@tu-dominio.com") + inbox:match_subject("Pedido")
+ventas:move_messages(account["INBOX/Ventas"])
+
+-- URGENTE
+urg = inbox:match_subject("URGENTE")
+urg:add_flags({"\\Flagged"})
+urg:move_messages(account["INBOX/Prioridad"])
+

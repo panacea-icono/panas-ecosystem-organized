@@ -11,7 +11,7 @@ const Redis = require('redis');
 const { Pool } = require('pg');
 const winston = require('winston');
 const Joi = require('joi');
-const { RateLimiterRedis } = require('rate-limiter-flexible');
+const { RateLimiterRedis, RateLimiterMemory } = require('rate-limiter-flexible');
 
 // Initialize Express app
 const app = express();
@@ -36,20 +36,35 @@ const logger = winston.createLogger({
 const openai = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY
 });
+if (!process.env.OPENAI_API_KEY) {
+  console.warn('OPENAI_API_KEY is not set. OpenAI calls will fail.');
+}
 
-// Initialize Telegram Bot
-const telegramBot = new TelegramBot(process.env.TELEGRAM_BOT_TOKEN, { polling: false });
+// Initialize Telegram Bot (safe fallback if token missing)
+let telegramBot;
+if (process.env.TELEGRAM_BOT_TOKEN) {
+  telegramBot = new TelegramBot(process.env.TELEGRAM_BOT_TOKEN, { polling: false });
+} else {
+  console.warn('TELEGRAM_BOT_TOKEN is not set. Disabling Telegram features.');
+  telegramBot = {
+    sendMessage: async () => { /* no-op */ },
+  };
+}
 
-// Initialize Redis
-const redisClient = Redis.createClient({
-  url: process.env.REDIS_URL || 'redis://localhost:6379'
-});
-
-redisClient.on('error', (err) => {
-  logger.error('Redis Client Error:', err);
-});
-
-redisClient.connect();
+// Initialize Redis (optional). Fallback to in-memory rate limiter if not configured
+let redisClient = null;
+if (process.env.REDIS_URL) {
+  redisClient = Redis.createClient({
+    url: process.env.REDIS_URL
+  });
+  redisClient.on('error', (err) => {
+    logger.error('Redis Client Error:', err);
+  });
+  // best-effort connect, do not await to avoid blocking startup
+  redisClient.connect().catch((err) => logger.error('Redis connect failed:', err));
+} else {
+  console.warn('REDIS_URL is not set. Using in-memory rate limiter.');
+}
 
 // Initialize PostgreSQL
 const pool = new Pool({
@@ -58,12 +73,17 @@ const pool = new Pool({
 });
 
 // Initialize rate limiter
-const rateLimiter = new RateLimiterRedis({
-  storeClient: redisClient,
-  keyPrefix: 'vaser_gpt',
-  points: 10, // Number of requests
-  duration: 60, // Per 60 seconds
-});
+const rateLimiter = redisClient
+  ? new RateLimiterRedis({
+      storeClient: redisClient,
+      keyPrefix: 'vaser_gpt',
+      points: 10,
+      duration: 60,
+    })
+  : new RateLimiterMemory({
+      points: 10,
+      duration: 60,
+    });
 
 // Middleware
 app.use(helmet());
@@ -619,4 +639,13 @@ process.on('SIGTERM', () => {
 process.on('SIGINT', () => {
   logger.info('SIGINT received, shutting down gracefully');
   process.exit(0);
+});
+// Root status
+app.get('/', (req, res) => {
+  res.json({
+    service: 'vaser-gpt-api',
+    status: 'ok',
+    version: '1.0.0',
+    env: process.env.NODE_ENV || 'development'
+  });
 });

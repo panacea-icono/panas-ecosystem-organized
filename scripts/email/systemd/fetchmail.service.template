@@ -1,0 +1,14 @@
+[Unit]
+Description=Fetchmail forwarder for Hostinger mailbox
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/default/fetchmail_hostinger
+ExecStart=/usr/bin/fetchmail -v -f /opt/panas/scripts/email/fetchmail/fetchmailrc.template
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
+

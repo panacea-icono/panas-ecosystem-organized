@@ -1,0 +1,9 @@
+set daemon 300
+set syslog
+
+poll imap.hostinger.com proto IMAP
+  user "usuario@tu-dominio.com" with password "CAMBIA_ESTA_CONTRASEÑA"
+  ssl
+  mda "/usr/bin/procmail -m $HOME/scripts/email/fetchmail/procmailrc.template"
+  keep
+

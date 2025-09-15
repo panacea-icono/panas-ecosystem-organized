@@ -1,0 +1,1334 @@
+=== repos/kuchiuyas_nft/workspace/vercel-discord-api/node_modules/discord-interactions/dist/webhooks.d.ts ===
+2: * @see {@link https://discord.com/developers/docs/events/webhook-events#webhook-types}
+4:export declare enum WebhookType {
+10:     * A webhook event.
+16: * @see {@link https://discord.com/developers/docs/events/webhook-events#event-types}
+18:export declare enum WebhookEventType {
+
+=== repos/kuchiuyas_nft/workspace/vercel-discord-api/node_modules/discord-interactions/dist/index.js ===
+211:__exportStar(require("./webhooks"), exports);
+
+=== repos/kuchiuyas_nft/workspace/vercel-discord-api/node_modules/discord-interactions/dist/webhooks.js ===
+3:exports.WebhookEventType = exports.WebhookType = void 0;
+5: * @see {@link https://discord.com/developers/docs/events/webhook-events#webhook-types}
+7:var WebhookType;
+8:(function (WebhookType) {
+12:    WebhookType[WebhookType["PING"] = 0] = "PING";
+14:     * A webhook event.
+16:    WebhookType[WebhookType["EVENT"] = 1] = "EVENT";
+17:})(WebhookType || (exports.WebhookType = WebhookType = {}));
+20: * @see {@link https://discord.com/developers/docs/events/webhook-events#event-types}
+22:var WebhookEventType;
+23:(function (WebhookEventType) {
+27:    WebhookEventType["APPLICATION_AUTHORIZED"] = "APPLICATION_AUTHORIZED";
+31:    WebhookEventType["ENTITLEMENT_CREATE"] = "ENTITLEMENT_CREATE";
+35:    WebhookEventType["QUEST_USER_ENROLLMENT"] = "QUEST_USER_ENROLLMENT";
+36:})(WebhookEventType || (exports.WebhookEventType = WebhookEventType = {}));
+37://# sourceMappingURL=webhooks.js.map
+
+=== repos/kuchiuyas_nft/workspace/vercel-discord-api/node_modules/discord-interactions/dist/index.d.ts ===
+94:export * from './webhooks';
+
+=== repos/kuchiuyas_nft/workspace/aiadult-platform/backend/app/bots/telegram_erotic_bot.py ===
+40:    def __init__(self, token: str, webhook_url: Optional[str] = None):
+42:        self.webhook_url = webhook_url
+52:        # Configurar webhook si se proporciona
+53:        if webhook_url:
+54:            self._setup_webhook()
+83:    def _setup_webhook(self):
+84:        """Configurar webhook para el bot"""
+86:            self.application.bot.set_webhook(url=self.webhook_url)
+87:            logger.info(f"Webhook configurado en: {self.webhook_url}")
+89:            logger.error(f"Error configurando webhook: {e}")
+531:• Webhooks para integraciones
+702:def create_telegram_bot(token: str, webhook_url: Optional[str] = None) -> TelegramEroticBot:
+704:    return TelegramEroticBot(token, webhook_url)
+706:# Función para webhook
+707:async def handle_webhook(webhook_data: Dict) -> Dict:
+708:    """Manejar webhooks para integración con otros servicios"""
+710:        # Extraer datos del webhook
+711:        action = webhook_data.get("action", "generate")
+712:        content_type = webhook_data.get("content_type", "story")
+713:        mood = webhook_data.get("mood", "passionate")
+714:        user_id = webhook_data.get("user_id", "unknown")
+740:        logger.error(f"Error en webhook: {e}")
+
+=== repos/kuchiuyas_nft/workspace/aiadult-platform/backend/app/config/settings.py ===
+73:    # Configuración de Webhooks
+74:    WEBHOOK_SECRET: str = Field(default="aiadult_webhook_secret_2025", env="WEBHOOK_SECRET")
+210:    def get_webhook_urls(self) -> Dict[str, str]:
+211:        """Obtener URLs de webhooks configuradas"""
+218:            urls["wordpress"] = f"{self.WORDPRESS_URL}/wp-json/aiadult/v1/webhook"
+220:        # URL base para webhooks internos
+221:        urls["internal"] = f"http://{self.HOST}:{self.PORT}/webhook"
+246:            "webhook_secret": self.WEBHOOK_SECRET,
+247:            "telegram_webhook_secret": self.TELEGRAM_WEBHOOK_SECRET
+304:            "webhook_urls": self.get_webhook_urls(),
+
+=== repos/kuchiuyas_nft/workspace/aiadult-platform/backend/app/marketplace/wordpress_integration.py ===
+595:# Función para webhook de creación de producto
+596:async def webhook_create_wordpress_product(webhook_data: Dict) -> Dict:
+597:    """Crear producto en WordPress desde webhook"""
+599:        # Extraer datos del webhook
+600:        wp_config = webhook_data.get("wordpress_config", {})
+601:        content_data = webhook_data.get("content", {})
+602:        price = webhook_data.get("price", 0.0)
+603:        nft_data = webhook_data.get("nft_data")
+630:        logger.error(f"Error en webhook de creación de producto: {e}")
+
+=== repos/kuchiuyas_nft/workspace/aiadult-platform/backend/app/blockchain/algorand_nft.py ===
+582:# Función para webhook de creación de NFT
+583:async def webhook_create_nft(webhook_data: Dict) -> Dict:
+584:    """Crear NFT desde webhook"""
+586:        # Extraer datos del webhook
+587:        content_data = webhook_data.get("content", {})
+588:        nft_type_str = webhook_data.get("nft_type", "story")
+589:        price = webhook_data.get("price")
+590:        royalty_percentage = webhook_data.get("royalty_percentage", 5.0)
+619:        logger.error(f"Error en webhook de creación de NFT: {e}")
+
+=== repos/kuchiuyas_nft/workspace/aiadult-platform/backend/app/ai/erotic_generator.py ===
+662:# Función para uso en webhooks
+663:async def webhook_generate_content(webhook_data: Dict) -> Dict:
+665:    Genera contenido para webhooks de Telegram o otros servicios
+668:        # Extraer parámetros del webhook
+669:        content_type_str = webhook_data.get("content_type", "story")
+670:        mood_str = webhook_data.get("mood", "passionate")
+679:        # Formatear respuesta para webhook
+684:            "webhook_id": webhook_data.get("id", "unknown")
+688:        logger.error(f"Error en webhook: {e}")
+692:            "webhook_id": webhook_data.get("id", "unknown")
+
+=== repos/kuchiuyas_nft/workspace/aiadult-platform/backend/app/main.py ===
+24:    from .webhooks.integration_webhooks import create_webhook_manager
+45:webhook_manager = None
+51:    global ai_generator, telegram_bot, nft_manager, nft_marketplace, wordpress_marketplace, webhook_manager, marketplace_core
+90:        # Inicializar gestor de webhooks
+92:            webhook_manager = create_webhook_manager()
+93:            logger.info("✅ Gestor de webhooks inicializado")
+116:        if webhook_manager:
+117:            # Cerrar conexiones del webhook manager si es necesario
+118:            logger.info("✅ Gestor de webhooks cerrado")
+161:    ### 🔗 **Sistema de Webhooks**
+288:    if webhook_manager:
+289:        health_status["modules"]["webhook_manager"] = "operational"
+291:        health_status["modules"]["webhook_manager"] = "not_available"
+330:        "webhook_urls": settings.get_webhook_urls(),
+499:# Rutas de Webhooks
+500:@app.post("/webhook/integrated")
+501:async def integrated_webhook(request: dict):
+502:    """Webhook integrado para múltiples servicios"""
+504:        if not webhook_manager:
+505:            raise HTTPException(status_code=503, detail="Gestor de webhooks no disponible")
+507:        # Procesar webhook integrado
+508:        result = await webhook_manager._handle_webhook(
+517:        logger.error(f"Error en webhook integrado: {e}")
+544:            "webhooks": {
+545:                "/webhook/integrated": "Webhook integrado"
+569:            "Sistema de webhooks para automatización",
+
+=== repos/kuchiuyas_nft/workspace/aiadult-platform/backend/app/webhooks/integration_webhooks.py ===
+2:AIAdult Platform - Sistema de Webhooks de Integración
+24:        generate_erotic_content_autonomously, webhook_generate_content
+26:    from ..bots.telegram_erotic_bot import handle_webhook as telegram_webhook
+27:    from ..blockchain.algorand_nft import webhook_create_nft
+38:WEBHOOK_SECRET = "aiadult_webhook_secret_2025"
+45:class WebhookManager:
+47:    Gestor central de webhooks para toda la plataforma
+52:            title="AIAdult Platform - Webhooks de Integración",
+53:            description="Sistema de webhooks para IA autogenerativa, Telegram Bots y NFTs",
+57:        self.webhook_handlers = {}
+58:        self.webhook_history = []
+63:            self._setup_webhook_handlers()
+68:    def _setup_webhook_handlers(self):
+69:        """Configurar handlers de webhooks"""
+70:        self.webhook_handlers = {
+71:            "content_generation": self._handle_content_generation_webhook,
+72:            "telegram_bot": self._handle_telegram_webhook,
+73:            "nft_creation": self._handle_nft_creation_webhook,
+74:            "marketplace": self._handle_marketplace_webhook,
+75:            "analytics": self._handle_analytics_webhook
+81:        @self.app.post("/webhook/content")
+82:        async def content_webhook(
+86:            """Webhook para generación de contenido"""
+87:            return await self._handle_webhook(request, "content_generation", authorization)
+89:        @self.app.post("/webhook/telegram")
+90:        async def telegram_webhook_route(
+94:            """Webhook para bot de Telegram"""
+95:            return await self._handle_webhook(request, "telegram_bot", authorization)
+97:        @self.app.post("/webhook/nft")
+98:        async def nft_webhook(
+102:            """Webhook para creación de NFTs"""
+103:            return await self._handle_webhook(request, "nft_creation", authorization)
+105:        @self.app.post("/webhook/marketplace")
+106:        async def marketplace_webhook(
+110:            """Webhook para marketplace"""
+111:            return await self._handle_webhook(request, "marketplace", authorization)
+113:        @self.app.post("/webhook/analytics")
+114:        async def analytics_webhook(
+118:            """Webhook para analytics"""
+119:            return await self._handle_webhook(request, "analytics", authorization)
+121:        @self.app.get("/webhook/status")
+122:        async def webhook_status():
+123:            """Estado de los webhooks"""
+124:            return await self._get_webhook_status()
+126:        @self.app.get("/webhook/history")
+127:        async def webhook_history(limit: int = 50):
+128:            """Historial de webhooks"""
+129:            return await self._get_webhook_history(limit)
+131:        @self.app.post("/webhook/test")
+132:        async def test_webhook(
+136:            """Webhook de prueba"""
+137:            return await self._test_webhook(request, authorization)
+139:    async def _handle_webhook(self, request: Request, webhook_type: str, 
+141:        """Manejar webhook genérico"""
+144:            if not self._verify_authorization(authorization, webhook_type):
+147:            # Obtener datos del webhook
+148:            webhook_data = await request.json()
+150:            # Verificar firma del webhook si es necesario
+151:            if not self._verify_webhook_signature(request, webhook_data):
+152:                raise HTTPException(status_code=400, detail="Firma de webhook inválida")
+154:            # Procesar webhook
+155:            handler = self.webhook_handlers.get(webhook_type)
+157:                raise HTTPException(status_code=400, detail="Tipo de webhook no soportado")
+159:            result = await handler(webhook_data)
+161:            # Registrar webhook
+162:            await self._log_webhook(webhook_type, webhook_data, result)
+169:            logger.error(f"Error procesando webhook {webhook_type}: {e}")
+175:    def _verify_authorization(self, authorization: str, webhook_type: str) -> bool:
+176:        """Verificar autorización del webhook"""
+187:        expected_key = API_KEYS.get(webhook_type)
+193:    def _verify_webhook_signature(self, request: Request, webhook_data: Dict) -> bool:
+194:        """Verificar firma del webhook para seguridad adicional"""
+197:            signature = request.headers.get("X-Webhook-Signature")
+202:            payload = json.dumps(webhook_data, sort_keys=True)
+212:            logger.warning(f"Error verificando firma del webhook: {e}")
+215:    async def _handle_content_generation_webhook(self, webhook_data: Dict) -> Dict:
+216:        """Manejar webhook de generación de contenido"""
+224:            # Extraer parámetros del webhook
+225:            content_type_str = webhook_data.get("content_type", "story")
+226:            mood_str = webhook_data.get("mood", "passionate")
+227:            user_id = webhook_data.get("user_id", "unknown")
+228:            webhook_id = webhook_data.get("webhook_id", "unknown")
+246:                "webhook_id": webhook_id,
+253:            logger.info(f"Contenido generado exitosamente para webhook {webhook_id}")
+257:            logger.error(f"Error en webhook de generación de contenido: {e}")
+261:                "webhook_id": webhook_data.get("webhook_id", "unknown")
+264:    async def _handle_telegram_webhook(self, webhook_data: Dict) -> Dict:
+265:        """Manejar webhook del bot de Telegram"""
+267:            # Procesar webhook de Telegram
+268:            result = await telegram_webhook(webhook_data)
+271:            result["webhook_type"] = "telegram_bot"
+277:            logger.error(f"Error en webhook de Telegram: {e}")
+281:                "webhook_type": "telegram_bot"
+284:    async def _handle_nft_creation_webhook(self, webhook_data: Dict) -> Dict:
+285:        """Manejar webhook de creación de NFTs"""
+287:            # Procesar webhook de creación de NFT
+288:            result = await webhook_create_nft(webhook_data)
+291:            result["webhook_type"] = "nft_creation"
+297:            logger.error(f"Error en webhook de creación de NFT: {e}")
+301:                "webhook_type": "nft_creation"
+304:    async def _handle_marketplace_webhook(self, webhook_data: Dict) -> Dict:
+305:        """Manejar webhook del marketplace"""
+307:            action = webhook_data.get("action", "unknown")
+311:                result = await self._handle_list_nft(webhook_data)
+314:                result = await self._handle_purchase_nft(webhook_data)
+317:                result = await self._handle_get_listings(webhook_data)
+325:            result["webhook_type"] = "marketplace"
+331:            logger.error(f"Error en webhook del marketplace: {e}")
+335:                "webhook_type": "marketplace"
+338:    async def _handle_analytics_webhook(self, webhook_data: Dict) -> Dict:
+339:        """Manejar webhook de analytics"""
+341:            event_type = webhook_data.get("event_type", "unknown")
+342:            event_data = webhook_data.get("event_data", {})
+357:            logger.error(f"Error en webhook de analytics: {e}")
+361:                "webhook_type": "analytics"
+364:    async def _handle_list_nft(self, webhook_data: Dict) -> Dict:
+373:    async def _handle_purchase_nft(self, webhook_data: Dict) -> Dict:
+382:    async def _handle_get_listings(self, webhook_data: Dict) -> Dict:
+400:    async def _log_webhook(self, webhook_type: str, webhook_data: Dict, result: Dict):
+401:        """Registrar webhook en el historial"""
+402:        webhook_record = {
+403:            "id": hashlib.md5(f"{webhook_type}_{datetime.now().isoformat()}".encode()).hexdigest()[:8],
+404:            "type": webhook_type,
+406:            "data": webhook_data,
+411:        self.webhook_history.append(webhook_record)
+413:        # Mantener solo los últimos 1000 webhooks
+414:        if len(self.webhook_history) > 1000:
+415:            self.webhook_history = self.webhook_history[-1000:]
+417:    async def _get_webhook_status(self) -> Dict:
+418:        """Obtener estado de los webhooks"""
+421:            "webhooks_configured": len(self.webhook_handlers),
+423:            "total_webhooks_processed": len(self.webhook_history),
+424:            "last_webhook": self.webhook_history[-1] if self.webhook_history else None,
+429:    async def _get_webhook_history(self, limit: int = 50) -> Dict:
+430:        """Obtener historial de webhooks"""
+431:        recent_webhooks = self.webhook_history[-limit:] if self.webhook_history else []
+434:            "total_webhooks": len(self.webhook_history),
+435:            "recent_webhooks": recent_webhooks,
+439:    async def _test_webhook(self, request: Request, authorization: str) -> JSONResponse:
+440:        """Probar webhook"""
+451:                "webhook_id": "test_webhook_001"
+454:            # Procesar webhook de prueba
+455:            result = await self._handle_content_generation_webhook(test_data)
+459:                "message": "Webhook de prueba ejecutado exitosamente",
+471:        """Ejecutar el servidor de webhooks"""
+474:# Instancia global del gestor de webhooks
+475:webhook_manager = WebhookManager()
+477:# Función para crear instancia del gestor de webhooks
+478:def create_webhook_manager() -> WebhookManager:
+479:    """Crear instancia del gestor de webhooks"""
+480:    return WebhookManager()
+482:# Función para ejecutar servidor de webhooks
+483:def run_webhook_server(host: str = "0.0.0.0", port: int = 8000):
+484:    """Ejecutar servidor de webhooks"""
+485:    webhook_manager.run(host, port)
+487:# Función para webhook de integración completa
+488:async def integrated_webhook_handler(webhook_data: Dict) -> Dict:
+490:    Handler de webhook integrado que procesa múltiples tipos de solicitudes
+493:        webhook_type = webhook_data.get("type", "unknown")
+495:        if webhook_type == "content_generation":
+496:            return await webhook_manager._handle_content_generation_webhook(webhook_data)
+497:        elif webhook_type == "telegram_bot":
+498:            return await webhook_manager._handle_telegram_webhook(webhook_data)
+499:        elif webhook_type == "nft_creation":
+500:            return await webhook_manager._handle_nft_creation_webhook(webhook_data)
+501:        elif webhook_type == "marketplace":
+502:            return await webhook_manager._handle_marketplace_webhook(webhook_data)
+503:        elif webhook_type == "analytics":
+504:            return await webhook_manager._handle_analytics_webhook(webhook_data)
+508:                "error": f"Tipo de webhook no soportado: {webhook_type}"
+512:        logger.error(f"Error en handler integrado de webhook: {e}")
+518:# Función para webhook de flujo completo
+519:async def complete_workflow_webhook(webhook_data: Dict) -> Dict:
+521:    Webhook que ejecuta un flujo completo:
+529:        content_result = await webhook_manager._handle_content_generation_webhook(webhook_data)
+537:            "nft_type": webhook_data.get("nft_type", "story"),
+538:            "price": webhook_data.get("price"),
+539:            "royalty_percentage": webhook_data.get("royalty_percentage", 5.0)
+542:        nft_result = await webhook_manager._handle_nft_creation_webhook(nft_data)
+551:            "price": webhook_data.get("price", 0.0)
+554:        marketplace_result = await webhook_manager._handle_marketplace_webhook(marketplace_data)
+563:        telegram_result = await webhook_manager._handle_telegram_webhook(telegram_data)
+584:        logger.error(f"Error en flujo completo de webhook: {e}")
+592:    # Ejecutar servidor de webhooks
+593:    run_webhook_server()
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyas/packages/kuchiuyasM/src/kuchiuya_ai_system.py ===
+134:                    "webhook_url": ""
+138:                    "webhook_url": ""
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/anyio/pytest_plugin.py ===
+74:@pytest.hookimpl(hookwrapper=True)
+125:@pytest.hookimpl(tryfirst=True)
+136:@pytest.hookimpl(tryfirst=True)
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_internal/network/auth.py ===
+451:        # Attach a hook to handle 401 responses
+452:        req.register_hook("response", self.handle_401)
+527:        req.register_hook("response", self.warn_on_401)
+533:            req.register_hook("response", self.save_credentials)
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_internal/utils/misc.py ===
+32:from pip._vendor.pyproject_hooks import BuildBackendHookCaller
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_internal/operations/build/metadata.py ===
+5:from pip._vendor.pyproject_hooks import BuildBackendHookCaller
+30:        # consider the possibility that this hook doesn't exist.
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_internal/operations/build/metadata_editable.py ===
+5:from pip._vendor.pyproject_hooks import BuildBackendHookCaller
+30:        # consider the possibility that this hook doesn't exist.
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_internal/operations/build/wheel_editable.py ===
+6:from pip._vendor.pyproject_hooks import BuildBackendHookCaller, HookMissing
+39:                    "backend does not have the %s hook",
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_internal/operations/build/wheel.py ===
+6:from pip._vendor.pyproject_hooks import BuildBackendHookCaller
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_internal/req/req_install.py ===
+21:from pip._vendor.pyproject_hooks import BuildBackendHookCaller
+550:                f"backend is missing the 'build_editable' hook. Since it does not "
+559:        Under PEP 517 and PEP 660, call the backend hook to prepare the metadata.
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/msgpack/fallback.py ===
+161:    :param object_hook:
+166:    :param object_pairs_hook:
+235:        object_hook=None,
+236:        object_pairs_hook=None,
+237:        list_hook=None,
+240:        ext_hook=ExtType,
+296:        self._list_hook = list_hook
+297:        self._object_hook = object_hook
+298:        self._object_pairs_hook = object_pairs_hook
+299:        self._ext_hook = ext_hook
+307:        if list_hook is not None and not callable(list_hook):
+308:            raise TypeError("`list_hook` is not callable")
+309:        if object_hook is not None and not callable(object_hook):
+310:            raise TypeError("`object_hook` is not callable")
+311:        if object_pairs_hook is not None and not callable(object_pairs_hook):
+312:            raise TypeError("`object_pairs_hook` is not callable")
+313:        if object_hook is not None and object_pairs_hook is not None:
+314:            raise TypeError("object_pairs_hook and object_hook are mutually exclusive")
+315:        if not callable(ext_hook):
+316:            raise TypeError("`ext_hook` is not callable")
+503:                    # TODO check whether we need to call `list_hook`
+509:            if self._list_hook is not None:
+510:                ret = self._list_hook(ret)
+511:            # TODO is the interaction between `list_hook` and `use_list` ok?
+516:                    # TODO check whether we need to call hooks
+520:            if self._object_pairs_hook is not None:
+521:                ret = self._object_pairs_hook(
+533:                if self._object_hook is not None:
+534:                    ret = self._object_hook(ret)
+558:                return self._ext_hook(n, bytes(obj))
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/pygments/filters/__init__.py ===
+162:        '\\hookleftarrow'        : '\U000021a9',
+163:        '\\hookrightarrow'       : '\U000021aa',
+481:        '\\<hookleftarrow>'        : '\U000021a9',
+482:        '\\<hookrightarrow>'       : '\U000021aa',
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/distlib/resources.py ===
+349:    # calls any path hooks, gets importer into cache
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/__init__.py ===
+72:    vendored("pyproject_hooks")
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/requests/auth.py ===
+73:        raise NotImplementedError("Auth hooks must be callable.")
+299:        r.register_hook("response", self.handle_401)
+300:        r.register_hook("response", self.handle_redirect)
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/requests/sessions.py ===
+30:from .hooks import default_hooks, dispatch_hook
+91:def merge_hooks(request_hooks, session_hooks, dict_class=OrderedDict):
+92:    """Properly merges both requests and session hooks.
+94:    This is necessary because when request_hooks == {'response': []}, the
+95:    merge breaks Session hooks entirely.
+97:    if session_hooks is None or session_hooks.get("response") == []:
+98:        return request_hooks
+100:    if request_hooks is None or request_hooks.get("response") == []:
+101:        return session_hooks
+103:    return merge_setting(request_hooks, session_hooks, dict_class)
+380:        "hooks",
+405:        #: Event-handling hooks.
+406:        self.hooks = default_hooks()
+496:            hooks=merge_hooks(request.hooks, self.hooks),
+513:        hooks=None,
+546:        :param hooks: (optional) Dictionary mapping hook name to one event or
+573:            hooks=hooks,
+678:        # Set defaults that the hooks can utilize to ensure they always have
+691:        # Set up variables needed for resolve_redirects and dispatching of hooks
+694:        hooks = request.hooks
+709:        # Response manipulation hooks
+710:        r = dispatch_hook("response", hooks, r, **kwargs)
+714:            # If the hooks create history then we want those cookies too
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/requests/hooks.py ===
+2:requests.hooks
+5:This module provides the capabilities for the Requests hooks system.
+7:Available hooks:
+15:def default_hooks():
+22:def dispatch_hook(key, hooks, hook_data, **kwargs):
+23:    """Dispatches a hook dictionary on a given piece of data."""
+24:    hooks = hooks or {}
+25:    hooks = hooks.get(key)
+26:    if hooks:
+27:        if hasattr(hooks, "__call__"):
+28:            hooks = [hooks]
+29:        for hook in hooks:
+30:            _hook_data = hook(hook_data, **kwargs)
+31:            if _hook_data is not None:
+32:                hook_data = _hook_data
+33:    return hook_data
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/requests/models.py ===
+53:from .hooks import default_hooks
+207:    def register_hook(self, event, hook):
+208:        """Properly register a hook."""
+210:        if event not in self.hooks:
+213:        if isinstance(hook, Callable):
+214:            self.hooks[event].append(hook)
+215:        elif hasattr(hook, "__iter__"):
+216:            self.hooks[event].extend(h for h in hook if isinstance(h, Callable))
+218:    def deregister_hook(self, event, hook):
+219:        """Deregister a previously registered hook.
+220:        Returns True if the hook existed, False if not.
+224:            self.hooks[event].remove(hook)
+248:    :param hooks: dictionary of callback hooks, for internal usage.
+268:        hooks=None,
+276:        hooks = {} if hooks is None else hooks
+278:        self.hooks = default_hooks()
+279:        for k, v in list(hooks.items()):
+280:            self.register_hook(event=k, hook=v)
+308:            hooks=self.hooks,
+346:        #: dictionary of callback hooks, for internal usage.
+347:        self.hooks = default_hooks()
+361:        hooks=None,
+376:        # This MUST go after prepare_auth. Authenticators could add a hook
+377:        self.prepare_hooks(hooks)
+389:        p.hooks = self.hooks
+630:    def prepare_hooks(self, hooks):
+631:        """Prepares the given hooks."""
+632:        # hooks can be passed as None to the prepare method and to this
+634:        # if hooks is False-y
+635:        hooks = hooks or []
+636:        for event in hooks:
+637:            self.register_hook(event, hooks[event])
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_impl.py ===
+39:    """Will be raised if the backend cannot be imported in the hook process."""
+56:    """Will be raised on missing hooks (if a fallback can't be used)."""
+58:    def __init__(self, hook_name: str) -> None:
+59:        super().__init__(hook_name)
+60:        self.hook_name = hook_name
+127:    """A wrapper to call the build backend hooks for a source directory."""
+167:            hook_caller = BuildBackendHookCaller(...)
+168:            with hook_caller.subprocess_runner(quiet_subprocess_runner):
+180:        return self._call_hook("_supported_features", {})
+193:            If the build backend does not defined a hook with this name, an
+196:        return self._call_hook(
+219:            If the build backend does not define a hook with this name and
+221:            wheel via the ``build_wheel`` hook and the dist-info extracted from
+224:        return self._call_hook(
+249:            If the ``build_wheel`` hook was called in the fallback for
+256:        return self._call_hook(
+276:            If the build backend does not defined a hook with this name, an
+279:        return self._call_hook(
+301:            If the build backend does not define a hook with this name and
+303:            wheel via the ``build_editable`` hook and the dist-info
+306:        return self._call_hook(
+331:            If the ``build_editable`` hook was called in the fallback for
+339:        return self._call_hook(
+356:        return self._call_hook(
+370:        return self._call_hook(
+378:    def _call_hook(self, hook_name: str, kwargs: Mapping[str, Any]) -> Any:
+386:            hook_input = {"kwargs": kwargs}
+387:            write_json(hook_input, pjoin(td, "input.json"), indent=2)
+389:            # Run the hook in a subprocess
+393:                    [python, abspath(str(script)), hook_name, td],
+408:            if data.get("hook_missing"):
+409:                raise HookMissing(data.get("missing_hook_name") or hook_name)
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/__init__.py ===
+1:"""Wrappers to call pyproject.toml-based build backend hooks.
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py ===
+1:"""This is invoked in a subprocess to call the build backend hooks.
+4:- Command line args: hook_name, control_dir
+51:    """Raised if a hook is missing and we are not executing the fallback"""
+53:    def __init__(self, hook_name=None):
+54:        super().__init__(hook_name)
+55:        self.hook_name = hook_name
+133:    """Invoke the optional get_requires_for_build_wheel hook
+135:    Returns [] if the hook is not defined.
+139:        hook = backend.get_requires_for_build_wheel
+143:        return hook(config_settings)
+147:    """Invoke the optional get_requires_for_build_editable hook
+149:    Returns [] if the hook is not defined.
+153:        hook = backend.get_requires_for_build_editable
+157:        return hook(config_settings)
+165:    Implements a fallback by building a wheel if the hook isn't defined,
+170:        hook = backend.prepare_metadata_for_build_wheel
+175:        return hook(metadata_directory, config_settings)
+189:    Implements a fallback by building an editable wheel if the hook isn't
+195:        hook = backend.prepare_metadata_for_build_editable
+200:            build_hook = backend.build_editable
+202:            raise HookMissing(hook_name="build_editable")
+204:            whl_basename = build_hook(metadata_directory, config_settings)
+209:        return hook(metadata_directory, config_settings)
+231:    define the 'get_wheel_metadata' hook.
+246:    """Check for a wheel already built during the get_wheel_metadata hook."""
+269:    """Invoke the mandatory build_wheel hook.
+286:    """Invoke the optional build_editable hook.
+294:        hook = backend.build_editable
+303:        return hook(wheel_directory, config_settings, metadata_directory)
+307:    """Invoke the optional get_requires_for_build_wheel hook
+309:    Returns [] if the hook is not defined.
+313:        hook = backend.get_requires_for_build_sdist
+317:        return hook(config_settings)
+332:    """Invoke the mandatory build_sdist hook."""
+355:        sys.exit("Needs args: hook_name, control_dir")
+356:    hook_name = sys.argv[1]
+358:    if hook_name not in HOOK_NAMES:
+359:        sys.exit("Unknown hook: %s" % hook_name)
+367:    hook = globals()[hook_name]
+369:    hook_input = read_json(pjoin(control_dir, "input.json"))
+373:        json_out["return_val"] = hook(**hook_input["kwargs"])
+382:        json_out["hook_missing"] = True
+383:        json_out["missing_hook_name"] = e.hook_name or hook_name
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/rich/console.py ===
+551:    """Provides hooks in to the render process."""
+755:        self._render_hooks: List[RenderHook] = []
+849:    def push_render_hook(self, hook: RenderHook) -> None:
+850:        """Add a new render hook to the stack.
+853:            hook (RenderHook): Render hook instance.
+856:            self._render_hooks.append(hook)
+858:    def pop_render_hook(self) -> None:
+859:        """Pop the last renderhook from the stack."""
+861:            self._render_hooks.pop()
+1696:        render_hooks = self._render_hooks[:]
+1707:            for hook in render_hooks:
+1708:                renderables = hook.process_renderables(renderables)
+1963:        render_hooks = self._render_hooks[:]
+1999:            for hook in render_hooks:
+2000:                renderables = hook.process_renderables(renderables)
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/rich/_emoji_codes.py ===
+3346:    "leftwards_arrow_with_hook": "↩",
+3438:    "arrow_right_hook": "↪",
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/rich/traceback.py ===
+134:    def excepthook(
+159:    def ipy_excepthook_closure(ip: Any) -> None:  # pragma: no cover
+190:            excepthook(exc_tuple[0], exc_tuple[1], tb)
+205:        ipy_excepthook_closure(ip)
+206:        return sys.excepthook
+208:        # otherwise use default system hook
+209:        old_excepthook = sys.excepthook
+210:        sys.excepthook = excepthook
+211:        return old_excepthook
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/rich/pretty.py ===
+113:def _ipy_display_hook(
+200:    def display_hook(value: Any) -> None:
+201:        """Replacement sys.displayhook which prettifies objects with Rich."""
+226:        sys.displayhook = display_hook
+235:                    return _ipy_display_hook(
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/rich/live.py ===
+130:            self.console.push_render_hook(self)
+168:                    self.console.pop_render_hook()
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/rich/abc.py ===
+16:    def __subclasshook__(cls, other: type) -> bool:
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/urllib3/contrib/securetransport.py ===
+714:                # Handshook? Handshaken?
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/urllib3/packages/backports/weakref_finalize.py ===
+149:                        sys.excepthook(*sys.exc_info())
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/urllib3/packages/six.py ===
+484:    MovedAttribute("addclosehook", "urllib", "urllib.response"),
+1075:# Finally, add the importer to the meta path import hook.
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/pkg_resources/__init__.py ===
+1288:        None is returned instead.  This method is a hook that allows subclasses
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/fastapi/applications.py ===
+711:        webhooks: Annotated[
+715:                Add OpenAPI webhooks. This is similar to `callbacks` but it doesn't
+723:                [FastAPI docs for OpenAPI Webhooks](https://fastapi.tiangolo.com/advanced/openapi-webhooks/).
+885:        self.webhooks: Annotated[
+889:                The `app.webhooks` attribute is an `APIRouter` with the *path
+890:                operations* that will be used just for documentation of webhooks.
+893:                [FastAPI docs for OpenAPI Webhooks](https://fastapi.tiangolo.com/advanced/openapi-webhooks/).
+896:        ] = webhooks or routing.APIRouter()
+991:                webhooks=self.webhooks.routes,
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/fastapi/openapi/models.py ===
+436:    webhooks: Optional[Dict[str, Union[PathItem, Reference]]] = None
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/fastapi/openapi/utils.py ===
+446:    webhooks: Optional[Sequence[BaseRoute]] = None,
+470:    webhook_paths: Dict[str, Dict[str, Any]] = {}
+472:    all_fields = get_fields_from_routes(list(routes or []) + list(webhooks or []))
+501:    for webhook in webhooks or []:
+502:        if isinstance(webhook, routing.APIRoute):
+504:                route=webhook,
+514:                    webhook_paths.setdefault(webhook.path_format, {}).update(path)
+526:    if webhook_paths:
+527:        output["webhooks"] = webhook_paths
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/uvicorn/protocols/websockets/websockets_impl.py ===
+159:        This hook is called to determine if the websocket should return
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pydantic/v1/_hypothesis_plugin.py ===
+164:# We hook into the con***() functions and the ConstrainedNumberMeta metaclass,
+166:# don't go via those mechanisms.  Then there are the registration hooks below.
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pydantic/v1/config.py ===
+145:        Optional hook to check or modify fields during model creation.
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pydantic/v1/env_settings.py ===
+71:        # Provide a hook to set built-in sources priority and add / remove sources
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pydantic/v1/mypy.py ===
+114:    def get_base_class_hook(self, fullname: str) -> 'Optional[Callable[[ClassDefContext], None]]':
+122:    def get_metaclass_hook(self, fullname: str) -> Optional[Callable[[ClassDefContext], None]]:
+127:    def get_function_hook(self, fullname: str) -> 'Optional[Callable[[FunctionContext], Type]]':
+133:    def get_method_hook(self, fullname: str) -> Optional[Callable[[MethodContext], Type]]:
+138:    def get_class_decorator_hook(self, fullname: str) -> Optional[Callable[[ClassDefContext], None]]:
+167:        assert info_metaclass, "callback not passed from 'get_metaclass_hook'"
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pydantic/mypy.py ===
+132:    def get_base_class_hook(self, fullname: str) -> Callable[[ClassDefContext], None] | None:
+141:    def get_metaclass_hook(self, fullname: str) -> Callable[[ClassDefContext], None] | None:
+147:    def get_method_hook(self, fullname: str) -> Callable[[MethodContext], Type] | None:
+173:        assert info_metaclass, "callback not passed from 'get_metaclass_hook'"
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pydantic/types.py ===
+2852:    A convenience class for creating an annotation that provides pydantic custom type hooks.
+2855:     `__get_pydantic_core_schema__` and `__get_pydantic_json_schema__` custom hook methods.
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/typing_extensions.py ===
+707:                    and cls.__dict__.get("__subclasshook__") is _proto_hook
+764:    def _proto_hook(cls, other):
+801:            # Set (or override) the protocol subclass hook.
+802:            if '__subclasshook__' not in cls.__dict__:
+803:                cls.__subclasshook__ = _proto_hook
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/@telegraf/types/methods.d.ts ===
+3:import type { BotCommand, ChatAdministratorRights, ChatFromGetChat, ChatInviteLink, ChatMember, ChatMemberAdministrator, ChatMemberOwner, ChatPermissions, File, ForumTopic, ReactionType, UserChatBoosts, UserFromGetMe, UserProfilePhotos, WebhookInfo } from "./manage.js";
+24:    1. This method will not work if an outgoing webhook is set up.
+38:    /** Use this method to specify a URL and receive incoming updates via an outgoing webhook. Whenever there is an update for the bot, we will send an HTTPS POST request to the specified URL, containing a JSON-serialized Update. In case of an unsuccessful request, we will give up after a reasonable amount of attempts. Returns True on success.
+40:    If you'd like to make sure that the webhook was set by you, you can specify secret data in the parameter secret_token. If specified, the request will contain a header “X-Telegram-Bot-Api-Secret-Token” with the secret token as content.
+43:    1. You will not be able to receive updates using getUpdates for as long as an outgoing webhook is set up.
+45:    3. Ports currently supported for Webhooks: 443, 80, 88, 8443.
+47:    If you're having any trouble setting up webhooks, please check out this amazing guide to webhooks. */
+48:    setWebhook(args: {
+49:        /** HTTPS URL to send updates to. Use an empty string to remove webhook integration */
+53:        /** The fixed IP address which will be used to send webhook requests instead of the IP address resolved through DNS */
+55:        /** The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40. Use lower values to limit the load on your bot's server, and higher values to increase your bot's throughput. */
+59:        Please note that this parameter doesn't affect updates created before the call to the setWebhook, so unwanted updates may be received for a short period of time. */
+63:        /** A secret token to be sent in a header “X-Telegram-Bot-Api-Secret-Token” in every webhook request, 1-256 characters. Only characters A-Z, a-z, 0-9, _ and - are allowed. The header is useful to ensure that the request comes from a webhook set by you. */
+66:    /** Use this method to remove webhook integration if you decide to switch back to getUpdates. Returns True on success. */
+67:    deleteWebhook(args?: {
+71:    /** Use this method to get current webhook status. Requires no parameters. On success, returns a WebhookInfo object. If the bot is using getUpdates, will return an object with the url field empty. */
+72:    getWebhookInfo(): WebhookInfo;
+77:    /** Use this method to close the bot instance before moving it from one local server to another. You need to delete the webhook before calling this method to ensure that the bot isn't launched again after server restart. The method will return error 429 in the first 10 minutes after the bot is launched. Returns True on success. Requires no parameters. */
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/@telegraf/types/manage.d.ts ===
+2:/** Describes the current status of a webhook. */
+3:export interface WebhookInfo {
+4:    /** Webhook URL, may be empty if webhook is not set up */
+6:    /** True, if a custom certificate was provided for webhook certificate checks */
+10:    /** Currently used webhook IP address */
+12:    /** Unix time for the most recent error that happened when trying to deliver an update via webhook */
+14:    /** Error message in human-readable format for the most recent error that happened when trying to deliver an update via webhook */
+18:    /** The maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery */
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/@telegraf/types/update.d.ts ===
+35:        /** The update's unique identifier. Update identifiers start from a certain positive number and increase sequentially. This ID becomes especially handy if you're using webhooks, since it allows you to ignore repeated updates or to restore the correct update sequence, should they get out of order. If there are no new updates for at least a week, then identifier of the next update will be chosen randomly instead of sequentially. */
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/core/network/webhook.d.ts ===
+4:export default function generateWebhook(filter: (req: http.IncomingMessage) => boolean, updateHandler: (update: Update, res: http.ServerResponse) => Promise<void>): (req: http.IncomingMessage & {
+7://# sourceMappingURL=webhook.d.ts.map
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/core/network/client.d.ts ===
+27:        webhookReply: boolean;
+50:    set webhookReply(enable: boolean);
+51:    get webhookReply(): boolean;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/telegram.d.ts ===
+26:    getWebhookInfo(): Promise<tg.WebhookInfo>;
+30:     * Specify a url to receive incoming updates via an outgoing webhook.
+31:     * @param url HTTPS url to send updates to. Use an empty string to remove webhook integration
+33:    setWebhook(url: string, extra?: tt.ExtraSetWebhook): Promise<true>;
+35:     * Remove webhook integration.
+37:    deleteWebhook(extra?: {
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/context.d.ts ===
+70:     * @deprecated use {@link Telegram.webhookReply}
+72:    get webhookReply(): boolean;
+73:    set webhookReply(enable: boolean);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/telegram-types.d.ts ===
+54:export type ExtraSetWebhook = MakeExtra<'setWebhook', 'url'>;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/telegraf.d.ts ===
+22:        /** Configuration options for when the bot is run via webhooks */
+23:        webhook?: {
+24:            /** Public domain for webhook. */
+27:             * Webhook url path; will be automatically generated if not specified
+30:            hookPath?: string;
+31:            /** Webhook url path; will be automatically generated if not specified */
+35:            /** The fixed IP address which will be used to send webhook requests instead of the IP address resolved through DNS */
+38:             * Maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40.
+45:             * A secret token to be sent in a header `“X-Telegram-Bot-Api-Secret-Token”` in every webhook request.
+47:             * The header is useful to ensure that the request comes from a webhook set by you.
+61:    private webhookServer?;
+63:    /** Set manually to avoid implicit `getMe` call in `launch` or `webhookCallback` */
+67:    /** Assign to this to customise the webhook filter middleware.
+71:    webhookFilter: (this: {
+73:        hookPath: string;
+80:    /** @deprecated use `ctx.telegram.webhookReply` */
+81:    set webhookReply(webhookReply: boolean);
+82:    /** @deprecated use `ctx.telegram.webhookReply` */
+83:    get webhookReply(): boolean;
+89:     * You must call `bot.telegram.setWebhook` for this to work.
+90:     * You should probably use {@link Telegraf.createWebhook} instead.
+92:    webhookCallback(path?: string, opts?: {
+99:     * Specify a url to receive incoming updates via webhook.
+102:    createWebhook(opts: {
+105:    } & tt.ExtraSetWebhook): Promise<(req: http.IncomingMessage & {
+109:    private startWebhook;
+115:    handleUpdate(update: tg.Update, webhookResponse?: http.ServerResponse): Promise<void>;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/telegram.js ===
+60:    getWebhookInfo() {
+61:        return this.callApi('getWebhookInfo', {});
+83:     * Specify a url to receive incoming updates via an outgoing webhook.
+84:     * @param url HTTPS url to send updates to. Use an empty string to remove webhook integration
+86:    setWebhook(url, extra) {
+87:        return this.callApi('setWebhook', {
+93:     * Remove webhook integration.
+95:    deleteWebhook(extra) {
+96:        return this.callApi('deleteWebhook', {
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/core/network/client.js ===
+63:    webhookReply: true,
+227:async function answerToWebhook(response, payload, options) {
+273:    set webhookReply(enable) {
+274:        this.options.webhookReply = enable;
+276:    get webhookReply() {
+277:        return this.options.webhookReply;
+281:        if (options.webhookReply &&
+284:            debug('Call via webhook', method, payload);
+285:            // @ts-expect-error using webhookReply is an optimisation that doesn't respond with normal result
+287:            return await answerToWebhook(response, { method, ...payload }, options);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/core/network/webhook.js ===
+7:const debug = (0, debug_1.default)('telegraf:webhook');
+8:function generateWebhook(filter, updateHandler) {
+16:            debug('Webhook filter failed', req.method, req.url);
+54:exports.default = generateWebhook;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/telegraf.js ===
+37:const webhook_1 = __importDefault(require("./core/network/webhook"));
+58:        /** Assign to this to customise the webhook filter middleware.
+62:        this.webhookFilter = function (req) {
+63:            const debug = (0, debug_1.default)('telegraf:webhook');
+103:    /** @deprecated use `ctx.telegram.webhookReply` */
+104:    set webhookReply(webhookReply) {
+105:        this.telegram.webhookReply = webhookReply;
+107:    /** @deprecated use `ctx.telegram.webhookReply` */
+108:    get webhookReply() {
+109:        return this.telegram.webhookReply;
+119:     * You must call `bot.telegram.setWebhook` for this to work.
+120:     * You should probably use {@link Telegraf.createWebhook} instead.
+122:    webhookCallback(path = '/', opts = {}) {
+124:        return (0, webhook_1.default)(this.webhookFilter.bind({ hookPath: path, path, secretToken }), (update, res) => this.handleUpdate(update, res));
+137:     * Specify a url to receive incoming updates via webhook.
+140:    async createWebhook(opts) {
+143:        await this.telegram.setWebhook(domainOpts.url, extra);
+144:        debug(`Webhook set to ${domainOpts.url}`);
+145:        return this.webhookCallback(domainOpts.path, {
+155:    startWebhook(path, tlsOptions, port, host, cb, secretToken) {
+156:        const webhookCb = this.webhookCallback(path, { secretToken });
+158:            ? (req, res) => webhookCb(req, res, () => cb(req, res))
+159:            : webhookCb;
+160:        this.webhookServer =
+164:        this.webhookServer.listen(port, host, () => {
+165:            debug('Webhook listening on port: %s', port);
+186:        const webhook = cfg.webhook;
+191:        if (webhook === undefined) {
+192:            await this.telegram.deleteWebhook({ drop_pending_updates });
+198:            domain: webhook.domain,
+199:            path: (_b = webhook.path) !== null && _b !== void 0 ? _b : webhook.hookPath,
+201:        const { tlsOptions, port, host, cb, secretToken } = webhook;
+202:        this.startWebhook(domainOpts.path, tlsOptions, port, host, cb, secretToken);
+203:        await this.telegram.setWebhook(domainOpts.url, {
+206:            ip_address: webhook.ipAddress,
+207:            max_connections: webhook.maxConnections,
+208:            secret_token: webhook.secretToken,
+209:            certificate: webhook.certificate,
+211:        debug(`Bot started with webhook @ ${domainOpts.url}`);
+217:        if (this.polling === undefined && this.webhookServer === undefined) {
+220:        (_a = this.webhookServer) === null || _a === void 0 ? void 0 : _a.close();
+223:    async handleUpdate(update, webhookResponse) {
+228:        const tg = new telegram_1.default(this.token, this.telegram.options, webhookResponse);
+239:            if ((webhookResponse === null || webhookResponse === void 0 ? void 0 : webhookResponse.writableEnded) === false) {
+240:                webhookResponse.end();
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/context.js ===
+140:     * @deprecated use {@link Telegram.webhookReply}
+142:    get webhookReply() {
+143:        return this.telegram.webhookReply;
+145:    set webhookReply(enable) {
+146:        this.telegram.webhookReply = enable;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/core/network/client.ts ===
+48:    webhookReply: boolean
+70:  webhookReply: true,
+265:async function answerToWebhook(
+330:  set webhookReply(enable: boolean) {
+331:    this.options.webhookReply = enable
+334:  get webhookReply() {
+335:    return this.options.webhookReply
+346:      options.webhookReply &&
+350:      debug('Call via webhook', method, payload)
+351:      // @ts-expect-error using webhookReply is an optimisation that doesn't respond with normal result
+353:      return await answerToWebhook(response, { method, ...payload }, options)
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/core/network/webhook.ts ===
+4:const debug = d('telegraf:webhook')
+6:export default function generateWebhook(
+22:      debug('Webhook filter failed', req.method, req.url)
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/telegram-types.ts ===
+128:export type ExtraSetWebhook = MakeExtra<'setWebhook', 'url'>
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/context.ts ===
+210:   * @deprecated use {@link Telegram.webhookReply}
+212:  get webhookReply(): boolean {
+213:    return this.telegram.webhookReply
+216:  set webhookReply(enable: boolean) {
+217:    this.telegram.webhookReply = enable
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/telegram.ts ===
+71:  getWebhookInfo() {
+72:    return this.callApi('getWebhookInfo', {})
+110:   * Specify a url to receive incoming updates via an outgoing webhook.
+111:   * @param url HTTPS url to send updates to. Use an empty string to remove webhook integration
+113:  setWebhook(url: string, extra?: tt.ExtraSetWebhook) {
+114:    return this.callApi('setWebhook', {
+121:   * Remove webhook integration.
+123:  deleteWebhook(extra?: { drop_pending_updates?: boolean }) {
+124:    return this.callApi('deleteWebhook', {
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/telegraf.ts ===
+12:import generateCallback from './core/network/webhook'
+46:    /** Configuration options for when the bot is run via webhooks */
+47:    webhook?: {
+48:      /** Public domain for webhook. */
+52:       * Webhook url path; will be automatically generated if not specified
+55:      hookPath?: string
+57:      /** Webhook url path; will be automatically generated if not specified */
+63:      /** The fixed IP address which will be used to send webhook requests instead of the IP address resolved through DNS */
+67:       * Maximum allowed number of simultaneous HTTPS connections to the webhook for update delivery, 1-100. Defaults to 40.
+76:       * A secret token to be sent in a header `“X-Telegram-Bot-Api-Secret-Token”` in every webhook request.
+78:       * The header is useful to ensure that the request comes from a webhook set by you.
+97:  private webhookServer?: http.Server | https.Server
+99:  /** Set manually to avoid implicit `getMe` call in `launch` or `webhookCallback` */
+104:  /** Assign to this to customise the webhook filter middleware.
+108:  public webhookFilter = function (
+113:      hookPath: string
+119:    const debug = d('telegraf:webhook')
+160:  /** @deprecated use `ctx.telegram.webhookReply` */
+161:  set webhookReply(webhookReply: boolean) {
+162:    this.telegram.webhookReply = webhookReply
+165:  /** @deprecated use `ctx.telegram.webhookReply` */
+166:  get webhookReply() {
+167:    return this.telegram.webhookReply
+179:   * You must call `bot.telegram.setWebhook` for this to work.
+180:   * You should probably use {@link Telegraf.createWebhook} instead.
+182:  webhookCallback(path = '/', opts: { secretToken?: string } = {}) {
+185:      this.webhookFilter.bind({ hookPath: path, path, secretToken }),
+209:   * Specify a url to receive incoming updates via webhook.
+212:  async createWebhook(
+213:    opts: { domain: string; path?: string } & tt.ExtraSetWebhook
+219:    await this.telegram.setWebhook(domainOpts.url, extra)
+220:    debug(`Webhook set to ${domainOpts.url}`)
+222:    return this.webhookCallback(domainOpts.path, {
+234:  private startWebhook(
+242:    const webhookCb = this.webhookCallback(path, { secretToken })
+245:        ? (req, res) => webhookCb(req, res, () => cb(req, res))
+246:        : webhookCb
+247:    this.webhookServer =
+251:    this.webhookServer.listen(port, host, () => {
+252:      debug('Webhook listening on port: %s', port)
+282:    const webhook = cfg.webhook
+289:    if (webhook === undefined) {
+290:      await this.telegram.deleteWebhook({ drop_pending_updates })
+297:      domain: webhook.domain,
+298:      path: webhook.path ?? webhook.hookPath,
+301:    const { tlsOptions, port, host, cb, secretToken } = webhook
+303:    this.startWebhook(domainOpts.path, tlsOptions, port, host, cb, secretToken)
+305:    await this.telegram.setWebhook(domainOpts.url, {
+308:      ip_address: webhook.ipAddress,
+309:      max_connections: webhook.maxConnections,
+310:      secret_token: webhook.secretToken,
+311:      certificate: webhook.certificate,
+314:    debug(`Bot started with webhook @ ${domainOpts.url}`)
+320:    if (this.polling === undefined && this.webhookServer === undefined) {
+323:    this.webhookServer?.close()
+328:  async handleUpdate(update: tg.Update, webhookResponse?: http.ServerResponse) {
+336:    const tg = new Telegram(this.token, this.telegram.options, webhookResponse)
+348:      if (webhookResponse?.writableEnded === false) {
+349:        webhookResponse.end()
+
+=== repos/kuchiuyas_nft/workspace/services/messenger-bot/index.js ===
+16:// Verify webhook
+17:app.get('/webhook', (req, res) => {
+28:app.post('/webhook', async (req, res) => {
+61:    console.error('Messenger webhook error:', e);
+
+=== repos/kuchiuyas_nft/workspace/services/whatsapp-bot/index.js ===
+11:const VERIFY_TOKEN = process.env.META_VERIFY_TOKEN; // webhook verify
+17:// Verify webhook (GET)
+18:app.get('/webhook', (req, res) => {
+29:app.post('/webhook', async (req, res) => {
+67:    console.error('Webhook error:', e);
+
+=== repos/kuchiuyas_nft/workspace/gateway/index.js ===
+27:app.post('/whatsapp/webhook', async (req, res) => {
+29:    const response = await fetch('http://localhost:3002/webhook', {
+43:app.post('/messenger/webhook', async (req, res) => {
+45:    const response = await fetch('http://localhost:3003/webhook', {
+65:  console.log('📱 Webhooks:');
+67:  console.log('- WhatsApp: /whatsapp/webhook');
+68:  console.log('- Messenger: /messenger/webhook');
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/raw-body/index.js ===
+303: * Try to require async_hooks
+309:    return require('async_hooks')
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/discord-interactions/dist/webhooks.d.ts ===
+2: * @see {@link https://discord.com/developers/docs/events/webhook-events#webhook-types}
+4:export declare enum WebhookType {
+10:     * A webhook event.
+16: * @see {@link https://discord.com/developers/docs/events/webhook-events#event-types}
+18:export declare enum WebhookEventType {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/discord-interactions/dist/index.js ===
+211:__exportStar(require("./webhooks"), exports);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/discord-interactions/dist/webhooks.js ===
+3:exports.WebhookEventType = exports.WebhookType = void 0;
+5: * @see {@link https://discord.com/developers/docs/events/webhook-events#webhook-types}
+7:var WebhookType;
+8:(function (WebhookType) {
+12:    WebhookType[WebhookType["PING"] = 0] = "PING";
+14:     * A webhook event.
+16:    WebhookType[WebhookType["EVENT"] = 1] = "EVENT";
+17:})(WebhookType || (exports.WebhookType = WebhookType = {}));
+20: * @see {@link https://discord.com/developers/docs/events/webhook-events#event-types}
+22:var WebhookEventType;
+23:(function (WebhookEventType) {
+27:    WebhookEventType["APPLICATION_AUTHORIZED"] = "APPLICATION_AUTHORIZED";
+31:    WebhookEventType["ENTITLEMENT_CREATE"] = "ENTITLEMENT_CREATE";
+35:    WebhookEventType["QUEST_USER_ENROLLMENT"] = "QUEST_USER_ENROLLMENT";
+36:})(WebhookEventType || (exports.WebhookEventType = WebhookEventType = {}));
+37://# sourceMappingURL=webhooks.js.map
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/discord-interactions/dist/index.d.ts ===
+94:export * from './webhooks';
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/on-finished/index.js ===
+201: * Try to require async_hooks
+207:    return require('async_hooks')
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/examples/app.js ===
+120:      const endpoint = `webhooks/${process.env.APP_ID}/${req.body.token}/messages/${req.body.message.id}`;
+171:        const endpoint = `webhooks/${process.env.APP_ID}/${req.body.token}/messages/${req.body.message.id}`;
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/app.js ===
+72:        await DiscordRequest(`webhooks/${process.env.APP_ID}/${req.body.token}`, {
+78:        await DiscordRequest(`webhooks/${process.env.APP_ID}/${req.body.token}`, {
+
+=== repos/kuchiuyas_nft/integrations/telegram/google_wallet.py ===
+216:    def _validate_webhook(self, request_data: Dict[str, Any], secret_token: str) -> bool:
+217:        """Validar webhook de Telegram"""
+223:    def handle_payment_webhook(self, request_data: Dict[str, Any]) -> Dict[str, Any]:
+224:        """Manejar webhook de pago"""
+225:        # Validar webhook
+226:        if not self._validate_webhook(request_data, self.config.telegram_wallet_project_id):
+227:            raise Exception("Invalid webhook")
+229:        # Procesar datos del webhook
+238:        return {'status': 'success', 'message': 'Webhook processed'}
+
+=== repos/kuchiuyas_nft/blockchain/ton/config.py ===
+47:    telegram_webhook_url: str = ""
+48:    telegram_webhook_secret: str = ""
+279:# Configuración de webhooks
+282:    "url": "https://api.kuchiuyas.com/telegram/webhook",
+283:    "secret": "kuchiuyas_webhook_secret",
+
+=== repos/kuchiuyas_nft/external/aiadult-platform/backend/app/bots/telegram_erotic_bot.py ===
+40:    def __init__(self, token: str, webhook_url: Optional[str] = None):
+42:        self.webhook_url = webhook_url
+52:        # Configurar webhook si se proporciona
+53:        if webhook_url:
+54:            self._setup_webhook()
+83:    def _setup_webhook(self):
+84:        """Configurar webhook para el bot"""
+86:            self.application.bot.set_webhook(url=self.webhook_url)
+87:            logger.info(f"Webhook configurado en: {self.webhook_url}")
+89:            logger.error(f"Error configurando webhook: {e}")
+531:• Webhooks para integraciones
+702:def create_telegram_bot(token: str, webhook_url: Optional[str] = None) -> TelegramEroticBot:
+704:    return TelegramEroticBot(token, webhook_url)
+706:# Función para webhook
+707:async def handle_webhook(webhook_data: Dict) -> Dict:
+708:    """Manejar webhooks para integración con otros servicios"""
+710:        # Extraer datos del webhook
+711:        action = webhook_data.get("action", "generate")
+712:        content_type = webhook_data.get("content_type", "story")
+713:        mood = webhook_data.get("mood", "passionate")
+714:        user_id = webhook_data.get("user_id", "unknown")
+740:        logger.error(f"Error en webhook: {e}")
+
+=== repos/kuchiuyas_nft/external/aiadult-platform/backend/app/config/settings.py ===
+73:    # Configuración de Webhooks
+74:    WEBHOOK_SECRET: str = Field(default="aiadult_webhook_secret_2025", env="WEBHOOK_SECRET")
+210:    def get_webhook_urls(self) -> Dict[str, str]:
+211:        """Obtener URLs de webhooks configuradas"""
+218:            urls["wordpress"] = f"{self.WORDPRESS_URL}/wp-json/aiadult/v1/webhook"
+220:        # URL base para webhooks internos
+221:        urls["internal"] = f"http://{self.HOST}:{self.PORT}/webhook"
+246:            "webhook_secret": self.WEBHOOK_SECRET,
+247:            "telegram_webhook_secret": self.TELEGRAM_WEBHOOK_SECRET
+304:            "webhook_urls": self.get_webhook_urls(),
+
+=== repos/kuchiuyas_nft/external/aiadult-platform/backend/app/marketplace/wordpress_integration.py ===
+595:# Función para webhook de creación de producto
+596:async def webhook_create_wordpress_product(webhook_data: Dict) -> Dict:
+597:    """Crear producto en WordPress desde webhook"""
+599:        # Extraer datos del webhook
+600:        wp_config = webhook_data.get("wordpress_config", {})
+601:        content_data = webhook_data.get("content", {})
+602:        price = webhook_data.get("price", 0.0)
+603:        nft_data = webhook_data.get("nft_data")
+630:        logger.error(f"Error en webhook de creación de producto: {e}")
+
+=== repos/kuchiuyas_nft/external/aiadult-platform/backend/app/blockchain/algorand_nft.py ===
+582:# Función para webhook de creación de NFT
+583:async def webhook_create_nft(webhook_data: Dict) -> Dict:
+584:    """Crear NFT desde webhook"""
+586:        # Extraer datos del webhook
+587:        content_data = webhook_data.get("content", {})
+588:        nft_type_str = webhook_data.get("nft_type", "story")
+589:        price = webhook_data.get("price")
+590:        royalty_percentage = webhook_data.get("royalty_percentage", 5.0)
+619:        logger.error(f"Error en webhook de creación de NFT: {e}")
+
+=== repos/kuchiuyas_nft/external/aiadult-platform/backend/app/ai/erotic_generator.py ===
+662:# Función para uso en webhooks
+663:async def webhook_generate_content(webhook_data: Dict) -> Dict:
+665:    Genera contenido para webhooks de Telegram o otros servicios
+668:        # Extraer parámetros del webhook
+669:        content_type_str = webhook_data.get("content_type", "story")
+670:        mood_str = webhook_data.get("mood", "passionate")
+679:        # Formatear respuesta para webhook
+684:            "webhook_id": webhook_data.get("id", "unknown")
+688:        logger.error(f"Error en webhook: {e}")
+692:            "webhook_id": webhook_data.get("id", "unknown")
+
+=== repos/kuchiuyas_nft/external/aiadult-platform/backend/app/main.py ===
+24:    from .webhooks.integration_webhooks import create_webhook_manager
+45:webhook_manager = None
+51:    global ai_generator, telegram_bot, nft_manager, nft_marketplace, wordpress_marketplace, webhook_manager, marketplace_core
+90:        # Inicializar gestor de webhooks
+92:            webhook_manager = create_webhook_manager()
+93:            logger.info("✅ Gestor de webhooks inicializado")
+116:        if webhook_manager:
+117:            # Cerrar conexiones del webhook manager si es necesario
+118:            logger.info("✅ Gestor de webhooks cerrado")
+161:    ### 🔗 **Sistema de Webhooks**
+288:    if webhook_manager:
+289:        health_status["modules"]["webhook_manager"] = "operational"
+291:        health_status["modules"]["webhook_manager"] = "not_available"
+330:        "webhook_urls": settings.get_webhook_urls(),
+499:# Rutas de Webhooks
+500:@app.post("/webhook/integrated")
+501:async def integrated_webhook(request: dict):
+502:    """Webhook integrado para múltiples servicios"""
+504:        if not webhook_manager:
+505:            raise HTTPException(status_code=503, detail="Gestor de webhooks no disponible")
+507:        # Procesar webhook integrado
+508:        result = await webhook_manager._handle_webhook(
+517:        logger.error(f"Error en webhook integrado: {e}")
+544:            "webhooks": {
+545:                "/webhook/integrated": "Webhook integrado"
+569:            "Sistema de webhooks para automatización",
+
+=== repos/kuchiuyas_nft/external/aiadult-platform/backend/app/webhooks/integration_webhooks.py ===
+2:AIAdult Platform - Sistema de Webhooks de Integración
+24:        generate_erotic_content_autonomously, webhook_generate_content
+26:    from ..bots.telegram_erotic_bot import handle_webhook as telegram_webhook
+27:    from ..blockchain.algorand_nft import webhook_create_nft
+38:WEBHOOK_SECRET = "aiadult_webhook_secret_2025"
+45:class WebhookManager:
+47:    Gestor central de webhooks para toda la plataforma
+52:            title="AIAdult Platform - Webhooks de Integración",
+53:            description="Sistema de webhooks para IA autogenerativa, Telegram Bots y NFTs",
+57:        self.webhook_handlers = {}
+58:        self.webhook_history = []
+63:            self._setup_webhook_handlers()
+68:    def _setup_webhook_handlers(self):
+69:        """Configurar handlers de webhooks"""
+70:        self.webhook_handlers = {
+71:            "content_generation": self._handle_content_generation_webhook,
+72:            "telegram_bot": self._handle_telegram_webhook,
+73:            "nft_creation": self._handle_nft_creation_webhook,
+74:            "marketplace": self._handle_marketplace_webhook,
+75:            "analytics": self._handle_analytics_webhook
+81:        @self.app.post("/webhook/content")
+82:        async def content_webhook(
+86:            """Webhook para generación de contenido"""
+87:            return await self._handle_webhook(request, "content_generation", authorization)
+89:        @self.app.post("/webhook/telegram")
+90:        async def telegram_webhook_route(
+94:            """Webhook para bot de Telegram"""
+95:            return await self._handle_webhook(request, "telegram_bot", authorization)
+97:        @self.app.post("/webhook/nft")
+98:        async def nft_webhook(
+102:            """Webhook para creación de NFTs"""
+103:            return await self._handle_webhook(request, "nft_creation", authorization)
+105:        @self.app.post("/webhook/marketplace")
+106:        async def marketplace_webhook(
+110:            """Webhook para marketplace"""
+111:            return await self._handle_webhook(request, "marketplace", authorization)
+113:        @self.app.post("/webhook/analytics")
+114:        async def analytics_webhook(
+118:            """Webhook para analytics"""
+119:            return await self._handle_webhook(request, "analytics", authorization)
+121:        @self.app.get("/webhook/status")
+122:        async def webhook_status():
+123:            """Estado de los webhooks"""
+124:            return await self._get_webhook_status()
+126:        @self.app.get("/webhook/history")
+127:        async def webhook_history(limit: int = 50):
+128:            """Historial de webhooks"""
+129:            return await self._get_webhook_history(limit)
+131:        @self.app.post("/webhook/test")
+132:        async def test_webhook(
+136:            """Webhook de prueba"""
+137:            return await self._test_webhook(request, authorization)
+139:    async def _handle_webhook(self, request: Request, webhook_type: str, 
+141:        """Manejar webhook genérico"""
+144:            if not self._verify_authorization(authorization, webhook_type):
+147:            # Obtener datos del webhook
+148:            webhook_data = await request.json()
+150:            # Verificar firma del webhook si es necesario
+151:            if not self._verify_webhook_signature(request, webhook_data):
+152:                raise HTTPException(status_code=400, detail="Firma de webhook inválida")
+154:            # Procesar webhook
+155:            handler = self.webhook_handlers.get(webhook_type)
+157:                raise HTTPException(status_code=400, detail="Tipo de webhook no soportado")
+159:            result = await handler(webhook_data)
+161:            # Registrar webhook
+162:            await self._log_webhook(webhook_type, webhook_data, result)
+169:            logger.error(f"Error procesando webhook {webhook_type}: {e}")
+175:    def _verify_authorization(self, authorization: str, webhook_type: str) -> bool:
+176:        """Verificar autorización del webhook"""
+187:        expected_key = API_KEYS.get(webhook_type)
+193:    def _verify_webhook_signature(self, request: Request, webhook_data: Dict) -> bool:
+194:        """Verificar firma del webhook para seguridad adicional"""
+197:            signature = request.headers.get("X-Webhook-Signature")
+202:            payload = json.dumps(webhook_data, sort_keys=True)
+212:            logger.warning(f"Error verificando firma del webhook: {e}")
+215:    async def _handle_content_generation_webhook(self, webhook_data: Dict) -> Dict:
+216:        """Manejar webhook de generación de contenido"""
+224:            # Extraer parámetros del webhook
+225:            content_type_str = webhook_data.get("content_type", "story")
+226:            mood_str = webhook_data.get("mood", "passionate")
+227:            user_id = webhook_data.get("user_id", "unknown")
+228:            webhook_id = webhook_data.get("webhook_id", "unknown")
+246:                "webhook_id": webhook_id,
+253:            logger.info(f"Contenido generado exitosamente para webhook {webhook_id}")
+257:            logger.error(f"Error en webhook de generación de contenido: {e}")
+261:                "webhook_id": webhook_data.get("webhook_id", "unknown")
+264:    async def _handle_telegram_webhook(self, webhook_data: Dict) -> Dict:
+265:        """Manejar webhook del bot de Telegram"""
+267:            # Procesar webhook de Telegram
+268:            result = await telegram_webhook(webhook_data)
+271:            result["webhook_type"] = "telegram_bot"
+277:            logger.error(f"Error en webhook de Telegram: {e}")
+281:                "webhook_type": "telegram_bot"
+284:    async def _handle_nft_creation_webhook(self, webhook_data: Dict) -> Dict:
+285:        """Manejar webhook de creación de NFTs"""
+287:            # Procesar webhook de creación de NFT
+288:            result = await webhook_create_nft(webhook_data)
+291:            result["webhook_type"] = "nft_creation"
+297:            logger.error(f"Error en webhook de creación de NFT: {e}")
+301:                "webhook_type": "nft_creation"
+304:    async def _handle_marketplace_webhook(self, webhook_data: Dict) -> Dict:
+305:        """Manejar webhook del marketplace"""
+307:            action = webhook_data.get("action", "unknown")
+311:                result = await self._handle_list_nft(webhook_data)
+314:                result = await self._handle_purchase_nft(webhook_data)
+317:                result = await self._handle_get_listings(webhook_data)
+325:            result["webhook_type"] = "marketplace"
+331:            logger.error(f"Error en webhook del marketplace: {e}")
+335:                "webhook_type": "marketplace"
+338:    async def _handle_analytics_webhook(self, webhook_data: Dict) -> Dict:
+339:        """Manejar webhook de analytics"""
+341:            event_type = webhook_data.get("event_type", "unknown")
+342:            event_data = webhook_data.get("event_data", {})
+357:            logger.error(f"Error en webhook de analytics: {e}")
+361:                "webhook_type": "analytics"
+364:    async def _handle_list_nft(self, webhook_data: Dict) -> Dict:
+373:    async def _handle_purchase_nft(self, webhook_data: Dict) -> Dict:
+382:    async def _handle_get_listings(self, webhook_data: Dict) -> Dict:
+400:    async def _log_webhook(self, webhook_type: str, webhook_data: Dict, result: Dict):
+401:        """Registrar webhook en el historial"""
+402:        webhook_record = {
+403:            "id": hashlib.md5(f"{webhook_type}_{datetime.now().isoformat()}".encode()).hexdigest()[:8],
+404:            "type": webhook_type,
+406:            "data": webhook_data,
+411:        self.webhook_history.append(webhook_record)
+413:        # Mantener solo los últimos 1000 webhooks
+414:        if len(self.webhook_history) > 1000:
+415:            self.webhook_history = self.webhook_history[-1000:]
+417:    async def _get_webhook_status(self) -> Dict:
+418:        """Obtener estado de los webhooks"""
+421:            "webhooks_configured": len(self.webhook_handlers),
+423:            "total_webhooks_processed": len(self.webhook_history),
+424:            "last_webhook": self.webhook_history[-1] if self.webhook_history else None,
+429:    async def _get_webhook_history(self, limit: int = 50) -> Dict:
+430:        """Obtener historial de webhooks"""
+431:        recent_webhooks = self.webhook_history[-limit:] if self.webhook_history else []
+434:            "total_webhooks": len(self.webhook_history),
+435:            "recent_webhooks": recent_webhooks,
+439:    async def _test_webhook(self, request: Request, authorization: str) -> JSONResponse:
+440:        """Probar webhook"""
+451:                "webhook_id": "test_webhook_001"
+454:            # Procesar webhook de prueba
+455:            result = await self._handle_content_generation_webhook(test_data)
+459:                "message": "Webhook de prueba ejecutado exitosamente",
+471:        """Ejecutar el servidor de webhooks"""
+474:# Instancia global del gestor de webhooks
+475:webhook_manager = WebhookManager()
+477:# Función para crear instancia del gestor de webhooks
+478:def create_webhook_manager() -> WebhookManager:
+479:    """Crear instancia del gestor de webhooks"""
+480:    return WebhookManager()
+482:# Función para ejecutar servidor de webhooks
+483:def run_webhook_server(host: str = "0.0.0.0", port: int = 8000):
+484:    """Ejecutar servidor de webhooks"""
+485:    webhook_manager.run(host, port)
+487:# Función para webhook de integración completa
+488:async def integrated_webhook_handler(webhook_data: Dict) -> Dict:
+490:    Handler de webhook integrado que procesa múltiples tipos de solicitudes
+493:        webhook_type = webhook_data.get("type", "unknown")
+495:        if webhook_type == "content_generation":
+496:            return await webhook_manager._handle_content_generation_webhook(webhook_data)
+497:        elif webhook_type == "telegram_bot":
+498:            return await webhook_manager._handle_telegram_webhook(webhook_data)
+499:        elif webhook_type == "nft_creation":
+500:            return await webhook_manager._handle_nft_creation_webhook(webhook_data)
+501:        elif webhook_type == "marketplace":
+502:            return await webhook_manager._handle_marketplace_webhook(webhook_data)
+503:        elif webhook_type == "analytics":
+504:            return await webhook_manager._handle_analytics_webhook(webhook_data)
+508:                "error": f"Tipo de webhook no soportado: {webhook_type}"
+512:        logger.error(f"Error en handler integrado de webhook: {e}")
+518:# Función para webhook de flujo completo
+519:async def complete_workflow_webhook(webhook_data: Dict) -> Dict:
+521:    Webhook que ejecuta un flujo completo:
+529:        content_result = await webhook_manager._handle_content_generation_webhook(webhook_data)
+537:            "nft_type": webhook_data.get("nft_type", "story"),
+538:            "price": webhook_data.get("price"),
+539:            "royalty_percentage": webhook_data.get("royalty_percentage", 5.0)
+542:        nft_result = await webhook_manager._handle_nft_creation_webhook(nft_data)
+551:            "price": webhook_data.get("price", 0.0)
+554:        marketplace_result = await webhook_manager._handle_marketplace_webhook(marketplace_data)
+563:        telegram_result = await webhook_manager._handle_telegram_webhook(telegram_data)
+584:        logger.error(f"Error en flujo completo de webhook: {e}")
+592:    # Ejecutar servidor de webhooks
+593:    run_webhook_server()
+
+=== repos/kuchiuyas_nft/external/kuchiuyas/packages/kuchiuyasM/src/kuchiuya_ai_system.py ===
+134:                    "webhook_url": ""
+138:                    "webhook_url": ""
+
+=== repos/kuchiuyas_nft/external/discord-example-app/examples/app.js ===
+120:      const endpoint = `webhooks/${process.env.APP_ID}/${req.body.token}/messages/${req.body.message.id}`;
+171:        const endpoint = `webhooks/${process.env.APP_ID}/${req.body.token}/messages/${req.body.message.id}`;
+

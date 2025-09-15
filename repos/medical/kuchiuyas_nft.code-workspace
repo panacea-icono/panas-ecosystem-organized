@@ -1,0 +1,26 @@
+{
+	"folders": [
+		{
+			"path": "../kuchiuyas_nft"
+		},
+		{
+			"path": "wp-content"
+		},
+		{
+			"path": "../../../../Library/Mobile Documents/com~apple~CloudDocs/MisModelos"
+		}
+	],
+	"settings": {
+		"cSpell.words": [
+			"addgroup",
+			"etapa",
+			"ETAPA",
+			"Incluye",
+			"ipython",
+			"kuchiuyas",
+			"KUCHIUYAS",
+			"puertos",
+			"pyproject"
+		]
+	}
+}

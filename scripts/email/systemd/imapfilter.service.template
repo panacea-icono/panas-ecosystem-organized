@@ -1,0 +1,14 @@
+[Unit]
+Description=IMAPFilter rules for Hostinger mailbox
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/default/imapfilter_hostinger
+ExecStart=/usr/bin/imapfilter -c /opt/panas/scripts/email/imapfilter/config.lua.template
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
+

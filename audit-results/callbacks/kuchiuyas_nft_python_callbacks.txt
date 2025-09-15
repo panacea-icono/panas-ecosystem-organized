@@ -1,0 +1,267 @@
+=== repos/kuchiuyas_nft/workspace/aiadult-platform/backend/app/bots/telegram_erotic_bot.py ===
+131:                InlineKeyboardButton("📖 Generar Historia", callback_data="generate_story"),
+132:                InlineKeyboardButton("💬 Crear Diálogo", callback_data="generate_dialogue")
+135:                InlineKeyboardButton("👤 Generar Personaje", callback_data="generate_character"),
+136:                InlineKeyboardButton("🎭 Crear Escena", callback_data="generate_scene")
+139:                InlineKeyboardButton("⚙️ Preferencias", callback_data="preferences"),
+140:                InlineKeyboardButton("📊 Estadísticas", callback_data="stats")
+248:                InlineKeyboardButton("📖 Historia", callback_data="generate_story"),
+249:                InlineKeyboardButton("💬 Diálogo", callback_data="generate_dialogue")
+252:                InlineKeyboardButton("👤 Personaje", callback_data="generate_character"),
+253:                InlineKeyboardButton("🎭 Escena", callback_data="generate_scene")
+256:                InlineKeyboardButton("⚙️ Preferencias", callback_data="preferences"),
+257:                InlineKeyboardButton("📊 Estadísticas", callback_data="stats")
+260:                InlineKeyboardButton("❓ Ayuda", callback_data="help"),
+261:                InlineKeyboardButton("ℹ️ Acerca de", callback_data="about")
+315:                    InlineKeyboardButton("🔄 Generar Otro", callback_data=f"generate_{content_type.value}"),
+316:                    InlineKeyboardButton("⭐ Guardar", callback_data="save_content")
+319:                    InlineKeyboardButton("💬 Compartir", callback_data="share_content"),
+320:                    InlineKeyboardButton("📊 Calidad", callback_data="show_quality")
+323:                    InlineKeyboardButton("🎭 Cambiar Tipo", callback_data="change_type"),
+324:                    InlineKeyboardButton("🏠 Menú", callback_data="menu")
+395:                InlineKeyboardButton("💕 Romántico", callback_data="mood_romantic"),
+396:                InlineKeyboardButton("🔥 Pasional", callback_data="mood_passionate")
+399:                InlineKeyboardButton("😏 Juguetón", callback_data="mood_playful"),
+400:                InlineKeyboardButton("⚡ Intenso", callback_data="mood_intense")
+403:                InlineKeyboardButton("🌸 Tierno", callback_data="mood_tender"),
+404:                InlineKeyboardButton("👑 Dominante", callback_data="mood_dominant")
+407:                InlineKeyboardButton("🥺 Sumiso", callback_data="mood_submissive"),
+408:                InlineKeyboardButton("🏠 Volver al Menú", callback_data="menu")
+428:                InlineKeyboardButton("📖 Historias", callback_data="pref_stories"),
+429:                InlineKeyboardButton("💬 Diálogos", callback_data="pref_dialogues")
+432:                InlineKeyboardButton("👤 Personajes", callback_data="pref_characters"),
+433:                InlineKeyboardButton("🎭 Escenas", callback_data="pref_scenes")
+436:                InlineKeyboardButton("🔧 Configuración Avanzada", callback_data="advanced_prefs"),
+437:                InlineKeyboardButton("🏠 Volver al Menú", callback_data="menu")
+484:                InlineKeyboardButton("🔄 Actualizar", callback_data="refresh_stats"),
+485:                InlineKeyboardButton("📈 Gráficos", callback_data="show_graphs")
+488:                InlineKeyboardButton("🏠 Menú", callback_data="menu"),
+489:                InlineKeyboardButton("❓ Ayuda", callback_data="help")
+545:    async def _button_callback(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+571:    async def _handle_generate_callback(self, query, content_type: str):
+591:    async def _handle_mood_callback(self, query, mood: str):
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyas/packages/kuchiuyasM/generators/ai_integration_system.py ===
+250:            [InlineKeyboardButton("📝 Generar Texto", callback_data="gen_text")],
+251:            [InlineKeyboardButton("🎭 Generar Voz", callback_data="gen_voice")],
+252:            [InlineKeyboardButton("🖼️ Generar Imagen", callback_data="gen_image")],
+253:            [InlineKeyboardButton("🎬 Crear Video", callback_data="gen_video")],
+254:            [InlineKeyboardButton("🎙️ Generar Podcast", callback_data="gen_podcast")]
+422:    async def button_callback(self, update: Update, context):
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/starlette/testclient.py ===
+730:            @stack.callback
+745:            @stack.callback
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/starlette/formparsers.py ===
+77:        callbacks = {
+223:        callbacks = {
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/click/core.py ===
+437:        self._close_callbacks: list[t.Callable[[], t.Any]] = []
+746:    def invoke(self, callback: Command, /, *args: t.Any, **kwargs: t.Any) -> t.Any: ...
+776:                callback = t.cast("t.Callable[..., V]", other_cmd.callback)
+909:        callback: t.Callable[..., t.Any] | None = None,
+934:        self.callback = callback
+1523:        result_callback: t.Callable[..., t.Any] | None = None,
+1552:        self._result_callback = result_callback
+1690:    def result_callback(self, replace: bool = False) -> t.Callable[[F], F]:
+1706:            @cli.result_callback()
+1720:            old_callback = self._result_callback
+1723:                self._result_callback = f
+1730:            self._result_callback = rv = update_wrapper(t.cast(F, function), f)
+2082:        callback: t.Callable[[Context, Parameter, t.Any], t.Any] | None = None,
+2112:        self.callback = callback
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/click/decorators.py ===
+248:        cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+389:    def callback(ctx: Context, param: Parameter, value: bool) -> None:
+397:    kwargs.setdefault("callback", callback)
+484:    def callback(ctx: Context, param: Parameter, value: bool) -> None:
+523:    kwargs["callback"] = callback
+549:    kwargs.setdefault("callback", show_help)
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/anyio/_backends/_trio.py ===
+930:                done_callback=self._main_task_finished,
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py ===
+319:            callbacks = [cb for cb, context in task._callbacks]
+1334:        def callback(f: object) -> None:
+1344:        def callback(f: object) -> None:
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/anyio/_core/_asyncio_selector_thread.py ===
+68:    def add_reader(self, fd: FileDescriptorLike, callback: Callable[[], Any]) -> None:
+85:    def add_writer(self, fd: FileDescriptorLike, callback: Callable[[], Any]) -> None:
+143:                    loop, callback = key.data[EVENT_READ]
+151:                    loop, callback = key.data[EVENT_WRITE]
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/anyio/from_thread.py ===
+206:        def callback(f: Future[T_Retval]) -> None:
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_internal/utils/misc.py ===
+154:    * `onerror` is the original callback from `rmtree(... onerror=onerror)`
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_internal/cli/cmdoptions.py ===
+477:    callback=_handle_src,
+517:        callback=_handle_no_binary,
+535:        callback=_handle_only_binary,
+612:    callback=_handle_python_version,
+737:    callback=_handle_no_cache_dir,
+784:    callback=_handle_dependency_group,
+870:    callback=_handle_no_use_pep517,
+902:    callback=_handle_config_settings,
+1004:    callback=_handle_merge_hash,
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/pygments/lexer.py ===
+391:    def callback(lexer, match, ctx=None):
+444:        def callback(lexer, match, ctx=None):
+459:        def callback(lexer, match, ctx=None):
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/cachecontrol/filewrapper.py ===
+38:        self.__callback = callback
+91:        self.__callback = None
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/urllib3/contrib/securetransport.py ===
+212:def _read_callback(connection_id, data_buffer, data_length_pointer):
+267:def _write_callback(connection_id, data_buffer, data_length_pointer):
+321:_read_callback_pointer = Security.SSLReadFunc(_read_callback)
+322:_write_callback_pointer = Security.SSLWriteFunc(_write_callback)
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/urllib3/contrib/pyopenssl.py ===
+517:def _verify_callback(cnx, x509, err_no, err_depth, return_code):
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pip/_vendor/pkg_resources/__init__.py ===
+634:        self.callbacks = []
+1069:        self, callback: Callable[[Distribution], object], existing: bool = True
+1098:        entries, keys, by_key, normalized_to_canonical_keys, callbacks = e_k_b_n_c
+1103:        self.callbacks = callbacks[:]
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/fastapi/applications.py ===
+941:            callbacks=callbacks,
+1456:            callbacks=callbacks,
+1828:            callbacks=callbacks,
+2206:            callbacks=callbacks,
+2584:            callbacks=callbacks,
+2957:            callbacks=callbacks,
+3330:            callbacks=callbacks,
+3703:            callbacks=callbacks,
+4081:            callbacks=callbacks,
+4454:            callbacks=callbacks,
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/fastapi/openapi/models.py ===
+309:    callbacks: Optional[Dict[str, Union[Dict[str, "PathItem"], Reference]]] = None
+419:    callbacks: Optional[Dict[str, Union[Dict[str, PathItem], Reference, Any]]] = None
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/fastapi/openapi/utils.py ===
+283:                callbacks = {}
+298:                        callbacks[callback.name] = {callback.path: cb_path}
+299:                operation["callbacks"] = callbacks
+413:    callback_flat_models: List[ModelField] = []
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/fastapi/routing.py ===
+457:        callbacks: Optional[List[BaseRoute]] = None,
+485:        self.callbacks = callbacks
+854:        self.callbacks = callbacks or []
+907:        callbacks: Optional[List[BaseRoute]] = None,
+925:        current_callbacks = self.callbacks.copy()
+955:            callbacks=current_callbacks,
+985:        callbacks: Optional[List[BaseRoute]] = None,
+1015:                callbacks=callbacks,
+1289:                current_callbacks = []
+1326:                    callbacks=current_callbacks,
+1736:            callbacks=callbacks,
+2118:            callbacks=callbacks,
+2500:            callbacks=callbacks,
+2877:            callbacks=callbacks,
+3254:            callbacks=callbacks,
+3636:            callbacks=callbacks,
+4018:            callbacks=callbacks,
+4400:            callbacks=callbacks,
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/uvicorn/config.py ===
+215:        callback_notify: Callable[..., Awaitable[None]] | None = None,
+259:        self.callback_notify = callback_notify
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/uvicorn/workers.py ===
+109:    async def callback_notify(self) -> None:
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/uvicorn/main.py ===
+335:    callback=print_version,
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pydantic/v1/mypy.py ===
+154:    def _pydantic_model_class_maker_callback(self, ctx: ClassDefContext) -> None:
+158:    def _pydantic_model_metaclass_marker_callback(self, ctx: ClassDefContext) -> None:
+171:    def _pydantic_field_callback(self, ctx: FunctionContext) -> 'Type':
+262:def from_orm_callback(ctx: MethodContext) -> Type:
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pydantic/_internal/_generate_schema.py ===
+2028:        self, function: ValidateCallSupportedTypes, parameters_callback: ParametersCallback | None = None
+2103:        self, function: ValidateCallSupportedTypes, parameters_callback: ParametersCallback | None = None
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pydantic/experimental/arguments_schema.py ===
+17:    parameters_callback: Callable[[int, str, Any], Literal['skip'] | None] | None = None,
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/pydantic/mypy.py ===
+160:    def _pydantic_model_class_maker_callback(self, ctx: ClassDefContext) -> None:
+164:    def _pydantic_model_metaclass_marker_callback(self, ctx: ClassDefContext) -> None:
+224:def from_attributes_callback(ctx: MethodContext) -> Type:
+
+=== repos/kuchiuyas_nft/workspace/services/backend-fastapi/.venv/lib/python3.13/site-packages/watchfiles/run.py ===
+35:    callback: Optional[Callable[[Set[FileChange]], None]] = None,
+85:    def callback(changes):
+92:        run_process('./path/to/dir', target=foobar, args=(1, 2), callback=callback)
+163:    callback: Optional[Callable[[Set[FileChange]], Any]] = None,
+185:    async def callback(changes):
+193:        await arun_process('.', target=foobar, args=(1, 2), callback=callback)
+
+=== repos/kuchiuyas_nft/external/aiadult-platform/backend/app/bots/telegram_erotic_bot.py ===
+131:                InlineKeyboardButton("📖 Generar Historia", callback_data="generate_story"),
+132:                InlineKeyboardButton("💬 Crear Diálogo", callback_data="generate_dialogue")
+135:                InlineKeyboardButton("👤 Generar Personaje", callback_data="generate_character"),
+136:                InlineKeyboardButton("🎭 Crear Escena", callback_data="generate_scene")
+139:                InlineKeyboardButton("⚙️ Preferencias", callback_data="preferences"),
+140:                InlineKeyboardButton("📊 Estadísticas", callback_data="stats")
+248:                InlineKeyboardButton("📖 Historia", callback_data="generate_story"),
+249:                InlineKeyboardButton("💬 Diálogo", callback_data="generate_dialogue")
+252:                InlineKeyboardButton("👤 Personaje", callback_data="generate_character"),
+253:                InlineKeyboardButton("🎭 Escena", callback_data="generate_scene")
+256:                InlineKeyboardButton("⚙️ Preferencias", callback_data="preferences"),
+257:                InlineKeyboardButton("📊 Estadísticas", callback_data="stats")
+260:                InlineKeyboardButton("❓ Ayuda", callback_data="help"),
+261:                InlineKeyboardButton("ℹ️ Acerca de", callback_data="about")
+315:                    InlineKeyboardButton("🔄 Generar Otro", callback_data=f"generate_{content_type.value}"),
+316:                    InlineKeyboardButton("⭐ Guardar", callback_data="save_content")
+319:                    InlineKeyboardButton("💬 Compartir", callback_data="share_content"),
+320:                    InlineKeyboardButton("📊 Calidad", callback_data="show_quality")
+323:                    InlineKeyboardButton("🎭 Cambiar Tipo", callback_data="change_type"),
+324:                    InlineKeyboardButton("🏠 Menú", callback_data="menu")
+395:                InlineKeyboardButton("💕 Romántico", callback_data="mood_romantic"),
+396:                InlineKeyboardButton("🔥 Pasional", callback_data="mood_passionate")
+399:                InlineKeyboardButton("😏 Juguetón", callback_data="mood_playful"),
+400:                InlineKeyboardButton("⚡ Intenso", callback_data="mood_intense")
+403:                InlineKeyboardButton("🌸 Tierno", callback_data="mood_tender"),
+404:                InlineKeyboardButton("👑 Dominante", callback_data="mood_dominant")
+407:                InlineKeyboardButton("🥺 Sumiso", callback_data="mood_submissive"),
+408:                InlineKeyboardButton("🏠 Volver al Menú", callback_data="menu")
+428:                InlineKeyboardButton("📖 Historias", callback_data="pref_stories"),
+429:                InlineKeyboardButton("💬 Diálogos", callback_data="pref_dialogues")
+432:                InlineKeyboardButton("👤 Personajes", callback_data="pref_characters"),
+433:                InlineKeyboardButton("🎭 Escenas", callback_data="pref_scenes")
+436:                InlineKeyboardButton("🔧 Configuración Avanzada", callback_data="advanced_prefs"),
+437:                InlineKeyboardButton("🏠 Volver al Menú", callback_data="menu")
+484:                InlineKeyboardButton("🔄 Actualizar", callback_data="refresh_stats"),
+485:                InlineKeyboardButton("📈 Gráficos", callback_data="show_graphs")
+488:                InlineKeyboardButton("🏠 Menú", callback_data="menu"),
+489:                InlineKeyboardButton("❓ Ayuda", callback_data="help")
+545:    async def _button_callback(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+571:    async def _handle_generate_callback(self, query, content_type: str):
+591:    async def _handle_mood_callback(self, query, mood: str):
+
+=== repos/kuchiuyas_nft/external/kuchiuyas/packages/kuchiuyasM/generators/ai_integration_system.py ===
+250:            [InlineKeyboardButton("📝 Generar Texto", callback_data="gen_text")],
+251:            [InlineKeyboardButton("🎭 Generar Voz", callback_data="gen_voice")],
+252:            [InlineKeyboardButton("🖼️ Generar Imagen", callback_data="gen_image")],
+253:            [InlineKeyboardButton("🎬 Crear Video", callback_data="gen_video")],
+254:            [InlineKeyboardButton("🎙️ Generar Podcast", callback_data="gen_podcast")]
+422:    async def button_callback(self, update: Update, context):
+

@@ -32,3 +32,5 @@ dist/
 build/
 *.tgz
 *.tar.gz
+.env.general
+.env*

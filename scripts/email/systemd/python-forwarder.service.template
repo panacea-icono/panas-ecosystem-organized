@@ -1,0 +1,15 @@
+[Unit]
+Description=Python IMAP forwarder (Hostinger)
+After=network-online.target
+
+[Service]
+Type=simple
+EnvironmentFile=/etc/default/python_forwarder_hostinger
+WorkingDirectory=/opt/panas
+ExecStart=/usr/bin/env bash -lc 'python3 scripts/email/forward_imap.py'
+Restart=always
+RestartSec=60
+
+[Install]
+WantedBy=multi-user.target
+

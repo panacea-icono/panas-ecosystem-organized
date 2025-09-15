@@ -1,0 +1,51 @@
+name: PANAS CI
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: Environment to run CI against
+        required: true
+        default: staging
+        type: choice
+        options:
+          - staging
+          - production
+
+jobs:
+  repo-checks:
+    name: Repo Checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show basic tree
+        run: |
+          echo "Changed files:" && git diff --name-only HEAD~1 || true
+          echo "Top-level:" && ls -la
+
+      - name: Validate YAML (yamllint)
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install yamllint
+          yamllint -s . || true
+
+  node-sanity:
+    name: Node Sanity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Print Node and NPM versions
+        run: |
+          node -v
+          npm -v
+

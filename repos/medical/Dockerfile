@@ -7,7 +7,7 @@ RUN a2enmod rewrite headers expires
 RUN set -eux; \
     apt-get update; \
     apt-get install -y --no-install-recommends \
-      libpng-dev libjpeg62-turbo-dev libfreetype6-dev libzip4 unzip; \
+      libpng-dev libjpeg62-turbo-dev libfreetype6-dev libzip4 unzip wget; \
     docker-php-ext-configure gd --with-freetype --with-jpeg; \
     docker-php-ext-install -j"$(nproc)" gd zip; \
     rm -rf /var/lib/apt/lists/*
@@ -24,4 +24,3 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=30s CMD wget -qO- http://
 EXPOSE 80
 
 CMD ["apache2-foreground"]
-

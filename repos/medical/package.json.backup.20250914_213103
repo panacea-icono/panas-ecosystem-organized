@@ -1,0 +1,16 @@
+{
+  "name": "vaser-token-medical",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Tooling for VASER Token medical platform (scripts, lint, dev helpers)",
+  "scripts": {
+    "dev": "docker compose up -d",
+    "down": "docker compose down",
+    "logs": "docker compose logs -f wordpress",
+    "build": "docker compose build",
+    "lint": "echo 'No JS lint configured'",
+    "zip-wp-content": "zip -r wp-content.zip wp-content"
+  },
+  "devDependencies": {}
+}
+

@@ -1,0 +1,74 @@
+=== repos/kuchiuyas_nft/workspace/services/messenger-bot/index.js ===
+17:app.get('/webhook', (req, res) => {
+28:app.post('/webhook', async (req, res) => {
+
+=== repos/kuchiuyas_nft/workspace/services/whatsapp-bot/index.js ===
+18:app.get('/webhook', (req, res) => {
+29:app.post('/webhook', async (req, res) => {
+
+=== repos/kuchiuyas_nft/workspace/gateway/index.js ===
+11:app.post('/interactions', async (req, res) => {
+27:app.post('/whatsapp/webhook', async (req, res) => {
+43:app.post('/messenger/webhook', async (req, res) => {
+59:app.get('/health', (req, res) => {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/express/lib/response.js ===
+179:  var etagFn = app.get('etag fn')
+268:  var escape = app.get('json escape')
+269:  var replacer = app.get('json replacer');
+270:  var spaces = app.get('json spaces');
+311:  var escape = app.get('json escape')
+312:  var replacer = app.get('json replacer');
+313:  var spaces = app.get('json spaces');
+315:  var callback = this.req.query[app.get('jsonp callback name')];
+403: *     app.get('/user/:uid/photos/:file', function(req, res){
+485: *     app.get('/user/:uid/photos/:file', function(req, res){
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/express/lib/request.js ===
+310:  var trust = this.app.get('trust proxy fn');
+350:  var trust = this.app.get('trust proxy fn');
+367:  var trust = this.app.get('trust proxy fn');
+397:  var offset = this.app.get('subdomain offset');
+428:  var trust = this.app.get('trust proxy fn');
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/express/lib/application.js ===
+361:    // app.get(setting)
+492:      // app.get(setting)
+529:app.del = deprecate.function(app.delete, 'app.del: Use app.delete instead');
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/examples/command.js ===
+9:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), function (req, res) {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/examples/selectMenu.js ===
+13:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), function (req, res) {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/examples/button.js ===
+14:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), function (req, res) {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/examples/modal.js ===
+13:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), function (req, res) {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/examples/app.js ===
+26:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async function (req, res) {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/app.js ===
+25:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async function (req, res) {
+
+=== repos/kuchiuyas_nft/external/discord-example-app/examples/command.js ===
+9:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), function (req, res) {
+
+=== repos/kuchiuyas_nft/external/discord-example-app/examples/selectMenu.js ===
+13:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), function (req, res) {
+
+=== repos/kuchiuyas_nft/external/discord-example-app/examples/button.js ===
+14:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), function (req, res) {
+
+=== repos/kuchiuyas_nft/external/discord-example-app/examples/modal.js ===
+13:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), function (req, res) {
+
+=== repos/kuchiuyas_nft/external/discord-example-app/examples/app.js ===
+26:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async function (req, res) {
+
+=== repos/kuchiuyas_nft/external/discord-example-app/app.js ===
+25:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async function (req, res) {
+

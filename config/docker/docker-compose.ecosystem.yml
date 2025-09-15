@@ -1,0 +1,396 @@
+# =====================================================
+# 🐳 PANAS ECOSYSTEM - DOCKER COMPOSE CONFIGURATION
+# =====================================================
+# 
+# Configuración completa de Docker Compose para el ecosistema PANAS
+# Integra todos los servicios: Apps, Databases, Monitoring, Automation
+# 
+# 📅 Última actualización: 2024-12-19
+# 🔄 Versión: 1.0.0
+
+version: '3.8'
+
+services:
+  # =====================================================
+  # 🌐 PANAS APPLICATIONS
+  # =====================================================
+  
+  panas-landing:
+    build:
+      context: ../../repos/panas-landing
+      dockerfile: Dockerfile
+    container_name: panas-landing
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://panas_user:panas_secure_password_2024@postgres:5432/panas_ecosystem
+      - REDIS_URL=redis://redis:6379
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN}
+      - HEROKU_APP_URL=https://panacea-icono.herokuapp.com
+      - GITHUB_REPO=https://github.com/panacea-icono/panas-landing
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - panas-network
+    restart: unless-stopped
+    volumes:
+      - panas_landing_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  panas-medical:
+    build:
+      context: ../../repos/panas-medical-app
+      dockerfile: Dockerfile
+    container_name: panas-medical
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=mysql://panas_medical_user:panas_medical_2024@mysql:3306/panas_medical
+      - REDIS_URL=redis://redis:6379
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN}
+      - HEROKU_APP_URL=https://panas-medical-api.herokuapp.com
+      - GITHUB_REPO=https://github.com/panacea-icono/panas-medical-app
+    depends_on:
+      - mysql
+      - redis
+    networks:
+      - panas-network
+    restart: unless-stopped
+    volumes:
+      - panas_medical_data:/app/data
+      - medical_datasets:/app/datasets
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  panas-realestate:
+    build:
+      context: ../../repos/panas-real-estate-tokenization
+      dockerfile: Dockerfile
+    container_name: panas-realestate
+    ports:
+      - "3002:3002"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://panas_re_user:panas_re_2024@postgres:5432/panas_realestate
+      - REDIS_URL=redis://redis:6379
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - HEROKU_APP_URL=https://panas-realestate-api.herokuapp.com
+      - GITHUB_REPO=https://github.com/panacea-icono/panas-real-estate-tokenization
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - panas-network
+    restart: unless-stopped
+    volumes:
+      - panas_realestate_data:/app/data
+      - realestate_datasets:/app/datasets
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3002/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  panas-exchange:
+    build:
+      context: ../../repos/panas-exchange
+      dockerfile: Dockerfile
+    container_name: panas-exchange
+    ports:
+      - "3003:3003"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://panas_ex_user:panas_ex_2024@postgres:5432/panas_exchange
+      - REDIS_URL=redis://redis:6379
+      - HEROKU_APP_URL=https://panas-exchange-api.herokuapp.com
+      - GITHUB_REPO=https://github.com/panacea-icono/panas-exchange
+    depends_on:
+      - postgres
+      - redis
+    networks:
+      - panas-network
+    restart: unless-stopped
+    volumes:
+      - panas_exchange_data:/app/data
+      - exchange_datasets:/app/datasets
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3003/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  facebook-bot:
+    build:
+      context: ../../repos/kuchiuyas_nft/workspace/services/messenger-bot
+      dockerfile: Dockerfile
+    container_name: facebook-bot
+    ports:
+      - "3004:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=mongodb://panas_mongo_user:panas_mongo_2024@mongodb:27017/panas_nft
+      - FACEBOOK_APP_ID=${FACEBOOK_APP_ID}
+      - FACEBOOK_APP_SECRET=${FACEBOOK_APP_SECRET}
+      - FACEBOOK_PAGE_ACCESS_TOKEN=${FACEBOOK_PAGE_ACCESS_TOKEN}
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - HUGGINGFACE_TOKEN=${HUGGINGFACE_TOKEN}
+      - HEROKU_APP_URL=https://kuchiuyas-bot-backend-35e411c29823.herokuapp.com
+      - GITHUB_REPO=https://github.com/panacea-icono/kuchiuyas_nft
+    depends_on:
+      - mongodb
+    networks:
+      - panas-network
+    restart: unless-stopped
+    volumes:
+      - facebook_bot_data:/app/data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # =====================================================
+  # 🗄️ DATABASES
+  # =====================================================
+
+  postgres:
+    image: postgres:15
+    container_name: panas-postgres
+    environment:
+      - POSTGRES_USER=panas_user
+      - POSTGRES_PASSWORD=panas_secure_password_2024
+      - POSTGRES_DB=panas_ecosystem
+      - POSTGRES_MULTIPLE_DATABASES=panas_realestate,panas_exchange
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+      - postgres_backups:/backups
+    ports:
+      - "5432:5432"
+    networks:
+      - panas-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U panas_user -d panas_ecosystem"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  mysql:
+    image: mysql:8.0
+    container_name: panas-mysql
+    environment:
+      - MYSQL_ROOT_PASSWORD=panas_mysql_root_2024
+      - MYSQL_DATABASE=panas_medical
+      - MYSQL_USER=panas_medical_user
+      - MYSQL_PASSWORD=panas_medical_2024
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init-scripts:/docker-entrypoint-initdb.d
+      - mysql_backups:/backups
+    ports:
+      - "3306:3306"
+    networks:
+      - panas-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "panas_medical_user", "-p$$MYSQL_PASSWORD"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  mongodb:
+    image: mongo:6
+    container_name: panas-mongodb
+    environment:
+      - MONGO_INITDB_ROOT_USERNAME=panas_mongo_user
+      - MONGO_INITDB_ROOT_PASSWORD=panas_mongo_2024
+      - MONGO_INITDB_DATABASE=panas_nft
+    volumes:
+      - mongodb_data:/data/db
+      - mongodb_backups:/backups
+    ports:
+      - "27017:27017"
+    networks:
+      - panas-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: panas-redis
+    command: redis-server --requirepass panas_redis_password_2024 --appendonly yes
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - panas-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "--raw", "incr", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # =====================================================
+  # 🔄 AUTOMATION & WORKFLOWS
+  # =====================================================
+
+  n8n:
+    image: n8nio/n8n
+    container_name: panas-n8n
+    ports:
+      - "5678:5678"
+    environment:
+      - N8N_BASIC_AUTH_ACTIVE=true
+      - N8N_BASIC_AUTH_USER=panas_admin
+      - N8N_BASIC_AUTH_PASSWORD=panas_secure_2024
+      - WEBHOOK_URL=https://31.97.166.138:5678
+      - GENERIC_TIMEZONE=America/Sao_Paulo
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - n8n_workflows:/workflows
+    networks:
+      - panas-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5678/healthz"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # =====================================================
+  # 📊 MONITORING & OBSERVABILITY
+  # =====================================================
+
+  prometheus:
+    image: prom/prometheus
+    container_name: panas-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    networks:
+      - panas-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9090/-/healthy"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  grafana:
+    image: grafana/grafana
+    container_name: panas-grafana
+    ports:
+      - "3001:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=panas_grafana_2024
+      - GF_INSTALL_PLUGINS=grafana-piechart-panel,grafana-worldmap-panel
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - grafana_dashboards:/etc/grafana/provisioning/dashboards
+      - grafana_datasources:/etc/grafana/provisioning/datasources
+    networks:
+      - panas-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:3000/api/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # =====================================================
+  # 🌐 REVERSE PROXY
+  # =====================================================
+
+  nginx:
+    image: nginx:alpine
+    container_name: panas-nginx
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf
+      - ./nginx/ssl:/etc/nginx/ssl
+      - nginx_logs:/var/log/nginx
+    depends_on:
+      - panas-landing
+      - panas-medical
+      - panas-realestate
+      - panas-exchange
+      - facebook-bot
+    networks:
+      - panas-network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+# =====================================================
+# 📦 VOLUMES
+# =====================================================
+
+volumes:
+  # Application data
+  panas_landing_data:
+  panas_medical_data:
+  panas_realestate_data:
+  panas_exchange_data:
+  facebook_bot_data:
+  
+  # Database data
+  postgres_data:
+  mysql_data:
+  mongodb_data:
+  redis_data:
+  
+  # Database backups
+  postgres_backups:
+  mysql_backups:
+  mongodb_backups:
+  
+  # Datasets
+  medical_datasets:
+  realestate_datasets:
+  exchange_datasets:
+  
+  # Automation & Monitoring
+  n8n_data:
+  n8n_workflows:
+  prometheus_data:
+  grafana_data:
+  grafana_dashboards:
+  grafana_datasources:
+  nginx_logs:
+
+# =====================================================
+# 🌐 NETWORKS
+# =====================================================
+
+networks:
+  panas-network:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.20.0.0/16

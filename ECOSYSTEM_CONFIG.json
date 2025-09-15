@@ -1,0 +1,80 @@
+{
+  "ecosystem": {
+    "name": "PANAS Ecosystem",
+    "version": "1.0.0",
+    "description": "Ecosistema completo de blockchain, Web3 y servicios financieros",
+    "organization": "Panacea Icono S.A.",
+    "website": "https://panacea-icono.com",
+    "github": "https://github.com/panacea-icono"
+  },
+  "repositories": {
+    "core": [
+      "panas-token-estable",
+      "panas-pay-interface",
+      "panas-exchange"
+    ],
+    "medical": [
+      "panas-medical-app",
+      "panas-medical-tokens"
+    ],
+    "real_estate": [
+      "panas-real-estate-tokenization"
+    ],
+    "infrastructure": [
+      "panas-ecosystem-orchestrator"
+    ],
+    "marketing": [
+      "panas-landing"
+    ],
+    "legacy": [
+      "kuchiuyas_nft",
+      "medical"
+    ]
+  },
+  "blockchains": {
+    "algorand": {
+      "enabled": true,
+      "network": "testnet",
+      "algod_url": "https://testnet-api.algonode.cloud",
+      "indexer_url": "https://testnet-idx.algonode.cloud"
+    },
+    "solana": {
+      "enabled": true,
+      "network": "devnet",
+      "rpc_url": "https://api.devnet.solana.com"
+    },
+    "ethereum": {
+      "enabled": true,
+      "network": "sepolia",
+      "rpc_url": "https://sepolia.infura.io/v3/"
+    },
+    "ton": {
+      "enabled": true,
+      "network": "testnet",
+      "api_url": "https://testnet.toncenter.com/api/v2"
+    }
+  },
+  "dependencies": {
+    "unified": true,
+    "versions": {
+      "axios": "^1.6.2",
+      "express": "^4.18.2",
+      "react": "^18.2.0",
+      "next": "^14.0.4",
+      "typescript": "^5.6.2",
+      "algosdk": "^2.7.0",
+      "@solana/web3.js": "^1.95.0",
+      "ethers": "^6.13.1",
+      "@ton/ton": "^15.0.0"
+    }
+  },
+  "scripts": {
+    "sync": "./scripts/sync/sync-all-repos.sh",
+    "unify": "./scripts/unify/unify-dependencies.sh",
+    "verify": "./scripts/verification/verify-all-platforms.sh",
+    "monitor": "./scripts/monitoring/monitor-bots.sh",
+    "dev": "./scripts/development/start-development.sh"
+  },
+  "last_sync": "$(date -u +%Y-%m-%dT%H:%M:%SZ)",
+  "sync_version": "1.0.0"
+}

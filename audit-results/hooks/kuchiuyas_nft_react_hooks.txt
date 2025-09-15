@@ -1,0 +1,52 @@
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-frontend/src/Home.tsx ===
+3:import React, { useState } from 'react'
+11:  const [openWalletModal, setOpenWalletModal] = useState<boolean>(false)
+12:  const [openDemoModal, setOpenDemoModal] = useState<boolean>(false)
+13:  const [appCallsDemoModal, setAppCallsDemoModal] = useState<boolean>(false)
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-frontend/src/components/AppCalls.tsx ===
+3:import { useState } from 'react'
+15:  const [loading, setLoading] = useState<boolean>(false)
+16:  const [contractInput, setContractInput] = useState<string>('')
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-frontend/src/components/Account.tsx ===
+2:import { useMemo } from 'react'
+10:  const networkName = useMemo(() => {
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-frontend/src/components/Transact.tsx ===
+4:import { useState } from 'react'
+13:  const [loading, setLoading] = useState<boolean>(false)
+14:  const [receiverAddress, setReceiverAddress] = useState<string>('')
+
+=== repos/kuchiuyas_nft/workspace/aiadult-platform/frontend/src/App.js ===
+1:import React, { useState, useEffect } from 'react';
+5:  const [isConnected, setIsConnected] = useState(false);
+6:  const [userWallet, setUserWallet] = useState(null);
+8:  useEffect(() => {
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-frontend/src/Home.tsx ===
+3:import React, { useState } from 'react'
+11:  const [openWalletModal, setOpenWalletModal] = useState<boolean>(false)
+12:  const [openDemoModal, setOpenDemoModal] = useState<boolean>(false)
+13:  const [appCallsDemoModal, setAppCallsDemoModal] = useState<boolean>(false)
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-frontend/src/components/AppCalls.tsx ===
+3:import { useState } from 'react'
+15:  const [loading, setLoading] = useState<boolean>(false)
+16:  const [contractInput, setContractInput] = useState<string>('')
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-frontend/src/components/Account.tsx ===
+2:import { useMemo } from 'react'
+10:  const networkName = useMemo(() => {
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-frontend/src/components/Transact.tsx ===
+4:import { useState } from 'react'
+13:  const [loading, setLoading] = useState<boolean>(false)
+14:  const [receiverAddress, setReceiverAddress] = useState<string>('')
+
+=== repos/kuchiuyas_nft/external/aiadult-platform/frontend/src/App.js ===
+1:import React, { useState, useEffect } from 'react';
+5:  const [isConnected, setIsConnected] = useState(false);
+6:  const [userWallet, setUserWallet] = useState(null);
+8:  useEffect(() => {
+

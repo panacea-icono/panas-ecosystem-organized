@@ -1,0 +1,17 @@
+total 128
+drwxr-xr-x  16 kuchimac  staff   512 10 sep 21:20 .
+drwxr-xr-x  12 kuchimac  staff   384 10 sep 21:20 ..
+-rwxr-xr-x   1 kuchimac  staff   478 10 sep 21:20 applypatch-msg.sample
+-rwxr-xr-x   1 kuchimac  staff   896 10 sep 21:20 commit-msg.sample
+-rwxr-xr-x   1 kuchimac  staff  4726 10 sep 21:20 fsmonitor-watchman.sample
+-rwxr-xr-x   1 kuchimac  staff   189 10 sep 21:20 post-update.sample
+-rwxr-xr-x   1 kuchimac  staff   424 10 sep 21:20 pre-applypatch.sample
+-rwxr-xr-x   1 kuchimac  staff  1649 10 sep 21:20 pre-commit.sample
+-rwxr-xr-x   1 kuchimac  staff   416 10 sep 21:20 pre-merge-commit.sample
+-rwxr-xr-x   1 kuchimac  staff  1374 10 sep 21:20 pre-push.sample
+-rwxr-xr-x   1 kuchimac  staff  4898 10 sep 21:20 pre-rebase.sample
+-rwxr-xr-x   1 kuchimac  staff   544 10 sep 21:20 pre-receive.sample
+-rwxr-xr-x   1 kuchimac  staff  1492 10 sep 21:20 prepare-commit-msg.sample
+-rwxr-xr-x   1 kuchimac  staff  2783 10 sep 21:20 push-to-checkout.sample
+-rwxr-xr-x   1 kuchimac  staff  2308 10 sep 21:20 sendemail-validate.sample
+-rwxr-xr-x   1 kuchimac  staff  3650 10 sep 21:20 update.sample
