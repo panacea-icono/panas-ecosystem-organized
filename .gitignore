@@ -51,3 +51,7 @@ __pycache__/
 
 # sistemas
 .DS_Store
+
+# allow example envs
+!**/.env.example
+!*.example
