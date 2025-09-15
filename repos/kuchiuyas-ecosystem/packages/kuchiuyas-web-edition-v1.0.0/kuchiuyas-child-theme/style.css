@@ -1,0 +1,190 @@
+/*
+Theme Name: Kuchiuyas Child Theme
+Description: Child theme for Kuchiuyas website with AI integration
+Author: Panacea Icono S.A.
+Version: 1.0.0
+Template: hostinger-ai-theme
+*/
+
+/* Import parent theme styles */
+@import url("../hostinger-ai-theme/style.css");
+
+/* Kuchiuyas Custom Styles */
+:root {
+    --kuchiuyas-primary: #2E8B57;
+    --kuchiuyas-secondary: #FF6B35;
+    --kuchiuyas-accent: #4A90E2;
+    --kuchiuyas-light: #F5F5F5;
+    --kuchiuyas-dark: #333333;
+    --kuchiuyas-gradient: linear-gradient(135deg, var(--kuchiuyas-primary), var(--kuchiuyas-accent));
+}
+
+/* Custom styles for Kuchiuyas */
+.kuchiuyas-header {
+    background: var(--kuchiuyas-gradient);
+    color: white;
+    padding: 2rem 0;
+    text-align: center;
+}
+
+.kuchiuyas-header h1 {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.kuchiuyas-header p {
+    font-size: 1.2rem;
+    opacity: 0.9;
+}
+
+.kuchiuyas-ai-section {
+    background: var(--kuchiuyas-light);
+    padding: 3rem 0;
+    border-radius: 15px;
+    margin: 2rem 0;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.kuchiuyas-ai-section h2 {
+    color: var(--kuchiuyas-primary);
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+}
+
+.kuchiuyas-button {
+    background: var(--kuchiuyas-secondary);
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.kuchiuyas-button:hover {
+    background: var(--kuchiuyas-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.kuchiuyas-button:active {
+    transform: translateY(-1px);
+}
+
+/* AI Generator Styles */
+.kuchiuyas-ai-generator {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+
+.ai-input-section {
+    margin-bottom: 2rem;
+}
+
+.ai-prompt-input {
+    width: 100%;
+    min-height: 120px;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    resize: vertical;
+    transition: border-color 0.3s ease;
+}
+
+.ai-prompt-input:focus {
+    outline: none;
+    border-color: var(--kuchiuyas-accent);
+}
+
+.ai-output-section {
+    min-height: 200px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 2px dashed #ddd;
+}
+
+.ai-result {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--kuchiuyas-dark);
+}
+
+/* Loading animation */
+.ai-loading {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+}
+
+.ai-loading.show {
+    display: block;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--kuchiuyas-accent);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .kuchiuyas-header h1 {
+        font-size: 2rem;
+    }
+    
+    .kuchiuyas-header p {
+        font-size: 1rem;
+    }
+    
+    .kuchiuyas-ai-section h2 {
+        font-size: 2rem;
+    }
+    
+    .kuchiuyas-ai-generator {
+        padding: 1rem;
+    }
+}
+
+/* Custom animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.kuchiuyas-ai-section {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Hover effects */
+.kuchiuyas-ai-generator:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+}
