@@ -34,3 +34,20 @@ build/
 *.tar.gz
 .env.general
 .env*
+.env
+.env.blockchain
+# secrets
+.env
+.env.*
+*.secret
+*.key
+*.pem
+credentials*.json
+google-oauth*.json
+
+# caches
+__pycache__/
+*.pyc
+
+# sistemas
+.DS_Store
