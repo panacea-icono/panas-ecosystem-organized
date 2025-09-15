@@ -55,3 +55,10 @@ __pycache__/
 # allow example envs
 !**/.env.example
 !*.example
+
+# === heavy/artefacts ===
+assets/
+backups/
+bin/
+datasets/
+reports/
