@@ -1,0 +1,6 @@
+site_name: Panas Ecosystem Docs
+nav:
+  - Home: index.md
+  - Ecosystem Memory: docs/PANAS_ECOSYSTEM_MEMORY.md
+theme:
+  name: material
