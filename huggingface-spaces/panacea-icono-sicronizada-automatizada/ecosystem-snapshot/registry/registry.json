@@ -1,0 +1,37 @@
+{
+  "version": "2025-09-15",
+  "owner": "Panacea Icono S.A.",
+  "description": "Registro unificado de recursos del ecosistema PANAS (repos, Spaces, datasets, modelos, apps, VPS, contratos).",
+  "repos": [
+    {"name": "panas-landing", "type": "core", "github": "https://github.com/panacea-icono/panas-landing", "path": "repos/panas-landing"},
+    {"name": "panas-token-estable", "type": "core", "github": "https://github.com/panacea-icono/panas-token-estable", "path": "repos/panas-token-estable"},
+    {"name": "panas-pay-interface", "type": "core", "github": "https://github.com/panacea-icono/panas-pay-interface", "path": "repos/panas-pay-interface"},
+    {"name": "panas-exchange", "type": "core", "github": "https://github.com/panacea-icono/panas-exchange", "path": "repos/panas-exchange"},
+    {"name": "panas-medical-app", "type": "medical", "github": "https://github.com/panacea-icono/panas-medical-app", "path": "repos/panas-medical-app"},
+    {"name": "panas-medical-tokens", "type": "medical", "github": "https://github.com/panacea-icono/panas-medical-tokens", "path": "repos/panas-medical-tokens"},
+    {"name": "panas-real-estate-tokenization", "type": "real-estate", "github": "https://github.com/panacea-icono/panas-real-estate-tokenization", "path": "repos/panas-real-estate-tokenization"},
+    {"name": "panas-ecosystem-orchestrator", "type": "infrastructure", "github": "https://github.com/panacea-icono/panas-ecosystem-orchestrator", "path": "repos/panas-ecosystem-orchestrator"}
+  ],
+  "hf_spaces": [
+    {"id": "DRDELATV/panacea-icono-sicronizada-automatizada", "sdk": "docker", "url": "https://huggingface.co/spaces/DRDELATV/panacea-icono-sicronizada-automatizada"}
+  ],
+  "hf_datasets": [
+    {"id": "DRDELATV/panacea-ecosystem-registry", "purpose": "Registro/backup de metadatos", "status": "planned"}
+  ],
+  "hf_models": [
+    {"id": "DRDELATV/panacea-orchestrator-model", "purpose": "Modelos auxiliares del orquestador", "status": "planned"}
+  ],
+  "heroku_apps": [
+    {"name": "fibonacci", "url": "https://fibonacci-b33f2f33a8ad.herokuapp.com"}
+  ],
+  "vps": [
+    {"provider": "Hostinger", "region": "BR-SaoPaulo", "hostname": "srv867213.hstgr.cloud", "ip": "31.97.166.138", "api": "https://developers.hostinger.com/api/vps/v1"}
+  ],
+  "contracts": {
+    "ethereum": {"address": "0x21b227d8085b4522805b6a6dc838e1a8206baa91", "network": "mainnet"}
+  },
+  "env_variables_expected": [
+    "HUGGINGFACE_TOKEN", "GITHUB_TOKEN", "HEROKU_API_KEY", "HOSTINGER_VPS_API_TOKEN",
+    "OPENAI_API_KEY", "REDIS_URL", "DATABASE_URL", "JWT_SECRET"
+  ]
+}

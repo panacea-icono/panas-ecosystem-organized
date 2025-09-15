@@ -262,9 +262,14 @@
     "Opción",
     "opción",
     "Cobro",
-    "cobro",
-    "inmediato"
-  ],
+            "cobro",
+            "inmediato",
+            "pytest",
+            "akhileshns",
+            "appdir",
+            "usedocker",
+            "amondnet"
+          ],
   "ignoreWords": [
     "sk-proj",
     "AAG",
