@@ -1,0 +1,1350 @@
+=== repos/kuchiuyas_nft/workspace/vercel-discord-api/node_modules/discord-interactions/dist/index.js ===
+16:var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+21:        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+122:    return __awaiter(this, void 0, void 0, function* () {
+154:    return (req, res, next) => __awaiter(this, void 0, void 0, function* () {
+163:            return __awaiter(this, void 0, void 0, function* () {
+202:            req.on('end', () => __awaiter(this, void 0, void 0, function* () {
+
+=== repos/kuchiuyas_nft/workspace/vercel-discord-api/api/interactions.js ===
+3:module.exports = async (req, res) => {
+8:  const body = await getRawBody(req);
+
+=== repos/kuchiuyas_nft/workspace/shared/ai/index.js ===
+5:export async function getAIResponse({ prompt, provider, model }) {
+13:async function openaiChat(prompt, model) {
+16:  const res = await fetch(OPENAI_URL, {
+33:  const data = await res.json();
+37:async function hfTextGen(prompt, model) {
+41:  const res = await fetch(url, {
+47:  const data = await res.json();
+53:async function ollamaGenerate(prompt, model) {
+55:  const res = await fetch(`${base}/api/generate`, {
+61:  const data = await res.json();
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-frontend/tests/example.spec.ts ===
+6:test.beforeEach(async ({ page }) => {
+7:  await localnet.newScope()
+8:  await page.goto('http://localhost:5173/')
+11:test('has title', async ({ page }) => {
+13:  await expect(page).toHaveTitle('AlgoKit React Template')
+16:test('get started link', async ({ page }) => {
+17:  await expect(page.getByTestId('getting-started')).toHaveText('Getting started')
+20:test('authentication and dummy payment transaction', async ({ page }) => {
+21:  page.on('dialog', async (dialog) => {
+22:    dialog.message() === 'KMD password' ? await dialog.accept() : await dialog.dismiss()
+26:  await page.getByTestId('connect-wallet').click()
+27:  await page.getByTestId('kmd-connect').click()
+28:  await page.getByTestId('close-wallet-modal').click()
+31:  await page.getByTestId('transactions-demo').click()
+33:  await page.getByTestId('receiver-address').fill(localnet.context.testAccount.toString())
+34:  await page.getByTestId('send-algo').click()
+37:  const notification = await page.getByText('Transaction sent:')
+38:  await notification.waitFor()
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-frontend/playwright.config.ts ===
+26:    /* Base URL to use in actions like `await page.goto('/')`. */
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-frontend/src/components/AppCalls.tsx ===
+28:  const sendAppCall = async () => {
+43:      await new Promise((resolve) => setTimeout(resolve, 1000)) // Simulate network delay
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-frontend/src/components/ConnectWallet.tsx ===
+63:              onClick={async () => {
+67:                    await activeWallet.disconnect()
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-frontend/src/components/Transact.tsx ===
+23:  const handleSubmitAlgo = async () => {
+33:      const result = await algorand.send.payment({
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-contracts/smart_contracts/panas_token/deploy-config.ts ===
+10:export async function deploy(algodClient: AlgodClient, deployer: Account): Promise<PanasTokenClient> {
+28:  await client.create.createApplication({
+36:  console.log(`🌐 Network: ${await algodClient.status().do()}`)
+67:export async function deployToTestnet(deployer: Account): Promise<void> {
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-contracts/smart_contracts/hello_world/deploy-config.ts ===
+7:export async function deploy() {
+11:  const deployer = await algorand.account.fromEnvironment('DEPLOYER')
+17:  const { appClient, result } = await factory.deploy({ onUpdate: 'append', onSchemaBreak: 'append' })
+21:    await algorand.send.payment({
+29:  const response = await appClient.send.hello({
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-contracts/smart_contracts/hello_world/contract.e2e.spec.ts ===
+19:  const deploy = async (account: Address) => {
+24:    const { appClient } = await factory.deploy({
+31:  test('says hello', async () => {
+33:    const { client } = await deploy(testAccount)
+35:    const result = await client.send.hello({ args: { name: 'World' } })
+40:  test('simulate says hello with correct budget consumed', async () => {
+42:    const { client } = await deploy(testAccount)
+43:    const result = await client
+
+=== repos/kuchiuyas_nft/workspace/kuchiuyasM/projects/kuchiuyas-contracts/smart_contracts/index.ts ===
+24:async function importDeployerIfExists(dir: string) {
+27:    const deployer = await import(deployerPath)
+34:async function getDeployers() {
+40:  const deployers = await Promise.all(directories.map(importDeployerIfExists))
+45:(async () => {
+47:  const contractDeployers = await getDeployers()
+60:      await deployer.deploy()
+
+=== repos/kuchiuyas_nft/workspace/scripts/ai_report.js ===
+85:async function tryFetchOllamaModels(baseUrl) {
+87:    const res = await fetch(`${baseUrl.replace(/\/$/, '')}/api/tags`, { method: 'GET' });
+89:    const data = await res.json();
+103:async function main() {
+144:        const res = await tryFetchOllamaModels(guessBase);
+176:main().catch((e) => {
+
+=== repos/kuchiuyas_nft/workspace/scripts/content_registry.js ===
+173:async function main() {
+
+=== repos/kuchiuyas_nft/workspace/aiadult-platform/frontend/src/App.js ===
+13:  const checkWalletConnection = async () => {
+24:  const connectWallet = async () => {
+27:        await window.algorand.connect();
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/@telegraf/types/inline.d.ts ===
+677:    /** Identifier of the sent inline message. Available only if there is an inline keyboard attached to the message. Will be also received in callback queries and can be used to edit the message. */
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/@telegraf/types/markup.d.ts ===
+18:        /** Data to be sent in a callback query to the bot when button is pressed, 1-64 bytes */
+19:        callback_data: string;
+47:        callback_game: CallbackGame;
+94:        /** Message sent by the bot with the callback button that originated the query */
+98:        /** Global identifier, uniquely corresponding to the chat to which the message with the callback button was sent. Useful for high scores in games. */
+102:        /** Data associated with the callback button. Be aware that the message originated the query can contain no callback buttons with this data. */
+110:/** This object represents an incoming callback query from a callback button in an inline keyboard. If the button that originated the query was attached to a message sent by the bot, the field message will be present. If the button was attached to a message sent via the bot (in inline mode), the field inline_message_id will be present. Exactly one of the fields data or game_short_name will be present.
+112: NOTE: After the user presses a callback button, Telegram clients will display a progress bar until you call answerCallbackQuery. It is, therefore, necessary to react by calling answerCallbackQuery even if no notification to the user is needed (e.g., without specifying any of the optional parameters). */
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/@telegraf/types/methods.d.ts ===
+33:        /** A list of the update types you want your bot to receive. For example, specify [“message”, “edited_channel_post”, “callback_query”] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member (default). If not specified, the previous setting will be used.
+57:        /** A list of the update types you want your bot to receive. For example, specify [“message”, “edited_channel_post”, “callback_query”] to only receive updates of these types. See Update for a complete list of available update types. Specify an empty list to receive all update types except chat_member (default). If not specified, the previous setting will be used.
+934:    /** Use this method to send answers to callback queries sent from inline keyboards. The answer will be displayed to the user as a notification at the top of the chat screen or as an alert. On success, True is returned.
+939:        callback_query_id: string;
+944:        /** URL that will be opened by the user's client. If you have created a Game and accepted the conditions via @BotFather, specify the URL that opens your game - note that this will only work if the query comes from a callback_game button.
+948:        /** The maximum amount of time in seconds that the result of the callback query may be cached client-side. Telegram apps will support caching starting in version 3.14. Defaults to 0. */
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/@telegraf/types/manage.d.ts ===
+8:    /** Number of updates awaiting delivery */
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/@telegraf/types/update.d.ts ===
+71:        /** New incoming callback query */
+72:        callback_query: C;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/@telegraf/types/message.d.ts ===
+320:- Unless the user is a member of the chat where they were mentioned, these mentions are only guaranteed to work if the user has contacted the bot in private in the past or has sent a callback query to the bot via an inline button and doesn't have Forwarded Messages privacy enabled for the bot.
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/pstree.remy/tests/index.test.js ===
+9:  test('reads from /proc', async (t) => {
+10:    const ps = await getStat();
+15:test('tree for live env', async (t) => {
+18:  const ps = await tree(fixture);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/pstree.remy/lib/tree.js ===
+3:module.exports = function (rootPid, callback) {
+32:      callback(null, res);
+34:      callback(e, null);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/pstree.remy/lib/index.js ===
+11:module.exports = function main(pid, callback) {
+17:    return tree(pid, callback);
+22:    .then(utils.tree)
+23:    .then((tree) => utils.pidsForTree(tree, pid))
+24:    .then((res) =>
+25:      callback(
+30:    .catch((error) => callback(error));
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/node-fetch/lib/index.js ===
+238:		return consumeBody.call(this).then(function (buf) {
+250:		return consumeBody.call(this).then(function (buf) {
+269:		return consumeBody.call(this).then(function (buffer) {
+284:		return consumeBody.call(this).then(function (buffer) {
+307:		return consumeBody.call(this).then(function (buffer) {
+789:  * @param   Function  callback  Executed for each item with parameters (value, name, thisArg)
+790:  * @param   Boolean   thisArg   `this` context for callback function
+793:	forEach(callback) {
+803:			callback.call(thisArg, value, name, this);
+1522:			// Before Node.js 14, pipeline() does not fully support async iterators and does not always
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/node-fetch/lib/index.es.js ===
+234:		return consumeBody.call(this).then(function (buf) {
+246:		return consumeBody.call(this).then(function (buf) {
+265:		return consumeBody.call(this).then(function (buffer) {
+280:		return consumeBody.call(this).then(function (buffer) {
+303:		return consumeBody.call(this).then(function (buffer) {
+785:  * @param   Function  callback  Executed for each item with parameters (value, name, thisArg)
+786:  * @param   Boolean   thisArg   `this` context for callback function
+789:	forEach(callback) {
+799:			callback.call(thisArg, value, name, this);
+1518:			// Before Node.js 14, pipeline() does not fully support async iterators and does not always
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/core/network/polling.d.ts ===
+11:    private [Symbol.asyncIterator];
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/telegram.d.ts ===
+271:    answerCbQuery(callbackQueryId: string, text?: string, extra?: tt.ExtraAnswerCbQuery): Promise<true>;
+272:    answerGameQuery(callbackQueryId: string, url: string): Promise<true>;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/button.d.ts ===
+24:export declare function callback(text: string, data: string, hide?: boolean): Hideable<InlineKeyboardButton.CallbackButton>;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/context.d.ts ===
+42:    get callbackQuery(): PropOr<U, "callback_query">;
+52:     * `callback_query.message`
+86:     * @see https://core.telegram.org/bots/api#answercallbackquery
+90:     * @see https://core.telegram.org/bots/api#answercallbackquery
+363:     * as long as the provided callback function is being processed.
+368:     * @param callback - a function to run along with the chat action.
+372:    persistentChatAction(action: Shorthand<'sendChatAction'>[0], callback: () => Promise<void>, { intervalDuration, ...extra }?: tt.ExtraSendChatAction & {
+639:export type GetUpdateContent<U extends tg.Update> = U extends tg.Update.CallbackQueryUpdate ? U['callback_query']['message'] : U[UpdateTypes<U>];
+647:type GetMsg<U extends tg.Update> = U extends tg.Update.MessageUpdate ? U['message'] : U extends tg.Update.ChannelPostUpdate ? U['channel_post'] : U extends tg.Update.EditedChannelPostUpdate ? U['edited_channel_post'] : U extends tg.Update.EditedMessageUpdate ? U['edited_message'] : U extends tg.Update.CallbackQueryUpdate ? U['callback_query']['message'] : undefined;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/filters.d.ts ===
+13:export declare const callbackQuery: <Ks extends DistinctKeys<CallbackQuery>[]>(...keys: Ks) => (update: Update) => update is Update.CallbackQueryUpdate<KeyedDistinct<CallbackQuery, Ks[number]>>;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/composer.d.ts ===
+54:     * Registers middleware for handling matching callback queries.
+56:    action(triggers: Triggers<NarrowedContext<C, tt.MountMap['callback_query']>>, ...fns: MatchedMiddleware<C, 'callback_query'>): this;
+184:     * Generates middleware for handling matching callback queries.
+186:    static action<C extends Context>(triggers: Triggers<NarrowedContext<C, tt.MountMap['callback_query']>>, ...fns: MatchedMiddleware<C, 'callback_query'>): MiddlewareFn<C>;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/typings/telegram-types.d.ts ===
+21:export type ExtraAnswerCbQuery = MakeExtra<'answerCallbackQuery', 'text' | 'callback_query_id'>;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/telegram.js ===
+29:    async getFileLink(fileId) {
+31:            fileId = await this.getFile(fileId);
+34:            fileId = await this.getFile(fileId.file_id);
+557:    answerCbQuery(callbackQueryId, text, extra) {
+560:            callback_query_id: callbackQueryId,
+564:    answerGameQuery(callbackQueryId, url) {
+567:            callback_query_id: callbackQueryId,
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/composer.js ===
+51:     * Registers middleware for handling matching callback queries.
+140:            .catch((err) => errorHandler(err, ctx));
+147:        return async (ctx, next) => {
+148:            await Promise.all([handler(ctx, anoop), next()]);
+153:        return (ctx, next) => Promise.resolve(handler(ctx, anoop)).then(() => next());
+165:        return (ctx, next) => Promise.resolve(factoryFn(ctx)).then((middleware) => Composer.unwrap(middleware)(ctx, next));
+181:        return Composer.lazy((ctx) => Promise.resolve(predicate(ctx)).then((value) => value ? trueMiddleware : falseMiddleware));
+202:        return Composer.lazy((ctx) => Promise.resolve(routeFn(ctx)).then((value) => handlers[value]));
+333:            const text = (_c = (_b = (_a = getText(ctx.message)) !== null && _a !== void 0 ? _a : getText(ctx.channelPost)) !== null && _b !== void 0 ? _b : getText(ctx.callbackQuery)) !== null && _c !== void 0 ? _c : (_d = ctx.inlineQuery) === null || _d === void 0 ? void 0 : _d.query;
+404:     * Generates middleware for handling matching callback queries.
+407:        return Composer.on('callback_query', Composer.match(normaliseTriggers(triggers), ...fns));
+440:        return Composer.optional(async (ctx) => {
+443:            const member = await ctx.getChatMember(ctx.message.from.id);
+485:        return Composer.guard((0, filters_1.callbackQuery)('game_short_name'), ...fns);
+508:            async function execute(i, context) {
+518:                await handler(context, async (ctx = context) => {
+519:                    await execute(i + 1, ctx);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/scenes/context.js ===
+54:    async enter(sceneId, initialState = {}, silent = false) {
+60:            await this.leave();
+76:        return await handler(this.ctx, noop);
+83:    async leave() {
+96:            await handler(this.ctx, noop);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/core/network/client.js ===
+107:async function buildFormDataConfig(payload, agent) {
+115:    await Promise.all(Object.keys(payload).map((key) => 
+128:async function attachFormValue(form, id, value, agent) {
+143:        await attachFormMedia(form, value, attachmentId, agent);
+150:        const items = await Promise.all(value.map(async (item) => {
+153:                return await Promise.resolve(item);
+156:            await attachFormMedia(form, item.media, attachmentId, agent);
+160:                await attachFormMedia(form, thumb, thumbAttachmentId, agent);
+181:        await attachFormMedia(form, value.media, attachmentId, agent);
+190:    return await attachFormMedia(form, value, id, agent);
+192:async function attachFormMedia(form, media, id, agent) {
+197:        const res = await (0, node_fetch_1.default)(media.url, { agent, timeout });
+208:            const source = await (0, promises_1.realpath)(media.source);
+209:            if ((await (0, promises_1.stat)(source)).isFile()) {
+211:                mediaSource = await fs.createReadStream(media.source);
+227:async function answerToWebhook(response, payload, options) {
+235:    const { headers, body } = await buildFormDataConfig(payload, options.attachmentAgent);
+241:    await new Promise((resolve) => {
+279:    async callApi(method, payload, { signal } = {}) {
+287:            return await answerToWebhook(response, { method, ...payload }, options);
+297:            ? await buildFormDataConfig({ method, ...payload }, options.attachmentAgent)
+298:            : await buildJSONConfig(payload);
+304:        const res = await (0, node_fetch_1.default)(apiUrl, config).catch(redactToken);
+312:        const data = await res.json();
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/core/network/webhook.js ===
+9:    return async (req, res, next = () => {
+39:                for await (const chunk of req)
+51:        return await updateHandler(update, res);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/core/network/polling.js ===
+25:    async *[Symbol.asyncIterator]() {
+30:                const updates = await this.telegram.callApi('getUpdates', {
+50:                    await wait(retryAfter * 1000);
+63:    async syncUpdateOffset() {
+67:        await this.telegram.callApi('getUpdates', { offset: this.offset, limit: 1 });
+69:    async loop(handleUpdate) {
+73:            for await (const updates of this)
+74:                await Promise.all(updates.map(handleUpdate));
+80:            await this.syncUpdateOffset().catch(noop);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/session.js ===
+36:    return async (ctx, next) => {
+42:                throw new Error("Session was accessed or assigned to after the middleware chain exhausted. This is a bug in your code. You're probably accessing session asynchronously and missing awaits.");
+44:        // because this is async, requests may still race here, but it will get autocorrected at (1)
+46:        const key = await getSessionKey(ctx);
+50:            return await next();
+69:            const upstream = await promise;
+70:            // all concurrent awaits will have promise in their closure, safe to remove now
+104:            await next();
+118:                    await store.delete(key);
+122:                    await store.set(key, c.ref);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/telegraf.js ===
+140:    async createWebhook(opts) {
+143:        await this.telegram.setWebhook(domainOpts.url, extra);
+151:        return this.polling.loop(async (update) => {
+152:            await this.handleUpdate(update);
+157:        const callback = typeof cb === 'function'
+162:                ? https.createServer(tlsOptions, callback)
+163:                : http.createServer(callback);
+179:    async launch(config = {}, 
+188:        (_a = this.botInfo) !== null && _a !== void 0 ? _a : (this.botInfo = await this.telegram.getMe());
+192:            await this.telegram.deleteWebhook({ drop_pending_updates });
+194:            await this.startPolling(allowed_updates);
+203:        await this.telegram.setWebhook(domainOpts.url, {
+223:    async handleUpdate(update, webhookResponse) {
+226:            await ((_b = this.botInfoCall) !== null && _b !== void 0 ? _b : (this.botInfoCall = this.telegram.getMe()))));
+233:            await (0, p_timeout_1.default)(Promise.resolve(this.middleware()(ctx, anoop)), this.options.handlerTimeout);
+236:            return await this.handleError(err, ctx);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/filters.js ===
+3:exports.allOf = exports.anyOf = exports.callbackQuery = exports.editedChannelPost = exports.channelPost = exports.editedMessage = exports.message = void 0;
+44:const callbackQuery = (...keys) => (update) => {
+45:    if (!('callback_query' in update))
+48:        if (!(key in update.callback_query))
+53:exports.callbackQuery = callbackQuery;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/context.js ===
+65:    get callbackQuery() {
+66:        return this.update.callback_query;
+91:     * `callback_query.message`
+113:        return (_b = ((_a = this.callbackQuery) !== null && _a !== void 0 ? _a : this.chosenInlineResult)) === null || _b === void 0 ? void 0 : _b.inline_message_id;
+194:     * @see https://core.telegram.org/bots/api#answercallbackquery
+197:        this.assert(this.callbackQuery, 'answerCbQuery');
+198:        return this.telegram.answerCbQuery(this.callbackQuery.id, ...args);
+201:     * @see https://core.telegram.org/bots/api#answercallbackquery
+204:        this.assert(this.callbackQuery, 'answerGameQuery');
+205:        return this.telegram.answerGameQuery(this.callbackQuery.id, ...args);
+706:     * as long as the provided callback function is being processed.
+711:     * @param callback - a function to run along with the chat action.
+715:    async persistentChatAction(action, callback, { intervalDuration, ...extra } = {}) {
+716:        await this.sendChatAction(action, { ...extra });
+717:        const timer = setInterval(() => this.sendChatAction(action, { ...extra }).catch((err) => {
+721:            await callback();
+1179:    const msg = (_e = (_d = (_b = (_a = ctx.message) !== null && _a !== void 0 ? _a : ctx.editedMessage) !== null && _b !== void 0 ? _b : (_c = ctx.callbackQuery) === null || _c === void 0 ? void 0 : _c.message) !== null && _d !== void 0 ? _d : ctx.channelPost) !== null && _e !== void 0 ? _e : ctx.editedChannelPost;
+1185:    if (ctx.callbackQuery)
+1186:        return ctx.callbackQuery.from;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/lib/button.js ===
+3:exports.webApp = exports.login = exports.pay = exports.game = exports.switchToCurrentChat = exports.switchToChat = exports.callback = exports.url = exports.channelRequest = exports.groupRequest = exports.botRequest = exports.userRequest = exports.pollRequest = exports.locationRequest = exports.contactRequest = exports.text = void 0;
+64:function callback(text, data, hide = false) {
+65:    return { text, callback_data: data, hide };
+67:exports.callback = callback;
+77:    return { text, callback_game: {}, hide };
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/filters.ts ===
+77:export const callbackQuery =
+84:    if (!('callback_query' in update)) return false
+86:      if (!(key in update.callback_query)) return false
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/scenes/context.ts ===
+85:  async enter(sceneId: string, initialState: object = {}, silent = false) {
+90:      await this.leave()
+107:    return await handler(this.ctx, noop)
+117:  async leave() {
+130:      await handler(this.ctx, noop)
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/core/network/polling.ts ===
+24:  private async *[Symbol.asyncIterator]() {
+28:        const updates = await this.telegram.callApi(
+55:          await wait(retryAfter * 1000)
+71:  private async syncUpdateOffset() {
+74:    await this.telegram.callApi('getUpdates', { offset: this.offset, limit: 1 })
+77:  async loop(handleUpdate: (updates: tg.Update) => Promise<void>) {
+81:      for await (const updates of this)
+82:        await Promise.all(updates.map(handleUpdate))
+87:      await this.syncUpdateOffset().catch(noop)
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/core/network/client.ts ===
+123:async function buildFormDataConfig(
+134:  await Promise.all(
+151:async function attachFormValue(
+173:    await attachFormMedia(form, value as InputFile, attachmentId, agent)
+180:    const items = await Promise.all(
+181:      value.map(async (item) => {
+183:          return await Promise.resolve(item)
+186:        await attachFormMedia(form, item.media, attachmentId, agent)
+190:          await attachFormMedia(form, thumb, thumbAttachmentId, agent)
+214:    await attachFormMedia(form, value.media as InputFile, attachmentId, agent)
+223:  return await attachFormMedia(form, value as InputFile, id, agent)
+226:async function attachFormMedia(
+235:    const res = await fetch(media.url, { agent, timeout })
+246:      const source = await realpath(media.source)
+247:      if ((await stat(source)).isFile()) {
+249:        mediaSource = await fs.createReadStream(media.source)
+265:async function answerToWebhook(
+278:  const { headers, body } = await buildFormDataConfig(
+287:  await new Promise((resolve) => {
+338:  async callApi<M extends keyof Telegram>(
+353:      return await answerToWebhook(response, { method, ...payload }, options)
+366:      ? await buildFormDataConfig(
+370:      : await buildJSONConfig(payload)
+379:    const res = await fetch(apiUrl, config).catch(redactToken)
+387:    const data = await res.json()
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/core/network/webhook.ts ===
+10:  return async (
+45:        for await (const chunk of req) body += String(chunk)
+56:    return await updateHandler(update, res)
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/telegram-types.ts ===
+46:  'text' | 'callback_query_id'
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/context.ts ===
+112:  get callbackQuery() {
+113:    return this.update.callback_query as PropOr<U, 'callback_query'>
+146:   * `callback_query.message`
+182:    return (this.callbackQuery ?? this.chosenInlineResult)?.inline_message_id
+289:   * @see https://core.telegram.org/bots/api#answercallbackquery
+292:    this.assert(this.callbackQuery, 'answerCbQuery')
+293:    return this.telegram.answerCbQuery(this.callbackQuery.id, ...args)
+297:   * @see https://core.telegram.org/bots/api#answercallbackquery
+300:    this.assert(this.callbackQuery, 'answerGameQuery')
+301:    return this.telegram.answerGameQuery(this.callbackQuery.id, ...args)
+918:   * as long as the provided callback function is being processed.
+923:   * @param callback - a function to run along with the chat action.
+927:  async persistentChatAction(
+929:    callback: () => Promise<void>,
+935:    await this.sendChatAction(action, { ...extra })
+939:        this.sendChatAction(action, { ...extra }).catch((err) => {
+946:      await callback()
+1521:    ? U['callback_query']['message']
+1562:          ? U['callback_query']['message']
+1569:    ctx.callbackQuery?.message ??
+1596:  if (ctx.callbackQuery) return ctx.callbackQuery.from
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/button.ts ===
+116:export function callback(
+121:  return { text, callback_data: data, hide }
+144:  return { text, callback_game: {}, hide }
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/session.ts ===
+67:  return async (ctx, next) => {
+75:          "Session was accessed or assigned to after the middleware chain exhausted. This is a bug in your code. You're probably accessing session asynchronously and missing awaits."
+79:    // because this is async, requests may still race here, but it will get autocorrected at (1)
+81:    const key = await getSessionKey(ctx)
+85:      return await next()
+104:      const upstream = await promise
+105:      // all concurrent awaits will have promise in their closure, safe to remove now
+142:      await next()
+156:          await store.delete(key)
+159:          await store.set(key, c.ref)
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/telegram.ts ===
+28:  async getFileLink(fileId: string | tg.File) {
+30:      fileId = await this.getFile(fileId)
+32:      fileId = await this.getFile(fileId.file_id)
+773:    callbackQueryId: string,
+779:      callback_query_id: callbackQueryId,
+784:  answerGameQuery(callbackQueryId: string, url: string) {
+787:      callback_query_id: callbackQueryId,
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/composer.ts ===
+14:import { message, callbackQuery } from './filters'
+149:   * Registers middleware for handling matching callback queries.
+152:    triggers: Triggers<NarrowedContext<C, tt.MountMap['callback_query']>>,
+153:    ...fns: MatchedMiddleware<C, 'callback_query'>
+316:      .catch((err) => errorHandler(err, ctx))
+324:    return async (ctx, next) => {
+325:      await Promise.all([handler(ctx, anoop), next()])
+332:      Promise.resolve(handler(ctx, anoop)).then(() => next())
+349:      Promise.resolve(factoryFn(ctx)).then((middleware) =>
+374:      Promise.resolve(predicate(ctx)).then((value) =>
+416:      Promise.resolve(routeFn(ctx)).then((value) => handlers[value])
+678:        getText(ctx.callbackQuery) ??
+764:   * Generates middleware for handling matching callback queries.
+767:    triggers: Triggers<NarrowedContext<C, tt.MountMap['callback_query']>>,
+768:    ...fns: MatchedMiddleware<C, 'callback_query'>
+771:      'callback_query',
+839:      async (ctx) => {
+841:        const member = await ctx.getChatMember(ctx.message.from.id)
+914:    return Composer.guard(callbackQuery('game_short_name'), ...fns)
+941:      async function execute(i: number, context: C): Promise<void> {
+950:        await handler(context, async (ctx = context) => {
+951:          await execute(i + 1, ctx)
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/telegraf/src/telegraf.ts ===
+212:  async createWebhook(
+219:    await this.telegram.setWebhook(domainOpts.url, extra)
+229:    return this.polling.loop(async (update) => {
+230:      await this.handleUpdate(update)
+243:    const callback: http.RequestListener =
+249:        ? https.createServer(tlsOptions, callback)
+250:        : http.createServer(callback)
+265:  async launch(onLaunch?: () => void): Promise<void>
+266:  async launch(
+273:  async launch(
+285:    this.botInfo ??= await this.telegram.getMe()
+290:      await this.telegram.deleteWebhook({ drop_pending_updates })
+292:      await this.startPolling(allowed_updates)
+305:    await this.telegram.setWebhook(domainOpts.url, {
+328:  async handleUpdate(update: tg.Update, webhookResponse?: http.ServerResponse) {
+334:      await (this.botInfoCall ??= this.telegram.getMe()))
+341:      await pTimeout(
+346:      return await this.handleError(err, ctx)
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/touch/bin/nodetouch.js ===
+112:  .catch(er => process.exitCode = 1)
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/touch/index.js ===
+16:  return cb ? p.then(res => cb(null, res), cb) : p
+31:  return cb ? p.then(res => cb(null, res), cb) : p
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/chokidar/types/index.d.ts ===
+171:  awaitWriteFinish?: AwaitWriteFinishOptions | boolean;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/chokidar/index.js ===
+162:  async remove(item) {
+170:      await readdir(dir);
+364:  if (undef(opts, 'awaitWriteFinish')) opts.awaitWriteFinish = false;
+365:  if (opts.awaitWriteFinish === true) opts.awaitWriteFinish = {};
+366:  const awf = opts.awaitWriteFinish;
+450:      paths.map(async path => {
+451:        const res = await this._nodeFsHandler._addToNodeFs(path, !_internal, 0, 0, _origAdd);
+455:    ).then(results => {
+522:  this._closePromise = closers.length ? Promise.all(closers).then(() => undefined) : Promise.resolve();
+557:async _emit(event, path, val1, val2, val3) {
+569:  const awf = opts.awaitWriteFinish;
+611:    this._awaitWriteFinish(path, awf.stabilityThreshold, event, awfEmit);
+626:      stats = await stat(fullPath);
+695: * Polls a newly created file for size variations. When files size does not change for 'threshold' milliseconds calls callback.
+701:_awaitWriteFinish(path, threshold, event, awfEmit) {
+711:  const awaitWriteFinish = (prevStat) => {
+731:          awaitWriteFinish,
+732:          this.options.awaitWriteFinish.pollInterval,
+749:      awaitWriteFinish,
+750:      this.options.awaitWriteFinish.pollInterval
+885:  if (this.options.awaitWriteFinish && this._pendingWrites.has(relPath)) {
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/chokidar/lib/fsevents-handler.js ===
+90: * @param {Function} callback called when fsevents is bound and ready
+93:const createFSEventsInstance = (path, callback) => {
+94:  const stop = fsevents.watch(path, callback);
+172:      if (cont.watcher) return cont.watcher.stop().then(() => {
+244:async checkExists(path, fullPath, realPath, parent, watchedDir, item, info, opts) {
+246:    const stats = await stat(path)
+307:  const watchCallback = async (fullPath, flags, info) => {
+329:          stats = await stat(path);
+372:async _handleFsEventsSymlink(linkPath, fullPath, transform, curDepth) {
+380:    const linkTarget = await realpath(linkPath);
+446:async _addToFsEvents(path, transform, forceAdd, priorDepth) {
+457:    const stats = await statMethods[wh.statMethod](wh.watchPath);
+516:        realPath = await realpath(wh.watchPath);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/chokidar/lib/nodefs-handler.js ===
+174:    watcher.on(EV_ERROR, async (error) => {
+180:          const fd = await open(path, 'r');
+181:          await close(fd);
+360:  const listener = async (path, newStats) => {
+364:        const newStats = await stat(file);
+414:async _handleSymlink(entry, directory, path, item) {
+427:      linkPath = await fsrealpath(path);
+472:  }).on(STR_DATA, async (entry) => {
+481:    if (entry.stats.isSymbolicLink() && await this._handleSymlink(entry, directory, path, item)) {
+547:async _handleDir(dir, stats, initialAdd, depth, target, wh, realpath) {
+563:      await this._handleRead(dir, initialAdd, wh, target, dir, depth, throttler);
+587:async _addToNodeFs(path, initialAdd, priorWh, depth, target) {
+604:    const stats = await statMethods[wh.statMethod](wh.watchPath);
+615:      const targetPath = follow ? await fsrealpath(path) : path;
+617:      closer = await this._handleDir(wh.watchPath, stats, initialAdd, depth, target, wh, targetPath);
+624:      const targetPath = follow ? await fsrealpath(path) : path;
+629:      closer = await this._handleDir(parent, stats, initialAdd, depth, path, wh, targetPath);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/readdirp/index.js ===
+118:  async _read(batch) {
+128:          for (const entry of await Promise.all(slice)) {
+131:            const entryType = await this._getEntryType(entry);
+154:          this.parent = await parent;
+165:  async _exploreDir(path, depth) {
+168:      files = await readdir(path, this._rdOptions);
+175:  async _formatEntry(dirent, path) {
+181:      entry[this._statsProp] = this._isDirent ? dirent : await this._stat(fullPath);
+196:  async _getEntryType(entry) {
+212:        const entryRealPath = await realpath(full);
+213:        const entryRealPathStats = await lstat(entryRealPath);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/readdirp/index.d.ts ===
+29:    [Symbol.asyncIterator](): AsyncIterableIterator<EntryInfo>;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/simple-update-notifier/build/index.js ===
+27:function __awaiter(thisArg, _arguments, P, generator) {
+32:        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+102:var getDistVersion = function (packageName, distTag) { return __awaiter(void 0, void 0, void 0, function () {
+132:    return __awaiter(void 0, void 0, void 0, function () {
+176:var simpleUpdateNotifier = function (args) { return __awaiter(void 0, void 0, void 0, function () {
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/simple-update-notifier/src/getDistVersion.ts ===
+3:const getDistVersion = async (packageName: string, distTag: string) => {
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/simple-update-notifier/src/getDistVersion.spec.ts ===
+9:test('Valid response returns version', async () => {
+18:  const version = await getDistVersion('test', 'latest');
+23:test('Invalid response throws error', async () => {
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/simple-update-notifier/src/index.spec.ts ===
+10:test('it logs message if update is available', async () => {
+11:  await simpleUpdateNotifier({
+19:test('it does not log message if update is not available', async () => {
+21:  await simpleUpdateNotifier({
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/simple-update-notifier/src/hasNewVersion.ts ===
+6:const hasNewVersion = async ({
+20:    const latestVersion = await getDistVersion(pkg.name, distTag);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/simple-update-notifier/src/hasNewVersion.spec.ts ===
+22:test('it should not trigger update for same version', async () => {
+23:  const newVersion = await hasNewVersion(defaultArgs);
+28:test('it should trigger update for patch version bump', async () => {
+31:  const newVersion = await hasNewVersion(defaultArgs);
+36:test('it should trigger update for minor version bump', async () => {
+39:  const newVersion = await hasNewVersion(defaultArgs);
+44:test('it should trigger update for major version bump', async () => {
+47:  const newVersion = await hasNewVersion(defaultArgs);
+52:test('it should not trigger update if version is lower', async () => {
+55:  const newVersion = await hasNewVersion(defaultArgs);
+60:it('should trigger update check if last update older than config', async () => {
+63:  const newVersion = await hasNewVersion({
+72:it('should not trigger update check if last update is too recent', async () => {
+75:  const newVersion = await hasNewVersion({
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/simple-update-notifier/src/index.ts ===
+6:const simpleUpdateNotifier = async (args: IUpdate) => {
+18:    const latestVersion = await hasNewVersion(args);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/lib/monitor/run.js ===
+322:function waitForSubProcesses(pid, callback) {
+326:      return callback();
+334:    setTimeout(() => waitForSubProcesses(pid, callback), 1000);
+338:function kill(child, signal, callback) {
+339:  if (!callback) {
+340:    callback = noop;
+368:      callback();
+408:    callback();
+434:        exec(`kill -${sig} ${child.pid}`, callback);
+440:run.kill = function (noRestart, callback) {
+443:    callback = noRestart;
+447:  if (!callback) {
+448:    callback = noop;
+474:        callback();
+481:    bus.once('start', callback);
+484:    callback();
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/lib/monitor/watch.js ===
+124:  return promise.catch(e => {
+130:  }).then(function () {
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/lib/config/exec.js ===
+16:  // doing a try/catch because we can't use the path.exist callback pattern
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/lib/config/index.js ===
+43: * @param  {Function} ready callback fired once the config is loaded
+81:    pinVersion().then(function () {
+83:    }).catch(e => {
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/lib/config/load.js ===
+36: * @param {Function} callback that receives complete config
+38:function load(settings, options, config, callback) {
+106:      // simplify the ready callback to be called after the rules are normalised
+110:        normaliseRules(options, callback);
+135: * @param  {Function} ready callback to pass loaded settings to
+142:  var callback = function (settings) {
+149:    return callback({});
+156:    return callback({});
+165:          return loadPackageJSON(config, callback);
+168:      return callback({});
+185:    callback(settings);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/lib/nodemon.js ===
+60:    version().then(function (v) {
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/lib/version.js ===
+10:  return version().then(function (v) {
+15:function version(callback) {
+18:    .then(function (dir) {
+31:        branch().catch(function () { return 'master'; }),
+32:        commit().catch(function () { return '<none>'; }),
+33:        dirty().catch(function () { return 0; }),
+37:      return Promise.all(promises).then(function (res) {
+48:    }).catch(function (error) {
+53:  if (callback) {
+54:    promise.then(function (res) {
+55:      callback(null, res);
+56:    }, callback);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/lib/cli/parse.js ===
+102: * @param {Function} eatNext the callback to eat up the next argument in argv
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/lib/rules/index.js ===
+11: * and watch rules with it's contents, and calls callback
+15: * @param  {Function} callback
+17:function load(filename, callback) {
+22:      callback(err);
+32:    callback(null, rules);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/lib/rules/parse.js ===
+9: * @param  {Function} callback
+11:function parse(filename, callback) {
+20:      return callback(err);
+34:      return callback(null, rules);
+38:    return callback(null, { raw: content.split(/\n/) });
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/nodemon/index.d.ts ===
+114:  reset(callback: Function): Nodemon;
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/fsevents/fsevents.js ===
+34:    const result = instance ? Promise.resolve(instance).then(Native.stop) : Promise.resolve(undefined);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/p-timeout/index.js ===
+48:		(async () => {
+50:				resolve(await promise);
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/node_modules/p-timeout/index.d.ts ===
+20:		(async () => {
+27:			await pTimeout(doSomething(), 2000, undefined, {
+72:	pTimeout(delayedPromise, 50).then(() => 'foo');
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/index.js ===
+35:  bot.start(async (ctx) => {
+36:    await ctx.replyWithChatAction('typing');
+37:    await delay(300 + Math.random() * 400);
+40:  bot.command('test', async (ctx) => {
+41:    await ctx.replyWithChatAction('typing');
+42:    await delay(250 + Math.random() * 300);
+46:  bot.command('precios', async (ctx) => {
+47:    await ctx.replyWithChatAction('typing');
+48:    await delay(300 + Math.random() * 400);
+78:            { text: "🤖 Consulta IA", callback_data: "precio_consulta_ia" },
+79:            { text: "💬 Consulta GPT", callback_data: "precio_consulta_gpt" }
+82:            { text: "🎨 Consulta NFT", callback_data: "precio_consulta_nft" },
+83:            { text: "🏥 Cirugía", callback_data: "precio_cirugia" }
+86:            { text: "🇧🇴 Sorteo Mundial", callback_data: "sorteo_mundial" },
+87:            { text: "💎 Ser Holder", callback_data: "ser_holder" }
+95:  bot.command('sorteo', async (ctx) => {
+96:    await ctx.replyWithChatAction('typing');
+97:    await delay(300 + Math.random() * 400);
+101:  bot.command('ai', async (ctx) => {
+105:      await ctx.replyWithChatAction('typing');
+106:      await delay(350 + Math.random() * 400);
+107:      const reply = await getAIResponse({ prompt: text });
+114:  bot.on('text', async (ctx) => {
+119:    await ctx.replyWithChatAction('typing');
+120:    await delay(300 + Math.random() * 400);
+126:            { text: 'Resumen', callback_data: 'resumen' },
+127:            { text: 'Paso a paso', callback_data: 'pasos' }
+136:          { text: 'Resumen', callback_data: 'resumen' },
+137:          { text: 'Paso a paso', callback_data: 'pasos' }
+143:  bot.on('callback_query', async (ctx) => {
+144:    try { await ctx.answerCbQuery(); } catch {}
+145:    const choice = ctx.callbackQuery?.data;
+146:    await ctx.replyWithChatAction('typing');
+147:    await delay(250 + Math.random() * 300);
+149:    // Manejo de callbacks existentes
+157:    // Manejo de callbacks de precios
+171:    // Manejo de callbacks de sorteo
+208:              { text: "🎫 Ver Precios", callback_data: "precios" },
+209:              { text: "🇧🇴 Sorteo Mundial", callback_data: "sorteo_mundial" }
+225:(async () => {
+230:      await bot.launch();
+233:      try { const me = await bot.telegram.getMe(); tag = tag || me.username || me.first_name || ''; } catch {}
+
+=== repos/kuchiuyas_nft/workspace/services/telegram-bot/ticketing_system.js ===
+284:    async verificarHolder(userId) {
+293:    async procesarComandoPrecios(ctx, servicio) {
+294:        const esHolder = await this.verificarHolder(ctx.from.id);
+297:        await ctx.reply(texto, {
+302:                        { text: "📞 Reservar Cita", callback_data: "reservar_cita" },
+303:                        { text: "💎 Ser Holder", callback_data: "ser_holder" }
+306:                        { text: "🎫 Ver Boletos", callback_data: "ver_boletos" },
+307:                        { text: "🇧🇴 Sorteo Mundial", callback_data: "sorteo_mundial" }
+317:    async procesarComandoSorteo(ctx) {
+320:        await ctx.reply(texto, {
+325:                        { text: "🎫 Comprar Boletos", callback_data: "comprar_boletos" },
+326:                        { text: "💎 Ser Holder", callback_data: "ser_holder" }
+329:                        { text: "📅 Ver Cronograma", callback_data: "ver_cronograma" },
+330:                        { text: "🏆 Ver Premios", callback_data: "ver_premios" }
+
+=== repos/kuchiuyas_nft/workspace/services/messenger-bot/index.js ===
+28:app.post('/webhook', async (req, res) => {
+36:      await sendTyping(sender, true);
+37:      await delay(400 + Math.random() * 400);
+38:      await sendTyping(sender, false);
+41:        await sendText(sender, `${pick(greetings)} ¿En qué te ayudo?`);
+42:        await sendQuickReplies(sender, 'Elige una opción', [
+47:        await sendText(sender, 'Entendido. ¿Prefieres un resumen o paso a paso?');
+48:        await sendQuickReplies(sender, 'Opciones', [
+53:        await sendText(sender, 'Ok. Puedo darte un resumen breve o un paso a paso.');
+54:        await sendQuickReplies(sender, '¿Cómo seguimos?', [
+66:async function callSendAPI(body) {
+68:  await fetch(url, {
+75:async function sendText(psid, text) {
+79:async function sendQuickReplies(psid, text, replies) {
+88:async function sendTyping(psid, on) {
+
+=== repos/kuchiuyas_nft/workspace/services/whatsapp-bot/index.js ===
+29:app.post('/webhook', async (req, res) => {
+44:      await delay(400 + Math.random() * 400);
+47:        await sendText(from, `${pick(greetings)} ¿En qué te ayudo?`);
+48:        await sendButtons(from, 'Elige una opción', [
+53:        await sendText(from, 'Entiendo. ¿Prefieres un resumen o paso a paso?');
+54:        await sendButtons(from, 'Opciones', [
+59:        await sendText(from, 'Ok. Puedo darte un resumen breve o un paso a paso.');
+60:        await sendButtons(from, '¿Cómo seguimos?', [
+72:async function sendText(to, text) {
+80:  await fetch(url, {
+90:async function sendButtons(to, bodyText, buttons) {
+107:  await fetch(url, {
+
+=== repos/kuchiuyas_nft/workspace/gateway/index.js ===
+11:app.post('/interactions', async (req, res) => {
+13:    const response = await fetch('http://localhost:3001/interactions', {
+18:    const data = await response.text();
+27:app.post('/whatsapp/webhook', async (req, res) => {
+29:    const response = await fetch('http://localhost:3002/webhook', {
+34:    const data = await response.text();
+43:app.post('/messenger/webhook', async (req, res) => {
+45:    const response = await fetch('http://localhost:3003/webhook', {
+50:    const data = await response.text();
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/pstree.remy/tests/index.test.js ===
+9:  test('reads from /proc', async (t) => {
+10:    const ps = await getStat();
+15:test('tree for live env', async (t) => {
+18:  const ps = await tree(fixture);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/pstree.remy/lib/tree.js ===
+3:module.exports = function (rootPid, callback) {
+32:      callback(null, res);
+34:      callback(e, null);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/pstree.remy/lib/index.js ===
+11:module.exports = function main(pid, callback) {
+17:    return tree(pid, callback);
+22:    .then(utils.tree)
+23:    .then((tree) => utils.pidsForTree(tree, pid))
+24:    .then((res) =>
+25:      callback(
+30:    .catch((error) => callback(error));
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/touch/bin/nodetouch.js ===
+112:  .catch(er => process.exitCode = 1)
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/touch/index.js ===
+16:  return cb ? p.then(res => cb(null, res), cb) : p
+31:  return cb ? p.then(res => cb(null, res), cb) : p
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/express/lib/response.js ===
+282: * Send JSON response with JSONP callback support.
+315:  var callback = this.req.query[app.get('jsonp callback name')];
+323:  // fixup callback
+324:  if (Array.isArray(callback)) {
+325:    callback = callback[0];
+329:  if (typeof callback === 'string' && callback.length !== 0) {
+333:    // restrict callback charset
+334:    callback = callback.replace(/[^\[\]\w$.]/g, '');
+348:    body = '/**/ typeof ' + callback + ' === \'function\' && ' + callback + '(' + body + ');';
+382: * The callback `callback(err)` is invoked when the transfer is complete
+419:res.sendFile = function sendFile(path, options, callback) {
+420:  var done = callback;
+464: * The callback `callback(err)` is invoked when the transfer is complete
+501:res.sendfile = function (path, options, callback) {
+502:  var done = callback;
+536: * and optional callback `callback(err)`. The callback is invoked
+550:res.download = function download (path, filename, options, callback) {
+551:  var done = callback;
+629: * of mime-type callbacks.
+633: * When "Accept" is not present the _first_ callback
+639: * you may alter this within the callback using `res.type()`
+676: * a `.default` callback it will be invoked
+1014: * Render `view` with the given `options` and optional callback `fn`.
+1015: * When a callback function is given a response will _not_ be made
+1026:res.render = function render(view, options, callback) {
+1028:  var done = callback;
+1033:  // support callback function as second arg
+1042:  // default callback to respond
+1053:function sendfile(res, file, options, callback) {
+1064:    callback(err);
+1074:    callback(err);
+1081:    callback(err);
+1088:    callback();
+1110:      callback();
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/express/lib/view.js ===
+129: * @param {function} callback
+133:View.prototype.render = function render(options, callback) {
+135:  this.engine(this.path, options, callback);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/express/lib/application.js ===
+123:  this.set('jsonp callback name', 'callback');
+159: * If no callback is provided, then default error handlers will respond
+165:app.handle = function handle(req, res, callback) {
+169:  var done = callback || finalhandler(req, res, {
+267: * Register the given template engine callback `fn`
+284: * the same signature that Express expects: `(path, options, callback)`,
+302:    throw new Error('callback function required');
+506: * middleware, and callback to _every_ HTTP method.
+533: * and a callback accepting an error and the
+544: * @param {Function} callback
+548:app.render = function render(name, options, callback) {
+550:  var done = callback;
+556:  // support callback function as second arg
+617: * callback. If you wish to create both an HTTP
+655:function tryRender(view, options, callback) {
+657:    view.render(options, callback);
+659:    callback(err);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/express/lib/router/route.js ===
+192:      var msg = 'Route.all() requires a callback function but got a ' + type
+215:        var msg = 'Route.' + method + '() requires a callback function but got a ' + type
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/express/lib/router/index.js ===
+64: * Map the given param placeholder `name`(s) to the given callback.
+71: * The callback uses the same signature as middleware, the only difference
+358:  // param callbacks can be async
+398:  // single param callbacks
+459:  var callbacks = flatten(slice.call(arguments, offset));
+461:  if (callbacks.length === 0) {
+465:  for (var i = 0; i < callbacks.length; i++) {
+466:    var fn = callbacks[i];
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/ee-first/index.js ===
+40:      var fn = listener(event, callback)
+53:  function callback() {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/chokidar/types/index.d.ts ===
+171:  awaitWriteFinish?: AwaitWriteFinishOptions | boolean;
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/chokidar/index.js ===
+162:  async remove(item) {
+170:      await readdir(dir);
+364:  if (undef(opts, 'awaitWriteFinish')) opts.awaitWriteFinish = false;
+365:  if (opts.awaitWriteFinish === true) opts.awaitWriteFinish = {};
+366:  const awf = opts.awaitWriteFinish;
+450:      paths.map(async path => {
+451:        const res = await this._nodeFsHandler._addToNodeFs(path, !_internal, 0, 0, _origAdd);
+455:    ).then(results => {
+522:  this._closePromise = closers.length ? Promise.all(closers).then(() => undefined) : Promise.resolve();
+557:async _emit(event, path, val1, val2, val3) {
+569:  const awf = opts.awaitWriteFinish;
+611:    this._awaitWriteFinish(path, awf.stabilityThreshold, event, awfEmit);
+626:      stats = await stat(fullPath);
+695: * Polls a newly created file for size variations. When files size does not change for 'threshold' milliseconds calls callback.
+701:_awaitWriteFinish(path, threshold, event, awfEmit) {
+711:  const awaitWriteFinish = (prevStat) => {
+731:          awaitWriteFinish,
+732:          this.options.awaitWriteFinish.pollInterval,
+749:      awaitWriteFinish,
+750:      this.options.awaitWriteFinish.pollInterval
+885:  if (this.options.awaitWriteFinish && this._pendingWrites.has(relPath)) {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/chokidar/lib/fsevents-handler.js ===
+90: * @param {Function} callback called when fsevents is bound and ready
+93:const createFSEventsInstance = (path, callback) => {
+94:  const stop = fsevents.watch(path, callback);
+172:      if (cont.watcher) return cont.watcher.stop().then(() => {
+244:async checkExists(path, fullPath, realPath, parent, watchedDir, item, info, opts) {
+246:    const stats = await stat(path)
+307:  const watchCallback = async (fullPath, flags, info) => {
+329:          stats = await stat(path);
+372:async _handleFsEventsSymlink(linkPath, fullPath, transform, curDepth) {
+380:    const linkTarget = await realpath(linkPath);
+446:async _addToFsEvents(path, transform, forceAdd, priorDepth) {
+457:    const stats = await statMethods[wh.statMethod](wh.watchPath);
+516:        realPath = await realpath(wh.watchPath);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/chokidar/lib/nodefs-handler.js ===
+174:    watcher.on(EV_ERROR, async (error) => {
+180:          const fd = await open(path, 'r');
+181:          await close(fd);
+360:  const listener = async (path, newStats) => {
+364:        const newStats = await stat(file);
+414:async _handleSymlink(entry, directory, path, item) {
+427:      linkPath = await fsrealpath(path);
+472:  }).on(STR_DATA, async (entry) => {
+481:    if (entry.stats.isSymbolicLink() && await this._handleSymlink(entry, directory, path, item)) {
+547:async _handleDir(dir, stats, initialAdd, depth, target, wh, realpath) {
+563:      await this._handleRead(dir, initialAdd, wh, target, dir, depth, throttler);
+587:async _addToNodeFs(path, initialAdd, priorWh, depth, target) {
+604:    const stats = await statMethods[wh.statMethod](wh.watchPath);
+615:      const targetPath = follow ? await fsrealpath(path) : path;
+617:      closer = await this._handleDir(wh.watchPath, stats, initialAdd, depth, target, wh, targetPath);
+624:      const targetPath = follow ? await fsrealpath(path) : path;
+629:      closer = await this._handleDir(parent, stats, initialAdd, depth, path, wh, targetPath);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/get-intrinsic/test/GetIntrinsic.js ===
+9:var asyncFns = require('make-async-function').list();
+10:var asyncGenFns = require('make-async-generator-function')();
+215:test('async functions', { skip: !asyncFns.length }, function (t) {
+219:	forEach(asyncFns, function (asyncFn) {
+220:		var fnName = asyncFn.name;
+221:		fnName = fnName ? "'" + fnName + "'" : 'asyncFn';
+223:		t.ok(asyncFn instanceof $AsyncFunction, fnName + ' instanceof %AsyncFunction%');
+224:		t.ok($isProto($AsyncFunctionPrototype, asyncFn), '%AsyncFunctionPrototype% is prototype of ' + fnName);
+230:test('async generator functions', { skip: asyncGenFns.length === 0 }, function (t) {
+235:	forEach(asyncGenFns, function (asyncGenFn) {
+236:		var fnName = asyncGenFn.name;
+237:		fnName = fnName ? "'" + fnName + "'" : 'asyncGenFn';
+239:		t.ok(asyncGenFn instanceof $AsyncGeneratorFunction, fnName + ' instanceof %AsyncGeneratorFunction%');
+240:		t.ok($isProto($AsyncGeneratorFunctionPrototype, asyncGenFn), '%AsyncGenerator% is prototype of ' + fnName);
+241:		t.ok($isProto($AsyncGeneratorPrototype, asyncGenFn.prototype), '%AsyncGeneratorPrototype% is prototype of ' + fnName + '.prototype');
+260:test('allowMissing', { skip: asyncGenFns.length > 0 }, function (t) {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/get-intrinsic/index.js ===
+166:		value = getEvalledConstructor('async function () {}');
+170:		value = getEvalledConstructor('async function* () {}');
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/qs/dist/qs.js ===
+25:"use strict";var undefined,$Error=require(12),$EvalError=require(11),$RangeError=require(13),$ReferenceError=require(14),$SyntaxError=require(15),$TypeError=require(16),$URIError=require(17),$Function=Function,getEvalledConstructor=function(r){try{return $Function('"use strict"; return ('+r+").constructor;")()}catch(r){}},$gOPD=Object.getOwnPropertyDescriptor;if($gOPD)try{$gOPD({},"")}catch(r){$gOPD=null}var throwTypeError=function(){throw new $TypeError},ThrowTypeError=$gOPD?function(){try{return throwTypeError}catch(r){try{return $gOPD(arguments,"callee").get}catch(r){return throwTypeError}}}():throwTypeError,hasSymbols=require(24)(),hasProto=require(23)(),getProto=Object.getPrototypeOf||(hasProto?function(r){return r.__proto__}:null),needsEval={},TypedArray="undefined"!=typeof Uint8Array&&getProto?getProto(Uint8Array):undefined,INTRINSICS={__proto__:null,"%AggregateError%":"undefined"==typeof AggregateError?undefined:AggregateError,"%Array%":Array,"%ArrayBuffer%":"undefined"==typeof ArrayBuffer?undefined:ArrayBuffer,"%ArrayIteratorPrototype%":hasSymbols&&getProto?getProto([][Symbol.iterator]()):undefined,"%AsyncFromSyncIteratorPrototype%":undefined,"%AsyncFunction%":needsEval,"%AsyncGenerator%":needsEval,"%AsyncGeneratorFunction%":needsEval,"%AsyncIteratorPrototype%":needsEval,"%Atomics%":"undefined"==typeof Atomics?undefined:Atomics,"%BigInt%":"undefined"==typeof BigInt?undefined:BigInt,"%BigInt64Array%":"undefined"==typeof BigInt64Array?undefined:BigInt64Array,"%BigUint64Array%":"undefined"==typeof BigUint64Array?undefined:BigUint64Array,"%Boolean%":Boolean,"%DataView%":"undefined"==typeof DataView?undefined:DataView,"%Date%":Date,"%decodeURI%":decodeURI,"%decodeURIComponent%":decodeURIComponent,"%encodeURI%":encodeURI,"%encodeURIComponent%":encodeURIComponent,"%Error%":$Error,"%eval%":eval,"%EvalError%":$EvalError,"%Float32Array%":"undefined"==typeof Float32Array?undefined:Float32Array,"%Float64Array%":"undefined"==typeof Float64Array?undefined:Float64Array,"%FinalizationRegistry%":"undefined"==typeof FinalizationRegistry?undefined:FinalizationRegistry,"%Function%":$Function,"%GeneratorFunction%":needsEval,"%Int8Array%":"undefined"==typeof Int8Array?undefined:Int8Array,"%Int16Array%":"undefined"==typeof Int16Array?undefined:Int16Array,"%Int32Array%":"undefined"==typeof Int32Array?undefined:Int32Array,"%isFinite%":isFinite,"%isNaN%":isNaN,"%IteratorPrototype%":hasSymbols&&getProto?getProto(getProto([][Symbol.iterator]())):undefined,"%JSON%":"object"==typeof JSON?JSON:undefined,"%Map%":"undefined"==typeof Map?undefined:Map,"%MapIteratorPrototype%":"undefined"!=typeof Map&&hasSymbols&&getProto?getProto((new Map)[Symbol.iterator]()):undefined,"%Math%":Math,"%Number%":Number,"%Object%":Object,"%parseFloat%":parseFloat,"%parseInt%":parseInt,"%Promise%":"undefined"==typeof Promise?undefined:Promise,"%Proxy%":"undefined"==typeof Proxy?undefined:Proxy,"%RangeError%":$RangeError,"%ReferenceError%":$ReferenceError,"%Reflect%":"undefined"==typeof Reflect?undefined:Reflect,"%RegExp%":RegExp,"%Set%":"undefined"==typeof Set?undefined:Set,"%SetIteratorPrototype%":"undefined"!=typeof Set&&hasSymbols&&getProto?getProto((new Set)[Symbol.iterator]()):undefined,"%SharedArrayBuffer%":"undefined"==typeof SharedArrayBuffer?undefined:SharedArrayBuffer,"%String%":String,"%StringIteratorPrototype%":hasSymbols&&getProto?getProto(""[Symbol.iterator]()):undefined,"%Symbol%":hasSymbols?Symbol:undefined,"%SyntaxError%":$SyntaxError,"%ThrowTypeError%":ThrowTypeError,"%TypedArray%":TypedArray,"%TypeError%":$TypeError,"%Uint8Array%":"undefined"==typeof Uint8Array?undefined:Uint8Array,"%Uint8ClampedArray%":"undefined"==typeof Uint8ClampedArray?undefined:Uint8ClampedArray,"%Uint16Array%":"undefined"==typeof Uint16Array?undefined:Uint16Array,"%Uint32Array%":"undefined"==typeof Uint32Array?undefined:Uint32Array,"%URIError%":$URIError,"%WeakMap%":"undefined"==typeof WeakMap?undefined:WeakMap,"%WeakRef%":"undefined"==typeof WeakRef?undefined:WeakRef,"%WeakSet%":"undefined"==typeof WeakSet?undefined:WeakSet};if(getProto)try{null.error}catch(r){var errorProto=getProto(getProto(r));INTRINSICS["%Error.prototype%"]=errorProto}var doEval=function doEval(r){var e;if("%AsyncFunction%"===r)e=getEvalledConstructor("async function () {}");else if("%GeneratorFunction%"===r)e=getEvalledConstructor("function* () {}");else if("%AsyncGeneratorFunction%"===r)e=getEvalledConstructor("async function* () {}");else if("%AsyncGenerator%"===r){var t=doEval("%AsyncGeneratorFunction%");t&&(e=t.prototype)}else if("%AsyncIteratorPrototype%"===r){var o=doEval("%AsyncGenerator%");o&&getProto&&(e=getProto(o.prototype))}return INTRINSICS[r]=e,e},LEGACY_ALIASES={__proto__:null,"%ArrayBufferPrototype%":["ArrayBuffer","prototype"],"%ArrayPrototype%":["Array","prototype"],"%ArrayProto_entries%":["Array","prototype","entries"],"%ArrayProto_forEach%":["Array","prototype","forEach"],"%ArrayProto_keys%":["Array","prototype","keys"],"%ArrayProto_values%":["Array","prototype","values"],"%AsyncFunctionPrototype%":["AsyncFunction","prototype"],"%AsyncGenerator%":["AsyncGeneratorFunction","prototype"],"%AsyncGeneratorPrototype%":["AsyncGeneratorFunction","prototype","prototype"],"%BooleanPrototype%":["Boolean","prototype"],"%DataViewPrototype%":["DataView","prototype"],"%DatePrototype%":["Date","prototype"],"%ErrorPrototype%":["Error","prototype"],"%EvalErrorPrototype%":["EvalError","prototype"],"%Float32ArrayPrototype%":["Float32Array","prototype"],"%Float64ArrayPrototype%":["Float64Array","prototype"],"%FunctionPrototype%":["Function","prototype"],"%Generator%":["GeneratorFunction","prototype"],"%GeneratorPrototype%":["GeneratorFunction","prototype","prototype"],"%Int8ArrayPrototype%":["Int8Array","prototype"],"%Int16ArrayPrototype%":["Int16Array","prototype"],"%Int32ArrayPrototype%":["Int32Array","prototype"],"%JSONParse%":["JSON","parse"],"%JSONStringify%":["JSON","stringify"],"%MapPrototype%":["Map","prototype"],"%NumberPrototype%":["Number","prototype"],"%ObjectPrototype%":["Object","prototype"],"%ObjProto_toString%":["Object","prototype","toString"],"%ObjProto_valueOf%":["Object","prototype","valueOf"],"%PromisePrototype%":["Promise","prototype"],"%PromiseProto_then%":["Promise","prototype","then"],"%Promise_all%":["Promise","all"],"%Promise_reject%":["Promise","reject"],"%Promise_resolve%":["Promise","resolve"],"%RangeErrorPrototype%":["RangeError","prototype"],"%ReferenceErrorPrototype%":["ReferenceError","prototype"],"%RegExpPrototype%":["RegExp","prototype"],"%SetPrototype%":["Set","prototype"],"%SharedArrayBufferPrototype%":["SharedArrayBuffer","prototype"],"%StringPrototype%":["String","prototype"],"%SymbolPrototype%":["Symbol","prototype"],"%SyntaxErrorPrototype%":["SyntaxError","prototype"],"%TypedArrayPrototype%":["TypedArray","prototype"],"%TypeErrorPrototype%":["TypeError","prototype"],"%Uint8ArrayPrototype%":["Uint8Array","prototype"],"%Uint8ClampedArrayPrototype%":["Uint8ClampedArray","prototype"],"%Uint16ArrayPrototype%":["Uint16Array","prototype"],"%Uint32ArrayPrototype%":["Uint32Array","prototype"],"%URIErrorPrototype%":["URIError","prototype"],"%WeakMapPrototype%":["WeakMap","prototype"],"%WeakSetPrototype%":["WeakSet","prototype"]},bind=require(19),hasOwn=require(26),$concat=bind.call(Function.call,Array.prototype.concat),$spliceApply=bind.call(Function.apply,Array.prototype.splice),$replace=bind.call(Function.call,String.prototype.replace),$strSlice=bind.call(Function.call,String.prototype.slice),$exec=bind.call(Function.call,RegExp.prototype.exec),rePropName=/[^%.[\]]+|\[(?:(-?\d+(?:\.\d+)?)|(["'])((?:(?!\2)[^\\]|\\.)*?)\2)\]|(?=(?:\.|\[\])(?:\.|\[\]|%$))/g,reEscapeChar=/\\(\\)?/g,stringToPath=function stringToPath(r){var e=$strSlice(r,0,1),t=$strSlice(r,-1);if("%"===e&&"%"!==t)throw new $SyntaxError("invalid intrinsic syntax, expected closing `%`");if("%"===t&&"%"!==e)throw new $SyntaxError("invalid intrinsic syntax, expected opening `%`");var o=[];return $replace(r,rePropName,(function(r,e,t,n){o[o.length]=t?$replace(n,reEscapeChar,"$1"):e||r})),o},getBaseIntrinsic=function getBaseIntrinsic(r,e){var t,o=r;if(hasOwn(LEGACY_ALIASES,o)&&(o="%"+(t=LEGACY_ALIASES[o])[0]+"%"),hasOwn(INTRINSICS,o)){var n=INTRINSICS[o];if(n===needsEval&&(n=doEval(o)),void 0===n&&!e)throw new $TypeError("intrinsic "+r+" exists, but is not available. Please file an issue!");return{alias:t,name:o,value:n}}throw new $SyntaxError("intrinsic "+r+" does not exist!")};module.exports=function GetIntrinsic(r,e){if("string"!=typeof r||0===r.length)throw new $TypeError("intrinsic name must be a non-empty string");if(arguments.length>1&&"boolean"!=typeof e)throw new $TypeError('"allowMissing" argument must be a boolean');if(null===$exec(/^%?[^%]*%?$/,r))throw new $SyntaxError("`%` may not be present anywhere but at the beginning and end of the intrinsic name");var t=stringToPath(r),o=t.length>0?t[0]:"",n=getBaseIntrinsic("%"+o+"%",e),a=n.name,y=n.value,i=!1,p=n.alias;p&&(o=p[0],$spliceApply(t,$concat([0,1],p)));for(var d=1,s=!0;d<t.length;d+=1){var f=t[d],u=$strSlice(f,0,1),l=$strSlice(f,-1);if(('"'===u||"'"===u||"`"===u||'"'===l||"'"===l||"`"===l)&&u!==l)throw new $SyntaxError("property names with quotes must have matching quotes");if("constructor"!==f&&s||(i=!0),hasOwn(INTRINSICS,a="%"+(o+="."+f)+"%"))y=INTRINSICS[a];else if(null!=y){if(!(f in y)){if(!e)throw new $TypeError("base intrinsic for "+r+" exists, but the property is not available.");return}if($gOPD&&d+1>=t.length){var c=$gOPD(y,f);y=(s=!!c)&&"get"in c&&!("originalValue"in c.get)?c.get:y[f]}else s=hasOwn(y,f),y=y[f];s&&!i&&(INTRINSICS[a]=y)}}return y};
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/qs/lib/utils.js ===
+114:        // unescape never throws, no try...catch needed:
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/call-bound/index.d.ts ===
+62:  '%Array.prototype.map%': <T, U>(array: readonly T[], callbackfn: (value: T, index: number, array: readonly T[]) => U, thisArg?: any) => U[];
+68:  '%Promise.prototype.then%': {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/readdirp/index.js ===
+118:  async _read(batch) {
+128:          for (const entry of await Promise.all(slice)) {
+131:            const entryType = await this._getEntryType(entry);
+154:          this.parent = await parent;
+165:  async _exploreDir(path, depth) {
+168:      files = await readdir(path, this._rdOptions);
+175:  async _formatEntry(dirent, path) {
+181:      entry[this._statsProp] = this._isDirent ? dirent : await this._stat(fullPath);
+196:  async _getEntryType(entry) {
+212:        const entryRealPath = await realpath(full);
+213:        const entryRealPathStats = await lstat(entryRealPath);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/readdirp/index.d.ts ===
+29:    [Symbol.asyncIterator](): AsyncIterableIterator<EntryInfo>;
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/raw-body/index.js ===
+15:var asyncHooks = tryRequireAsyncHooks()
+64: * @param {function} [callback]
+68:function getRawBody (stream, options, callback) {
+69:  var done = callback
+91:  // validate callback is a function, if provided
+93:    throw new TypeError('argument callback must be a function')
+96:  // require the callback without promises
+98:    throw new TypeError('argument callback is required')
+115:    // classic callback style
+151: * @param {function} callback
+155:function readStream (stream, encoding, length, limit, callback) {
+238:      callback.apply(null, args)
+303: * Try to require async_hooks
+309:    return require('async_hooks')
+316: * Wrap function with async resource, if possible.
+325:  if (asyncHooks.AsyncResource) {
+326:    res = new asyncHooks.AsyncResource(fn.name || 'bound-anonymous-fn')
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/raw-body/index.d.ts ===
+62:  callback: (err: getRawBody.RawBodyError, body: Buffer) => void
+68:  callback: (err: getRawBody.RawBodyError, body: string) => void
+74:  callback: (err: getRawBody.RawBodyError, body: Buffer) => void
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/discord-interactions/dist/index.js ===
+16:var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
+21:        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+122:    return __awaiter(this, void 0, void 0, function* () {
+154:    return (req, res, next) => __awaiter(this, void 0, void 0, function* () {
+163:            return __awaiter(this, void 0, void 0, function* () {
+202:            req.on('end', () => __awaiter(this, void 0, void 0, function* () {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/body-parser/lib/read.js ===
+194: * @param {function} callback
+198:function dump (req, callback) {
+200:    callback(null)
+202:    onFinished(req, callback)
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/simple-update-notifier/build/index.js ===
+27:function __awaiter(thisArg, _arguments, P, generator) {
+32:        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
+102:var getDistVersion = function (packageName, distTag) { return __awaiter(void 0, void 0, void 0, function () {
+132:    return __awaiter(void 0, void 0, void 0, function () {
+176:var simpleUpdateNotifier = function (args) { return __awaiter(void 0, void 0, void 0, function () {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/simple-update-notifier/src/getDistVersion.ts ===
+3:const getDistVersion = async (packageName: string, distTag: string) => {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/simple-update-notifier/src/getDistVersion.spec.ts ===
+9:test('Valid response returns version', async () => {
+18:  const version = await getDistVersion('test', 'latest');
+23:test('Invalid response throws error', async () => {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/simple-update-notifier/src/index.spec.ts ===
+10:test('it logs message if update is available', async () => {
+11:  await simpleUpdateNotifier({
+19:test('it does not log message if update is not available', async () => {
+21:  await simpleUpdateNotifier({
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/simple-update-notifier/src/hasNewVersion.ts ===
+6:const hasNewVersion = async ({
+20:    const latestVersion = await getDistVersion(pkg.name, distTag);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/simple-update-notifier/src/hasNewVersion.spec.ts ===
+22:test('it should not trigger update for same version', async () => {
+23:  const newVersion = await hasNewVersion(defaultArgs);
+28:test('it should trigger update for patch version bump', async () => {
+31:  const newVersion = await hasNewVersion(defaultArgs);
+36:test('it should trigger update for minor version bump', async () => {
+39:  const newVersion = await hasNewVersion(defaultArgs);
+44:test('it should trigger update for major version bump', async () => {
+47:  const newVersion = await hasNewVersion(defaultArgs);
+52:test('it should not trigger update if version is lower', async () => {
+55:  const newVersion = await hasNewVersion(defaultArgs);
+60:it('should trigger update check if last update older than config', async () => {
+63:  const newVersion = await hasNewVersion({
+72:it('should not trigger update check if last update is too recent', async () => {
+75:  const newVersion = await hasNewVersion({
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/simple-update-notifier/src/index.ts ===
+6:const simpleUpdateNotifier = async (args: IUpdate) => {
+18:    const latestVersion = await hasNewVersion(args);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/lib/monitor/run.js ===
+315:function waitForSubProcesses(pid, callback) {
+319:      return callback();
+327:    setTimeout(() => waitForSubProcesses(pid, callback), 1000);
+331:function kill(child, signal, callback) {
+332:  if (!callback) {
+333:    callback = noop;
+361:      callback();
+401:    callback();
+427:        exec(`kill -${sig} ${child.pid}`, callback);
+433:run.kill = function (noRestart, callback) {
+436:    callback = noRestart;
+440:  if (!callback) {
+441:    callback = noop;
+467:        callback();
+474:    bus.once('start', callback);
+477:    callback();
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/lib/monitor/watch.js ===
+124:  return promise.catch(e => {
+130:  }).then(function () {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/lib/config/exec.js ===
+16:  // doing a try/catch because we can't use the path.exist callback pattern
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/lib/config/index.js ===
+43: * @param  {Function} ready callback fired once the config is loaded
+81:    pinVersion().then(function () {
+83:    }).catch(e => {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/lib/config/load.js ===
+34: * @param  {Function} ready    callback that receives complete config
+36:function load(settings, options, config, callback) {
+104:      // simplify the ready callback to be called after the rules are normalised
+108:        normaliseRules(options, callback);
+133: * @param  {Function} ready callback to pass loaded settings to
+140:  var callback = function (settings) {
+147:    return callback({});
+154:    return callback({});
+163:          return loadPackageJSON(config, callback);
+166:      return callback({});
+183:    callback(settings);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/lib/nodemon.js ===
+56:    version().then(function (v) {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/lib/version.js ===
+10:  return version().then(function (v) {
+15:function version(callback) {
+18:    .then(function (dir) {
+31:        branch().catch(function () { return 'master'; }),
+32:        commit().catch(function () { return '<none>'; }),
+33:        dirty().catch(function () { return 0; }),
+37:      return Promise.all(promises).then(function (res) {
+48:    }).catch(function (error) {
+53:  if (callback) {
+54:    promise.then(function (res) {
+55:      callback(null, res);
+56:    }, callback);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/lib/cli/parse.js ===
+102: * @param {Function} the callback to eat up the next argument in argv
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/lib/rules/index.js ===
+11: * and watch rules with it's contents, and calls callback
+15: * @param  {Function} callback
+17:function load(filename, callback) {
+22:      callback(err);
+32:    callback(null, rules);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/lib/rules/parse.js ===
+9: * @param  {Function} callback
+11:function parse(filename, callback) {
+20:      return callback(err);
+34:      return callback(null, rules);
+38:    return callback(null, { raw: content.split(/\n/) });
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/nodemon/index.d.ts ===
+73:  reset(callback: Function): Nodemon;
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/finalhandler/index.js ===
+83:  // get error callback
+120:    // schedule onerror callback
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/on-finished/index.js ===
+23:var asyncHooks = tryRequireAsyncHooks()
+37: * Invoke callback when the response has finished, useful for
+87: * @param {function} callback
+91:function attachFinishedListener (msg, callback) {
+101:    callback(error)
+183: * @param {function} callback
+188:function patchAssignSocket (res, callback) {
+193:  // res.on('socket', callback) is broken in 0.8
+196:    callback(socket)
+201: * Try to require async_hooks
+207:    return require('async_hooks')
+214: * Wrap function with async resource, if possible.
+223:  if (asyncHooks.AsyncResource) {
+224:    res = new asyncHooks.AsyncResource(fn.name || 'bound-anonymous-fn')
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/node_modules/fsevents/fsevents.js ===
+34:    const result = instance ? Promise.resolve(instance).then(Native.stop) : Promise.resolve(undefined);
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/examples/command.js ===
+27:async function createCommand() {
+50:    const res = await DiscordRequest(globalEndpoint, {
+54:    console.log(await res.json());
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/examples/app.js ===
+26:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async function (req, res) {
+122:        await res.send({
+147:        await DiscordRequest(endpoint, { method: 'DELETE' });
+175:          await res.send({
+188:          await DiscordRequest(endpoint, {
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/utils.js ===
+3:export async function DiscordRequest(endpoint, options) {
+9:  const res = await fetch(url, {
+19:    const data = await res.json();
+27:export async function InstallGlobalCommands(appId, commands) {
+33:    await DiscordRequest(endpoint, { method: 'PUT', body: commands });
+39:export async function InstallGuildCommands(appId, guildId, commands) {
+42:    await DiscordRequest(endpoint, { method: 'PUT', body: commands });
+
+=== repos/kuchiuyas_nft/workspace/discord-example-app/app.js ===
+25:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async function (req, res) {
+69:        const answer = await getAIResponse({ prompt });
+72:        await DiscordRequest(`webhooks/${process.env.APP_ID}/${req.body.token}`, {
+78:        await DiscordRequest(`webhooks/${process.env.APP_ID}/${req.body.token}`, {
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-frontend/tests/example.spec.ts ===
+6:test.beforeEach(async ({ page }) => {
+7:  await localnet.newScope()
+8:  await page.goto('http://localhost:5173/')
+11:test('has title', async ({ page }) => {
+13:  await expect(page).toHaveTitle('AlgoKit React Template')
+16:test('get started link', async ({ page }) => {
+17:  await expect(page.getByTestId('getting-started')).toHaveText('Getting started')
+20:test('authentication and dummy payment transaction', async ({ page }) => {
+21:  page.on('dialog', async (dialog) => {
+22:    dialog.message() === 'KMD password' ? await dialog.accept() : await dialog.dismiss()
+26:  await page.getByTestId('connect-wallet').click()
+27:  await page.getByTestId('kmd-connect').click()
+28:  await page.getByTestId('close-wallet-modal').click()
+31:  await page.getByTestId('transactions-demo').click()
+33:  await page.getByTestId('receiver-address').fill(localnet.context.testAccount.toString())
+34:  await page.getByTestId('send-algo').click()
+37:  const notification = await page.getByText('Transaction sent:')
+38:  await notification.waitFor()
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-frontend/playwright.config.ts ===
+26:    /* Base URL to use in actions like `await page.goto('/')`. */
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-frontend/src/components/AppCalls.tsx ===
+28:  const sendAppCall = async () => {
+43:      await new Promise((resolve) => setTimeout(resolve, 1000)) // Simulate network delay
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-frontend/src/components/ConnectWallet.tsx ===
+63:              onClick={async () => {
+67:                    await activeWallet.disconnect()
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-frontend/src/components/Transact.tsx ===
+23:  const handleSubmitAlgo = async () => {
+33:      const result = await algorand.send.payment({
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-contracts/smart_contracts/panas_token/deploy-config.ts ===
+10:export async function deploy(algodClient: AlgodClient, deployer: Account): Promise<PanasTokenClient> {
+28:  await client.create.createApplication({
+36:  console.log(`🌐 Network: ${await algodClient.status().do()}`)
+67:export async function deployToTestnet(deployer: Account): Promise<void> {
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-contracts/smart_contracts/hello_world/deploy-config.ts ===
+7:export async function deploy() {
+11:  const deployer = await algorand.account.fromEnvironment('DEPLOYER')
+17:  const { appClient, result } = await factory.deploy({ onUpdate: 'append', onSchemaBreak: 'append' })
+21:    await algorand.send.payment({
+29:  const response = await appClient.send.hello({
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-contracts/smart_contracts/hello_world/contract.e2e.spec.ts ===
+19:  const deploy = async (account: Address) => {
+24:    const { appClient } = await factory.deploy({
+31:  test('says hello', async () => {
+33:    const { client } = await deploy(testAccount)
+35:    const result = await client.send.hello({ args: { name: 'World' } })
+40:  test('simulate says hello with correct budget consumed', async () => {
+42:    const { client } = await deploy(testAccount)
+43:    const result = await client
+
+=== repos/kuchiuyas_nft/external/kuchiuyasM/projects/kuchiuyas-contracts/smart_contracts/index.ts ===
+24:async function importDeployerIfExists(dir: string) {
+27:    const deployer = await import(deployerPath)
+34:async function getDeployers() {
+40:  const deployers = await Promise.all(directories.map(importDeployerIfExists))
+45:(async () => {
+47:  const contractDeployers = await getDeployers()
+60:      await deployer.deploy()
+
+=== repos/kuchiuyas_nft/external/aiadult-platform/frontend/src/App.js ===
+13:  const checkWalletConnection = async () => {
+24:  const connectWallet = async () => {
+27:        await window.algorand.connect();
+
+=== repos/kuchiuyas_nft/external/discord-example-app/examples/command.js ===
+27:async function createCommand() {
+50:    const res = await DiscordRequest(globalEndpoint, {
+54:    console.log(await res.json());
+
+=== repos/kuchiuyas_nft/external/discord-example-app/examples/app.js ===
+26:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async function (req, res) {
+122:        await res.send({
+147:        await DiscordRequest(endpoint, { method: 'DELETE' });
+175:          await res.send({
+188:          await DiscordRequest(endpoint, {
+
+=== repos/kuchiuyas_nft/external/discord-example-app/utils.js ===
+3:export async function DiscordRequest(endpoint, options) {
+9:  const res = await fetch(url, {
+19:    const data = await res.json();
+27:export async function InstallGlobalCommands(appId, commands) {
+33:    await DiscordRequest(endpoint, { method: 'PUT', body: commands });
+
+=== repos/kuchiuyas_nft/external/discord-example-app/app.js ===
+25:app.post('/interactions', verifyKeyMiddleware(process.env.PUBLIC_KEY), async function (req, res) {
+

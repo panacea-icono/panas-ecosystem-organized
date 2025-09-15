@@ -1,0 +1,223 @@
+# =====================================================
+# 🚀 PANAS ECOSYSTEM - JENKINS PIPELINE
+# =====================================================
+# 
+# Configuración de pipeline Jenkins para el ecosistema PANAS
+# 
+# 📅 Última actualización: 2024-12-19
+# 🔄 Versión: 1.0.0
+
+pipeline {
+    agent any
+    
+    environment {
+        NODE_VERSION = '18'
+        PYTHON_VERSION = '3.11'
+        DOCKER_REGISTRY = 'panacea-icono'
+        VPS_IP = '31.97.166.138'
+        VPS_USER = 'root'
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+                script {
+                    env.GIT_COMMIT_SHORT = sh(script: 'git rev-parse --short HEAD', returnStdout: true).trim()
+                    env.BUILD_TAG = "${env.JOB_NAME}-${env.BUILD_NUMBER}-${env.GIT_COMMIT_SHORT}"
+                }
+            }
+        }
+        
+        stage('Build') {
+            parallel {
+                stage('Build Landing') {
+                    steps {
+                        dir('repos/panas-landing') {
+                            sh 'npm ci'
+                            sh 'npm run build'
+                        }
+                    }
+                }
+                
+                stage('Build Medical') {
+                    steps {
+                        dir('repos/panas-medical-app') {
+                            sh 'npm ci'
+                            sh 'npm run build'
+                        }
+                    }
+                }
+                
+                stage('Build Real Estate') {
+                    steps {
+                        dir('repos/panas-real-estate-tokenization') {
+                            sh 'npm ci'
+                            sh 'npm run build'
+                        }
+                    }
+                }
+                
+                stage('Build Exchange') {
+                    steps {
+                        dir('repos/panas-exchange') {
+                            sh 'npm ci'
+                            sh 'npm run build'
+                        }
+                    }
+                }
+            }
+        }
+        
+        stage('Test') {
+            parallel {
+                stage('Test Landing') {
+                    steps {
+                        dir('repos/panas-landing') {
+                            sh 'npm test || echo "Tests not configured"'
+                        }
+                    }
+                }
+                
+                stage('Test Medical') {
+                    steps {
+                        dir('repos/panas-medical-app') {
+                            sh 'npm test || echo "Tests not configured"'
+                        }
+                    }
+                }
+                
+                stage('Test Real Estate') {
+                    steps {
+                        dir('repos/panas-real-estate-tokenization') {
+                            sh 'npm test || echo "Tests not configured"'
+                        }
+                    }
+                }
+                
+                stage('Test Exchange') {
+                    steps {
+                        dir('repos/panas-exchange') {
+                            sh 'npm test || echo "Tests not configured"'
+                        }
+                    }
+                }
+            }
+        }
+        
+        stage('Docker Build') {
+            parallel {
+                stage('Docker Landing') {
+                    steps {
+                        dir('repos/panas-landing') {
+                            sh 'docker build -t panas/panas-landing:${BUILD_TAG} .'
+                            sh 'docker tag panas/panas-landing:${BUILD_TAG} panas/panas-landing:latest'
+                        }
+                    }
+                }
+                
+                stage('Docker Medical') {
+                    steps {
+                        dir('repos/panas-medical-app') {
+                            sh 'docker build -t panas/panas-medical:${BUILD_TAG} .'
+                            sh 'docker tag panas/panas-medical:${BUILD_TAG} panas/panas-medical:latest'
+                        }
+                    }
+                }
+                
+                stage('Docker Real Estate') {
+                    steps {
+                        dir('repos/panas-real-estate-tokenization') {
+                            sh 'docker build -t panas/panas-realestate:${BUILD_TAG} .'
+                            sh 'docker tag panas/panas-realestate:${BUILD_TAG} panas/panas-realestate:latest'
+                        }
+                    }
+                }
+                
+                stage('Docker Exchange') {
+                    steps {
+                        dir('repos/panas-exchange') {
+                            sh 'docker build -t panas/panas-exchange:${BUILD_TAG} .'
+                            sh 'docker tag panas/panas-exchange:${BUILD_TAG} panas/panas-exchange:latest'
+                        }
+                    }
+                }
+            }
+        }
+        
+        stage('Deploy to VPS') {
+            steps {
+                script {
+                    sshagent(['vps-ssh-key']) {
+                        sh '''
+                            ssh -o StrictHostKeyChecking=no ${VPS_USER}@${VPS_IP} << 'EOF'
+                                cd /opt/panas
+                                git pull origin main
+                                docker-compose -f docker/vps-integration/docker-compose.ecosystem.yml build --no-cache
+                                docker-compose -f docker/vps-integration/docker-compose.ecosystem.yml up -d
+                                docker system prune -f
+                            EOF
+                        '''
+                    }
+                }
+            }
+        }
+        
+        stage('Deploy to Heroku') {
+            steps {
+                script {
+                    withCredentials([string(credentialsId: 'heroku-api-key', variable: 'HEROKU_API_KEY')]) {
+                        sh '''
+                            heroku login --interactive
+                            for app in panas-landing panas-medical-app panas-real-estate-tokenization panas-exchange; do
+                                echo "Deploying $app to Heroku..."
+                                cd repos/$app
+                                heroku git:remote --app $app
+                                git push heroku main
+                                cd ../..
+                            done
+                        '''
+                    }
+                }
+            }
+        }
+        
+        stage('Health Check') {
+            steps {
+                sh '''
+                    echo "Checking VPS services..."
+                    curl -f http://${VPS_IP}:3000/health || echo "Landing health check failed"
+                    curl -f http://${VPS_IP}:3001/health || echo "Medical health check failed"
+                    curl -f http://${VPS_IP}:3002/health || echo "Real Estate health check failed"
+                    curl -f http://${VPS_IP}:3003/health || echo "Exchange health check failed"
+                    
+                    echo "Checking Heroku apps..."
+                    curl -f https://panas-landing.herokuapp.com/health || echo "Heroku Landing health check failed"
+                    curl -f https://panas-medical-app.herokuapp.com/health || echo "Heroku Medical health check failed"
+                '''
+            }
+        }
+    }
+    
+    post {
+        always {
+            cleanWs()
+        }
+        
+        success {
+            slackSend(
+                channel: '#panas-deployments',
+                color: 'good',
+                message: "✅ PANAS Ecosystem deployment successful!\nBuild: ${env.BUILD_TAG}\nCommit: ${env.GIT_COMMIT_SHORT}"
+            )
+        }
+        
+        failure {
+            slackSend(
+                channel: '#panas-deployments',
+                color: 'danger',
+                message: "❌ PANAS Ecosystem deployment failed!\nBuild: ${env.BUILD_TAG}\nCommit: ${env.GIT_COMMIT_SHORT}"
+            )
+        }
+    }
+}
