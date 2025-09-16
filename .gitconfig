@@ -1,0 +1,109 @@
+# Configuración central de Git para el Ecosistema PANAS
+# Este archivo debe ser copiado a ~/.gitconfig o referenciado con git config --file
+
+[user]
+	name = Panacea Icono Development Team
+	email = repositorios.panacea@gmail.com
+	signingkey = 0x1234567890ABCDEF
+
+[core]
+	autocrlf = input
+	safecrlf = true
+	editor = code --wait
+	excludesfile = .gitignore
+	filemode = true
+	quotepath = false
+	ignorecase = false
+
+[init]
+	defaultBranch = main
+
+[branch]
+	autosetupmerge = true
+	autosetuprebase = always
+
+[merge]
+	tool = vscode
+	conflictstyle = diff3
+
+[push]
+	default = simple
+	followTags = true
+
+[pull]
+	rebase = true
+	ff = only
+
+[rebase]
+	autosquash = true
+	autostash = true
+
+[commit]
+	gpgsign = true
+	template = .gitmessage
+
+[tag]
+	gpgsign = true
+
+[alias]
+	# Comandos personalizados para el ecosistema PANAS
+	ecosystem-status = "!git status --porcelain && echo '=== Submodules Status ===' && git submodule status"
+	ecosystem-update = "!git pull && git submodule update --init --recursive"
+	ecosystem-sync = "!git add . && git commit -m 'Sync ecosystem changes' && git push && git submodule foreach 'git add . && git commit -m \"Sync submodule changes\" && git push'"
+	ecosystem-clean = "!git clean -fd && git submodule foreach 'git clean -fd'"
+	ecosystem-reset = "!git reset --hard HEAD && git submodule foreach 'git reset --hard HEAD'"
+	
+	# Comandos de despliegue
+	deploy-heroku = "!git push heroku main"
+	deploy-vercel = "!vercel deploy --prod"
+	deploy-huggingface = "!huggingface-cli upload ."
+	
+	# Comandos de desarrollo
+	dev-setup = "!npm install && pip install -r requirements.txt && git submodule update --init --recursive"
+	dev-test = "!npm test && python -m pytest"
+	dev-build = "!npm run build && python -m build"
+	
+	# Comandos de documentación
+	docs-serve = "!mkdocs serve"
+	docs-build = "!mkdocs build"
+	docs-deploy = "!mkdocs gh-deploy"
+	
+	# Comandos de Docker
+	docker-build = "!docker-compose -f docker-compose.maestro.yml build"
+	docker-up = "!docker-compose -f docker-compose.maestro.yml up -d"
+	docker-down = "!docker-compose -f docker-compose.maestro.yml down"
+	docker-logs = "!docker-compose -f docker-compose.maestro.yml logs -f"
+	
+	# Comandos de auditoría
+	audit-deps = "!npm audit && pip check"
+	audit-security = "!npm audit --audit-level moderate && safety check"
+	audit-licenses = "!license-checker --summary"
+	
+	# Comandos de backup
+	backup-create = "!./scripts/backup.sh create"
+	backup-restore = "!./scripts/backup.sh restore"
+	backup-list = "!./scripts/backup.sh list"
+
+[url "https://github.com/panacea-icono/"]
+	insteadOf = git@github.com:panacea-icono/
+
+[url "https://github.com/"]
+	insteadOf = git@github.com:
+
+[filter "lfs"]
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+
+[gpg]
+	program = gpg
+
+[credential]
+	helper = osxkeychain
+
+[includeIf "gitdir:repos/"]
+	path = .gitconfig-repos
+
+[includeIf "gitdir:docker/"]
+	path = .gitconfig-docker

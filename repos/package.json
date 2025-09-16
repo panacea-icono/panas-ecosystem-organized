@@ -1,0 +1,33 @@
+{
+  "name": "panas-ecosystem",
+  "version": "1.0.0",
+  "description": "Ecosistema PANAS - Multi-repo para blockchain, IA y Web3",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "install:all": "npm install && find repos -name package.json -execdir npm install \\;",
+    "build:all": "find repos -name package.json -execdir npm run build \\;",
+    "dev:all": "concurrently \"find repos -name package.json -execdir npm run dev \\;\"",
+    "lint:all": "find repos -name package.json -execdir npm run lint \\;"
+  },
+  "keywords": ["blockchain", "algorand", "web3", "ai", "panacea", "kuchiuyas"],
+  "author": "Panacea Icono S.A.",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "nodemon": "^3.0.2",
+    "typescript": "^5.3.3",
+    "@types/node": "^20.10.5",
+    "eslint": "^8.56.0",
+    "prettier": "^3.1.1"
+  },
+  "dependencies": {
+    "dotenv": "^16.3.1",
+    "axios": "^1.6.2",
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "compression": "^1.7.4"
+  }
+}

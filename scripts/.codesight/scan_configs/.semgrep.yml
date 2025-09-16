@@ -1,0 +1,297 @@
+# Configuración de Semgrep para el Ecosistema PANAS
+# Este archivo define las reglas de análisis de código para Semgrep
+
+# Configuración general
+rules:
+  # Reglas de seguridad
+  - id: "security-secrets"
+    pattern: |
+      (api[_-]?key|secret[_-]?key|private[_-]?key|password|token|credential|auth[_-]?token|access[_-]?token|refresh[_-]?token)\s*=\s*["']?[^"'\s]+["']?
+    message: "Secrets detected in code"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: ERROR
+    exclude: "**/*.example,**/*.template,**/test/**,**/tests/**,**/spec/**,**/__tests__/**"
+
+  - id: "security-sql-injection"
+    pattern: |
+      (query|execute|exec)\s*\(\s*["']?[^"']*\$[^"']*["']?
+    message: "Potential SQL injection vulnerability"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: ERROR
+
+  - id: "security-xss"
+    pattern: |
+      innerHTML\s*=\s*[^;]+
+    message: "Potential XSS vulnerability - avoid innerHTML"
+    languages: [javascript, typescript]
+    severity: WARNING
+
+  - id: "security-cors"
+    pattern: |
+      Access-Control-Allow-Origin\s*:\s*["']?\*["']?
+    message: "CORS allows all origins - security risk"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  # Reglas de calidad de código
+  - id: "code-complexity"
+    pattern: |
+      if\s*\([^)]*\)\s*\{[^}]*if\s*\([^)]*\)\s*\{[^}]*if\s*\([^}]*
+    message: "Nested if statements - consider refactoring"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: INFO
+
+  - id: "code-duplication"
+    pattern: |
+      (function|def|class|const|let|var)\s+\w+\s*\([^)]*\)\s*\{[^}]*\}
+    message: "Potential code duplication"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: INFO
+
+  - id: "code-magic-numbers"
+    pattern: |
+      \b(0x[0-9a-fA-F]+|[0-9]{3,})\b
+    message: "Magic number detected - consider using named constants"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: INFO
+
+  - id: "code-unused-variables"
+    pattern: |
+      (let|const|var)\s+(\w+)\s*=\s*[^;]+;\s*(?!.*\2)
+    message: "Unused variable detected"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  # Reglas de performance
+  - id: "performance-n-plus-one"
+    pattern: |
+      for\s*\([^)]*\)\s*\{[^}]*\.(find|filter|map|reduce|forEach)\s*\([^}]*\}
+    message: "Potential N+1 query problem"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  - id: "performance-memory-leak"
+    pattern: |
+      (setInterval|setTimeout)\s*\([^)]*\)(?!.*clearInterval|.*clearTimeout)
+    message: "Potential memory leak - missing cleanup"
+    languages: [javascript, typescript]
+    severity: WARNING
+
+  - id: "performance-large-objects"
+    pattern: |
+      (new\s+Array\s*\(\s*[0-9]{4,}\s*\)|new\s+Object\s*\(\s*[0-9]{4,}\s*\))
+    message: "Large object creation - consider optimization"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: INFO
+
+  # Reglas de buenas prácticas
+  - id: "best-practices-consistency"
+    pattern: |
+      (console\.log|print|echo|System\.out\.println)\s*\([^)]*\)
+    message: "Debug statements in production code"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: INFO
+
+  - id: "best-practices-error-handling"
+    pattern: |
+      try\s*\{[^}]*\}\s*catch\s*\([^)]*\)\s*\{\s*\}
+    message: "Empty catch block - add proper error handling"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  - id: "best-practices-async-await"
+    pattern: |
+      \.then\s*\([^)]*\)\s*\.catch\s*\([^)]*\)
+    message: "Consider using async/await instead of .then/.catch"
+    languages: [javascript, typescript]
+    severity: INFO
+
+  # Reglas específicas de blockchain
+  - id: "blockchain-private-key"
+    pattern: |
+      (private[_-]?key|seed|mnemonic|wallet)\s*=\s*["']?[^"'\s]+["']?
+    message: "Private key or seed detected - use secure storage"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: ERROR
+    exclude: "**/*.example,**/*.template,**/test/**,**/tests/**,**/spec/**,**/__tests__/**"
+
+  - id: "blockchain-transaction-validation"
+    pattern: |
+      (send|transfer|execute)\s*\([^)]*\)(?!.*validate|.*check)
+    message: "Transaction without validation - add proper checks"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  - id: "blockchain-gas-limits"
+    pattern: |
+      (gas|gasLimit|gasPrice)\s*:\s*[0-9]+
+    message: "Hardcoded gas values - consider dynamic calculation"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: INFO
+
+  # Reglas específicas de Web3
+  - id: "web3-contract-interaction"
+    pattern: |
+      (contract|web3|ethereum)\s*\.(call|send|estimateGas)\s*\([^)]*\)
+    message: "Contract interaction without error handling"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  - id: "web3-event-listening"
+    pattern: |
+      (on|addEventListener)\s*\([^)]*\)(?!.*off|.*removeEventListener)
+    message: "Event listener without cleanup - potential memory leak"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  # Reglas específicas de Algorand
+  - id: "algorand-asa-validation"
+    pattern: |
+      (createAsset|transferAsset|destroyAsset)\s*\([^)]*\)(?!.*validate|.*check)
+    message: "ASA operation without validation - add proper checks"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  - id: "algorand-account-validation"
+    pattern: |
+      (createAccount|importAccount|exportAccount)\s*\([^)]*\)(?!.*validate|.*check)
+    message: "Account operation without validation - add proper checks"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  # Reglas específicas de Docker
+  - id: "docker-security"
+    pattern: |
+      (FROM|RUN)\s+.*(root|sudo|su\s+-)
+    message: "Docker running as root - security risk"
+    languages: [dockerfile]
+    severity: WARNING
+
+  - id: "docker-secrets"
+    pattern: |
+      (ENV|ARG)\s+(password|secret|key|token)\s*=\s*[^\\s]+
+    message: "Secrets in Dockerfile - use secrets management"
+    languages: [dockerfile]
+    severity: ERROR
+
+  - id: "docker-layers"
+    pattern: |
+      RUN\s+(apt-get|yum|apk)\s+(install|update|upgrade)
+    message: "Package installation without cleanup - optimize layers"
+    languages: [dockerfile]
+    severity: INFO
+
+  # Reglas específicas de APIs
+  - id: "api-rate-limiting"
+    pattern: |
+      (app\.get|app\.post|app\.put|app\.delete)\s*\([^)]*\)(?!.*rateLimit|.*throttle)
+    message: "API endpoint without rate limiting"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: INFO
+
+  - id: "api-authentication"
+    pattern: |
+      (app\.get|app\.post|app\.put|app\.delete)\s*\([^)]*\)(?!.*auth|.*authenticate|.*middleware)
+    message: "API endpoint without authentication"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  - id: "api-validation"
+    pattern: |
+      (app\.get|app\.post|app\.put|app\.delete)\s*\([^)]*\)(?!.*validate|.*schema|.*joi|.*yup)
+    message: "API endpoint without input validation"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  # Reglas específicas de base de datos
+  - id: "database-connection-pooling"
+    pattern: |
+      (createConnection|connect|pool)\s*\([^)]*\)(?!.*pool|.*connection)
+    message: "Database connection without pooling"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: INFO
+
+  - id: "database-transaction-management"
+    pattern: |
+      (query|execute|exec)\s*\([^)]*\)(?!.*transaction|.*begin|.*commit|.*rollback)
+    message: "Database operation without transaction management"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  - id: "database-sql-injection"
+    pattern: |
+      (query|execute|exec)\s*\(\s*["']?[^"']*\$[^"']*["']?
+    message: "Potential SQL injection vulnerability"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: ERROR
+
+  # Reglas específicas de testing
+  - id: "testing-coverage"
+    pattern: |
+      (describe|it|test|assert)\s*\([^)]*\)(?!.*expect|.*should|.*assert)
+    message: "Test without assertions"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  - id: "testing-async"
+    pattern: |
+      (it|test)\s*\([^)]*async[^)]*\)
+    message: "Async test without proper handling"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: WARNING
+
+  - id: "testing-mocking"
+    pattern: |
+      (it|test)\s*\([^)]*\)(?!.*mock|.*stub|.*spy)
+    message: "Test without mocking - consider isolation"
+    languages: [javascript, typescript, python, php, java, go, rust]
+    severity: INFO
+
+# Configuración de exclusiones
+exclude:
+  - "**/node_modules/**"
+  - "**/venv/**"
+  - "**/__pycache__/**"
+  - "**/build/**"
+  - "**/dist/**"
+  - "**/target/**"
+  - "**/coverage/**"
+  - "**/.git/**"
+  - "**/backups/**"
+  - "**/datasets/**"
+  - "**/assets/**"
+  - "**/*.example"
+  - "**/*.template"
+  - "**/test/**"
+  - "**/tests/**"
+  - "**/spec/**"
+  - "**/__tests__/**"
+
+# Configuración de reportes
+output:
+  format: "json"
+  file: "reports/semgrep/results.json"
+  severity: "INFO"
+
+# Configuración de notificaciones
+notifications:
+  enabled: true
+  channels:
+    - "email"
+    - "slack"
+    - "webhook"
+
+# Configuración de integración
+integration:
+  github:
+    enabled: true
+    pr_comment: true
+    pr_check: true
+  gitlab:
+    enabled: false
+    mr_comment: false
+    mr_check: false
+  bitbucket:
+    enabled: false
+    pr_comment: false
+    pr_check: false

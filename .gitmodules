@@ -1,0 +1,94 @@
+[submodule "repos/panas-landing"]
+	path = repos/panas-landing
+	url = https://github.com/panacea-icono/panas-landing.git
+	branch = main
+
+[submodule "repos/panas-token-estable"]
+	path = repos/panas-token-estable
+	url = https://github.com/panacea-icono/panas-token-estable.git
+	branch = main
+
+[submodule "repos/panas-pay-interface"]
+	path = repos/panas-pay-interface
+	url = https://github.com/panacea-icono/panas-pay-interface.git
+	branch = main
+
+[submodule "repos/panas-exchange"]
+	path = repos/panas-exchange
+	url = https://github.com/panacea-icono/panas-exchange.git
+	branch = main
+
+[submodule "repos/panas-real-estate-tokenization"]
+	path = repos/panas-real-estate-tokenization
+	url = https://github.com/panacea-icono/panas-real-estate-tokenization.git
+	branch = main
+
+[submodule "repos/panas-medical-app"]
+	path = repos/panas-medical-app
+	url = https://github.com/panacea-icono/panas-medical-app.git
+	branch = main
+
+[submodule "repos/panas-medical-tokens"]
+	path = repos/panas-medical-tokens
+	url = https://github.com/panacea-icono/panas-medical-tokens.git
+	branch = main
+
+[submodule "repos/panas-ecosystem-orchestrator"]
+	path = repos/panas-ecosystem-orchestrator
+	url = https://github.com/panacea-icono/panas-ecosystem-orchestrator.git
+	branch = main
+
+[submodule "repos/kuchiuyas_nft"]
+	path = repos/kuchiuyas_nft
+	url = https://github.com/panacea-icono/kuchiuyas_nft.git
+	branch = main
+
+[submodule "repos/kuchiuyas-ecosystem"]
+	path = repos/kuchiuyas-ecosystem
+	url = https://github.com/panacea-icono/kuchiuyas-ecosystem.git
+	branch = main
+
+[submodule "repos/Facebook-telegram-Docker-bot"]
+	path = repos/Facebook-telegram-Docker-bot
+	url = https://github.com/panacea-icono/Facebook-telegram-Docker-bot.git
+	branch = main
+
+[submodule "repos/infrastructure"]
+	path = repos/infrastructure
+	url = https://github.com/panacea-icono/infrastructure.git
+	branch = main
+
+[submodule "repos/medical"]
+	path = repos/medical
+	url = https://github.com/panacea-icono/medical.git
+	branch = main
+
+[submodule "repos/marketing"]
+	path = repos/marketing
+	url = https://github.com/panacea-icono/marketing.git
+	branch = main
+
+[submodule "repos/core/panas-core"]
+	path = repos/core/panas-core
+	url = https://github.com/panacea-icono/panas-core.git
+	branch = main
+
+[submodule "repos/core/panas-exchange"]
+	path = repos/core/panas-exchange
+	url = https://github.com/panacea-icono/panas-exchange-core.git
+	branch = main
+
+[submodule "repos/core/panas-pay-interface"]
+	path = repos/core/panas-pay-interface
+	url = https://github.com/panacea-icono/panas-pay-interface-core.git
+	branch = main
+
+[submodule "repos/core/panas-token-estable"]
+	path = repos/core/panas-token-estable
+	url = https://github.com/panacea-icono/panas-token-estable-core.git
+	branch = main
+
+[submodule "repos/real-estate/panas-real-estate-tokenization"]
+	path = repos/real-estate/panas-real-estate-tokenization
+	url = https://github.com/panacea-icono/panas-real-estate-tokenization-core.git
+	branch = main

@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.env
+.env*
+
+# Poetry
+poetry.lock
+
+# Docker
+*.log
+docker-compose.override.yml
+
+# VSCode
+.vscode/
+
+# General
+.DS_Store
+.idea/
+*.swp
+
+# Node
+node_modules/
+
+# Multi-repo
+repos/*/node_modules/
+repos/*/__pycache__/
+repos/*/.env*

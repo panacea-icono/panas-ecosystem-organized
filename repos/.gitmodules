@@ -1,0 +1,9 @@
+[submodule "core/panas-exchange"]
+	path = core/panas-exchange
+	url = https://github.com/panacea-ecosystem/panas-exchange.git
+[submodule "core/panas-pay-interface"]
+	path = core/panas-pay-interface
+	url = https://github.com/panacea-ecosystem/panas-pay-interface.git
+[submodule "core/panas-token-estable"]
+	path = core/panas-token-estable
+	url = https://github.com/panacea-ecosystem/panas-token-estable.git

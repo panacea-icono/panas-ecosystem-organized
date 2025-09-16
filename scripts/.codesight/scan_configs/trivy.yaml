@@ -1,0 +1,97 @@
+# Configuración de Trivy para el Ecosistema PANAS
+# Este archivo define cómo Trivy debe escanear vulnerabilidades
+
+# Configuración general
+format: json
+output: reports/trivy/trivy-results.json
+severity: HIGH,CRITICAL
+exit-code: 1
+timeout: 5m
+quiet: false
+no-progress: false
+
+# Configuración de base de datos
+db:
+  cache-dir: ~/.cache/trivy
+  no-progress: false
+  skip-update: false
+  offline: false
+
+# Configuración de escaneo
+scan:
+  # Escaneo de vulnerabilidades
+  vuln:
+    type: os,library
+    ignore-unfixed: false
+    ignorefile: .trivyignore
+  
+  # Escaneo de secretos
+  secret:
+    enabled: true
+    config: .trivy-secret.yaml
+  
+  # Escaneo de configuración
+  config:
+    enabled: true
+    policy: .trivy-policy.yaml
+  
+  # Escaneo de licencias
+  license:
+    enabled: true
+    full: true
+
+# Configuración de reportes
+report:
+  format: json,table
+  output: reports/trivy/
+  template: @default
+  include-non-failures: false
+  list-all-pkgs: false
+
+# Configuración de filtros
+filters:
+  - type: package
+    value: "node_modules"
+  - type: package
+    value: "venv"
+  - type: package
+    value: "__pycache__"
+  - type: package
+    value: "build"
+  - type: package
+    value: "dist"
+  - type: package
+    value: "target"
+  - type: package
+    value: "coverage"
+  - type: package
+    value: ".git"
+  - type: package
+    value: "backups"
+  - type: package
+    value: "datasets"
+  - type: package
+    value: "assets"
+
+# Configuración de notificaciones
+notifications:
+  enabled: true
+  channels:
+    - email
+    - slack
+    - webhook
+
+# Configuración de integración
+integration:
+  github:
+    enabled: true
+    pr_comment: true
+    pr_check: true
+  gitlab:
+    enabled: false
+    mr_comment: false
+    mr_check: false
+  bitbucket:
+    enabled: false
+    pr_comment: false
+    pr_check: false

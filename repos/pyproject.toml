@@ -1,0 +1,24 @@
+[tool.poetry]
+name = "panacea-ecosystem"
+version = "0.1.0"
+description = "Proyecto multi-repo para el ecosistema Panacea/Kuchiuyas"
+authors = ["repositorios.panacea@gmail.com"]
+
+[tool.poetry.dependencies]
+python = "^3.10"
+fastapi = "*"
+uvicorn = "*"
+requests = "*"
+pandas = "*"
+numpy = "*"
+scikit-learn = "*"
+python-dotenv = "*"
+psycopg2-binary = "*"
+redis = "*"
+openai = "*"
+huggingface_hub = "*"
+pytest = "*"
+
+[build-system]
+requires = ["poetry-core>=1.0.0"]
+build-backend = "poetry.core.masonry.api"

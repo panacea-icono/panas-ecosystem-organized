@@ -1,0 +1,26 @@
+[MASTER]
+py-version=3.8
+jobs=4
+suggestion-mode=y
+unsafe-load-any-extension=no
+persistent=yes
+load-plugins=,pylint_django,pylint_flask
+
+[MESSAGES CONTROL]
+disable=raw_checker_failed
+
+[REPORTS]
+output-format=json
+reports=no
+score=yes
+confidence=high
+
+[REFACTORING]
+max-args=6
+max-locals=15
+max-returns=6
+max-branches=12
+max-statements=50
+
+[MISCELLANEOUS]
+notes=FIXME,XXX,TODO

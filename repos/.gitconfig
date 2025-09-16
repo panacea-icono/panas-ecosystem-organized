@@ -1,0 +1,7 @@
+[user]
+	email = repositorios.panacea@gmail.com
+	name = Panacea Ecosystem
+[core]
+	editor = code --wait
+[merge]
+	tool = vimdiff

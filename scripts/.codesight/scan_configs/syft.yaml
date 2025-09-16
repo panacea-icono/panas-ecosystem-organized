@@ -1,0 +1,96 @@
+# Configuración de Syft para el Ecosistema PANAS
+# Este archivo define cómo Syft debe generar el SBOM
+
+# Configuración general
+format: json
+output: reports/syft/sbom.json
+quiet: false
+progress: true
+
+# Configuración de escaneo
+scan:
+  # Tipos de archivos a escanear
+  file-types:
+    - package
+    - binary
+    - archive
+    - image
+    - container
+  
+  # Patrones de exclusión
+  exclude:
+    - "**/node_modules/**"
+    - "**/venv/**"
+    - "**/__pycache__/**"
+    - "**/build/**"
+    - "**/dist/**"
+    - "**/target/**"
+    - "**/coverage/**"
+    - "**/.git/**"
+    - "**/backups/**"
+    - "**/datasets/**"
+    - "**/assets/**"
+  
+  # Patrones de inclusión
+  include:
+    - "**/package.json"
+    - "**/package-lock.json"
+    - "**/yarn.lock"
+    - "**/pnpm-lock.yaml"
+    - "**/requirements.txt"
+    - "**/pyproject.toml"
+    - "**/Pipfile"
+    - "**/poetry.lock"
+    - "**/composer.json"
+    - "**/composer.lock"
+    - "**/Cargo.toml"
+    - "**/Cargo.lock"
+    - "**/go.mod"
+    - "**/go.sum"
+    - "**/pom.xml"
+    - "**/build.gradle"
+    - "**/build.gradle.kts"
+    - "**/Dockerfile*"
+    - "**/docker-compose*.yml"
+
+# Configuración de metadatos
+metadata:
+  name: "PANAS Ecosystem"
+  version: "1.0.0"
+  description: "Ecosistema modular multi-repositorio para Panacea Icono S.A."
+  author: "Panacea Icono Development Team"
+  license: "MIT"
+  url: "https://github.com/panacea-icono/panas-ecosystem"
+  created: "2025-01-15T00:00:00Z"
+  modified: "2025-01-15T00:00:00Z"
+
+# Configuración de reportes
+report:
+  format: json,table
+  output: reports/syft/
+  template: @default
+  include-non-failures: false
+  list-all-pkgs: true
+
+# Configuración de notificaciones
+notifications:
+  enabled: true
+  channels:
+    - email
+    - slack
+    - webhook
+
+# Configuración de integración
+integration:
+  github:
+    enabled: true
+    pr_comment: true
+    pr_check: true
+  gitlab:
+    enabled: false
+    mr_comment: false
+    mr_check: false
+  bitbucket:
+    enabled: false
+    pr_comment: false
+    pr_check: false

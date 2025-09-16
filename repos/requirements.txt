@@ -1,0 +1,16 @@
+# requirements.txt
+# Dependencias principales para el ecosistema Panacea/Kuchiuyas
+
+fastapi
+uvicorn
+requests
+pandas
+numpy
+scikit-learn
+python-dotenv
+psycopg2-binary
+redis
+openai
+huggingface_hub
+pytest
+poetry

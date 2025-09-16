@@ -1,0 +1,78 @@
+{
+  "name": "panas-real-estate-tokenization",
+  "description": "Sistema de tokenización inmobiliaria multi-blockchain (TON y Algorand)",
+  "repository": "https://github.com/panas-ecosystem/real-estate-tokenization",
+  "logo": "https://panas-ecosystem.com/logo.png",
+  "keywords": [
+    "real-estate",
+    "tokenization",
+    "blockchain",
+    "algorand",
+    "ton",
+    "web3",
+    "defi",
+    "nft"
+  ],
+  "stack": "heroku-20",
+  "buildpacks": [
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "env": {
+    "NODE_ENV": {
+      "description": "Entorno de ejecución",
+      "value": "production"
+    },
+    "PORT": {
+      "description": "Puerto del servidor",
+      "value": "5000"
+    },
+    "JWT_SECRET": {
+      "description": "Clave secreta para JWT",
+      "generator": "secret"
+    },
+    "MONGODB_URI": {
+      "description": "URI de conexión a MongoDB",
+      "value": "mongodb://localhost:27017/panas-real-estate"
+    },
+    "ALGORAND_NETWORK": {
+      "description": "Red de Algorand",
+      "value": "testnet"
+    },
+    "ALGORAND_ALGOD_SERVER": {
+      "description": "Servidor Algod de Algorand",
+      "value": "https://testnet-api.algonode.cloud"
+    },
+    "ALGORAND_INDEXER_SERVER": {
+      "description": "Servidor Indexer de Algorand",
+      "value": "https://testnet-idx.algonode.cloud"
+    },
+    "TON_NETWORK": {
+      "description": "Red de TON",
+      "value": "testnet"
+    },
+    "TON_RPC_ENDPOINT": {
+      "description": "Endpoint RPC de TON",
+      "value": "https://testnet.toncenter.com/api/v2/jsonrpc"
+    },
+    "CORS_ORIGIN": {
+      "description": "Origen permitido para CORS",
+      "value": "*"
+    }
+  },
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "addons": [
+    {
+      "plan": "mongolab:sandbox"
+    }
+  ],
+  "scripts": {
+    "postdeploy": "npm run build"
+  }
+}

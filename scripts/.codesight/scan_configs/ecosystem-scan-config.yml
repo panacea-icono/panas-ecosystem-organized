@@ -1,0 +1,462 @@
+# Configuración Central de Escaneo para el Ecosistema PANAS
+# Este archivo define cómo escanear y analizar todo el repositorio mayor
+
+# Configuración general del ecosistema
+ecosystem:
+  name: "PANAS Ecosystem"
+  version: "1.0.0"
+  root_path: "/Users/kuchimac/Desktop/PANAS-ECOSYSTEM-ORGANIZED"
+  description: "Ecosistema modular multi-repositorio para Panacea Icono S.A."
+
+# Configuración de repositorios a escanear
+repositories:
+  # Repositorios principales
+  main_repos:
+    - path: "repos/panas-landing"
+      type: "frontend"
+      tech_stack: ["php", "wordpress", "javascript"]
+      priority: "high"
+    - path: "repos/panas-token-estable"
+      type: "blockchain"
+      tech_stack: ["typescript", "algorand", "asa"]
+      priority: "high"
+    - path: "repos/panas-pay-interface"
+      type: "frontend"
+      tech_stack: ["typescript", "react", "web3"]
+      priority: "high"
+    - path: "repos/panas-exchange"
+      type: "backend"
+      tech_stack: ["nodejs", "express", "api"]
+      priority: "high"
+    - path: "repos/panas-real-estate-tokenization"
+      type: "fullstack"
+      tech_stack: ["php", "wordpress", "blockchain"]
+      priority: "high"
+    - path: "repos/panas-medical-app"
+      type: "frontend"
+      tech_stack: ["javascript", "react", "medical"]
+      priority: "medium"
+    - path: "repos/panas-medical-tokens"
+      type: "blockchain"
+      tech_stack: ["python", "algorand", "medical"]
+      priority: "medium"
+    - path: "repos/panas-ecosystem-orchestrator"
+      type: "orchestrator"
+      tech_stack: ["python", "docker", "kubernetes"]
+      priority: "high"
+    - path: "repos/kuchiuyas_nft"
+      type: "fullstack"
+      tech_stack: ["python", "fastapi", "nft", "ai"]
+      priority: "high"
+    - path: "repos/kuchiuyas-ecosystem"
+      type: "fullstack"
+      tech_stack: ["php", "wordpress", "ecosystem"]
+      priority: "medium"
+    - path: "repos/Facebook-telegram-Docker-bot"
+      type: "bot"
+      tech_stack: ["python", "telegram", "facebook", "docker"]
+      priority: "medium"
+    - path: "repos/infrastructure"
+      type: "infrastructure"
+      tech_stack: ["bash", "docker", "kubernetes"]
+      priority: "high"
+    - path: "repos/medical"
+      type: "medical"
+      tech_stack: ["javascript", "medical", "api"]
+      priority: "medium"
+    - path: "repos/marketing"
+      type: "marketing"
+      tech_stack: ["html", "css", "javascript"]
+      priority: "low"
+
+  # Repositorios core
+  core_repos:
+    - path: "repos/core/panas-core"
+      type: "sdk"
+      tech_stack: ["typescript", "nodejs", "sdk"]
+      priority: "high"
+    - path: "repos/core/panas-exchange"
+      type: "core"
+      tech_stack: ["typescript", "nodejs", "core"]
+      priority: "high"
+    - path: "repos/core/panas-pay-interface"
+      type: "core"
+      tech_stack: ["typescript", "react", "core"]
+      priority: "high"
+    - path: "repos/core/panas-token-estable"
+      type: "core"
+      tech_stack: ["typescript", "algorand", "core"]
+      priority: "high"
+
+  # Repositorios especializados
+  specialized_repos:
+    - path: "repos/real-estate/panas-real-estate-tokenization"
+      type: "real-estate"
+      tech_stack: ["php", "wordpress", "real-estate"]
+      priority: "medium"
+
+# Configuración de escaneo por tipo de archivo
+file_scanning:
+  # Archivos de código fuente
+  source_files:
+    patterns:
+      - "**/*.js"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.jsx"
+      - "**/*.py"
+      - "**/*.php"
+      - "**/*.java"
+      - "**/*.go"
+      - "**/*.rs"
+      - "**/*.cpp"
+      - "**/*.c"
+      - "**/*.h"
+    exclude_patterns:
+      - "**/node_modules/**"
+      - "**/__pycache__/**"
+      - "**/venv/**"
+      - "**/build/**"
+      - "**/dist/**"
+      - "**/target/**"
+
+  # Archivos de configuración
+  config_files:
+    patterns:
+      - "**/*.json"
+      - "**/*.yml"
+      - "**/*.yaml"
+      - "**/*.toml"
+      - "**/*.ini"
+      - "**/*.conf"
+      - "**/*.config"
+      - "**/Dockerfile*"
+      - "**/docker-compose*.yml"
+      - "**/.env.example"
+      - "**/package.json"
+      - "**/requirements.txt"
+      - "**/pyproject.toml"
+      - "**/composer.json"
+      - "**/Cargo.toml"
+      - "**/go.mod"
+      - "**/pom.xml"
+      - "**/build.gradle"
+
+  # Archivos de documentación
+  documentation_files:
+    patterns:
+      - "**/*.md"
+      - "**/*.rst"
+      - "**/*.txt"
+      - "**/*.adoc"
+      - "**/README*"
+      - "**/CHANGELOG*"
+      - "**/LICENSE*"
+      - "**/CONTRIBUTING*"
+
+  # Archivos de datos
+  data_files:
+    patterns:
+      - "**/*.csv"
+      - "**/*.tsv"
+      - "**/*.json"
+      - "**/*.xml"
+      - "**/*.sql"
+      - "**/*.db"
+      - "**/*.sqlite"
+      - "**/*.sqlite3"
+
+# Configuración de análisis de dependencias
+dependency_analysis:
+  # Gestores de paquetes
+  package_managers:
+    - name: "npm"
+      files: ["package.json", "package-lock.json", "yarn.lock", "pnpm-lock.yaml"]
+      command: "npm audit"
+    - name: "pip"
+      files: ["requirements.txt", "pyproject.toml", "Pipfile", "poetry.lock"]
+      command: "pip check"
+    - name: "composer"
+      files: ["composer.json", "composer.lock"]
+      command: "composer audit"
+    - name: "cargo"
+      files: ["Cargo.toml", "Cargo.lock"]
+      command: "cargo audit"
+    - name: "go"
+      files: ["go.mod", "go.sum"]
+      command: "go mod verify"
+    - name: "maven"
+      files: ["pom.xml"]
+      command: "mvn dependency:tree"
+    - name: "gradle"
+      files: ["build.gradle", "build.gradle.kts"]
+      command: "gradle dependencies"
+
+  # Análisis de vulnerabilidades
+  vulnerability_scanning:
+    tools:
+      - name: "npm audit"
+        enabled: true
+        severity_threshold: "moderate"
+      - name: "safety"
+        enabled: true
+        severity_threshold: "medium"
+      - name: "trivy"
+        enabled: true
+        severity_threshold: "HIGH"
+      - name: "syft"
+        enabled: true
+        generate_sbom: true
+
+# Configuración de análisis de código
+code_analysis:
+  # Linters
+  linters:
+    - name: "eslint"
+      enabled: true
+      config: ".eslintrc.js"
+      files: ["**/*.js", "**/*.ts", "**/*.tsx", "**/*.jsx"]
+    - name: "prettier"
+      enabled: true
+      config: ".prettierrc"
+      files: ["**/*.js", "**/*.ts", "**/*.tsx", "**/*.jsx", "**/*.json", "**/*.md"]
+    - name: "pylint"
+      enabled: true
+      config: ".pylintrc"
+      files: ["**/*.py"]
+    - name: "phpcs"
+      enabled: true
+      config: "phpcs.xml"
+      files: ["**/*.php"]
+    - name: "markdownlint"
+      enabled: true
+      config: ".markdownlint.json"
+      files: ["**/*.md"]
+
+  # Formatters
+  formatters:
+    - name: "prettier"
+      enabled: true
+      files: ["**/*.js", "**/*.ts", "**/*.tsx", "**/*.jsx", "**/*.json", "**/*.md"]
+    - name: "black"
+      enabled: true
+      files: ["**/*.py"]
+    - name: "php-cs-fixer"
+      enabled: true
+      files: ["**/*.php"]
+
+  # Análisis estático
+  static_analysis:
+    - name: "sonarqube"
+      enabled: false
+      config: "sonar-project.properties"
+    - name: "codeql"
+      enabled: true
+      languages: ["javascript", "python", "php"]
+    - name: "semgrep"
+      enabled: true
+      config: ".semgrep.yml"
+
+# Configuración de seguridad
+security_analysis:
+  # Escaneo de secretos
+  secret_scanning:
+    enabled: true
+    patterns:
+      - "api[_-]?key"
+      - "secret[_-]?key"
+      - "private[_-]?key"
+      - "password"
+      - "token"
+      - "credential"
+      - "auth[_-]?token"
+      - "access[_-]?token"
+      - "refresh[_-]?token"
+    exclude_patterns:
+      - "**/*.example"
+      - "**/*.template"
+      - "**/test/**"
+      - "**/tests/**"
+      - "**/spec/**"
+      - "**/__tests__/**"
+
+  # Escaneo de dependencias vulnerables
+  dependency_vulnerabilities:
+    enabled: true
+    tools: ["npm audit", "safety", "trivy", "syft"]
+
+  # Escaneo de configuración de seguridad
+  security_config:
+    enabled: true
+    checks:
+      - "dockerfile_security"
+      - "environment_variables"
+      - "file_permissions"
+      - "ssl_certificates"
+      - "cors_configuration"
+
+# Configuración de documentación
+documentation_analysis:
+  # Verificación de documentación
+  doc_verification:
+    enabled: true
+    required_files:
+      - "README.md"
+      - "CHANGELOG.md"
+      - "LICENSE"
+    optional_files:
+      - "CONTRIBUTING.md"
+      - "CODE_OF_CONDUCT.md"
+      - "SECURITY.md"
+      - "API.md"
+
+  # Análisis de enlaces rotos
+  broken_links:
+    enabled: true
+    exclude_patterns:
+      - "**/node_modules/**"
+      - "**/venv/**"
+      - "**/build/**"
+      - "**/dist/**"
+
+# Configuración de CI/CD
+cicd_analysis:
+  # Workflows de GitHub Actions
+  github_actions:
+    enabled: true
+    path: ".github/workflows"
+    required_workflows:
+      - "ci.yml"
+      - "deploy.yml"
+      - "security.yml"
+
+  # Otros sistemas de CI/CD
+  other_cicd:
+    - name: "gitlab_ci"
+      enabled: false
+      config_file: ".gitlab-ci.yml"
+    - name: "jenkins"
+      enabled: false
+      config_file: "Jenkinsfile"
+    - name: "circleci"
+      enabled: false
+      config_file: ".circleci/config.yml"
+
+# Configuración de Docker
+docker_analysis:
+  # Análisis de Dockerfiles
+  dockerfile_analysis:
+    enabled: true
+    checks:
+      - "security_best_practices"
+      - "layer_optimization"
+      - "base_image_security"
+      - "exposed_ports"
+      - "environment_variables"
+
+  # Análisis de Docker Compose
+  docker_compose_analysis:
+    enabled: true
+    checks:
+      - "service_configuration"
+      - "network_configuration"
+      - "volume_configuration"
+      - "environment_variables"
+      - "health_checks"
+
+# Configuración de base de datos
+database_analysis:
+  # Análisis de esquemas
+  schema_analysis:
+    enabled: true
+    file_patterns:
+      - "**/*.sql"
+      - "**/migrations/**"
+      - "**/schema/**"
+
+  # Análisis de migraciones
+  migration_analysis:
+    enabled: true
+    checks:
+      - "migration_consistency"
+      - "rollback_safety"
+      - "data_integrity"
+
+# Configuración de APIs
+api_analysis:
+  # Análisis de endpoints
+  endpoint_analysis:
+    enabled: true
+    patterns:
+      - "**/routes/**"
+      - "**/controllers/**"
+      - "**/handlers/**"
+      - "**/api/**"
+
+  # Análisis de documentación de API
+  api_documentation:
+    enabled: true
+    formats: ["openapi", "swagger", "postman", "insomnia"]
+
+# Configuración de testing
+testing_analysis:
+  # Análisis de cobertura de pruebas
+  test_coverage:
+    enabled: true
+    minimum_coverage: 80
+    tools: ["jest", "pytest", "phpunit", "mocha"]
+
+  # Análisis de pruebas
+  test_analysis:
+    enabled: true
+    patterns:
+      - "**/*.test.js"
+      - "**/*.test.ts"
+      - "**/*.spec.js"
+      - "**/*.spec.ts"
+      - "**/test_*.py"
+      - "**/tests/**"
+      - "**/__tests__/**"
+
+# Configuración de reportes
+reporting:
+  # Formato de reportes
+  output_formats:
+    - "json"
+    - "html"
+    - "markdown"
+    - "csv"
+
+  # Ubicación de reportes
+  output_directory: "reports/scan_results"
+
+  # Configuración de notificaciones
+  notifications:
+    enabled: true
+    channels:
+      - "email"
+      - "slack"
+      - "webhook"
+
+# Configuración de automatización
+automation:
+  # Programación de escaneos
+  scheduling:
+    enabled: true
+    frequency: "daily"
+    time: "02:00"
+    timezone: "UTC"
+
+  # Integración con CI/CD
+  cicd_integration:
+    enabled: true
+    trigger_on:
+      - "pull_request"
+      - "push"
+      - "release"
+
+  # Auto-fix
+  auto_fix:
+    enabled: false
+    tools: ["prettier", "eslint", "black", "php-cs-fixer"]
+    max_changes: 100
