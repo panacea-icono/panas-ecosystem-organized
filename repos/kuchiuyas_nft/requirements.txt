@@ -41,11 +41,11 @@ bitcoinlib==0.12.0
 python-bitcoinlib==0.12.0
 
 # General Crypto
-cryptography==41.0.8
+cryptography==46.0.7
 pycryptodome==3.19.0
 pycryptodomex==3.19.0
 hashlib2==0.3.0
-ecdsa==0.18.0
+ecdsa==0.19.2
 secp256k1==0.14.0
 mnemonic==0.20
 bip32utils==0.3.post4
@@ -149,7 +149,7 @@ Flask-SQLAlchemy==3.1.1
 Flask-Migrate==4.0.5
 
 # Tornado
-tornado==6.4
+tornado==6.5.5
 
 # Sanic
 sanic==23.12.0
@@ -209,7 +209,7 @@ databases==0.8.0
 # HTTP Clients
 requests==2.31.0
 httpx==0.25.2
-aiohttp==3.9.1
+aiohttp==3.13.4
 urllib3==2.1.0
 
 # API Tools
@@ -261,7 +261,7 @@ grafana-api==1.0.3
 # SECURITY
 # ===========================================
 # Security
-cryptography==41.0.8
+cryptography==46.0.7
 bcrypt==4.1.2
 passlib==1.7.4
 python-jose==3.3.0
